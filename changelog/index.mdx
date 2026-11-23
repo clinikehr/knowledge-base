@@ -7,6 +7,106 @@ mode: center
 
 New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and ClinikEHR Diagnostics — newest first. Updates reach your workspace automatically; the desktop app updates itself, and installed versions are noted where they matter.
 
+<Update label="November 23, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Forms">
+  ## A PHQ-9 that shows risk of self-harm now alerts your team, and the person sees crisis resources
+
+  Until now a PHQ-9 with a positive answer to question 9 was recorded and scored without telling anyone. Now every owner and manager gets an urgent notice, **A screening response needs urgent review**, that they must acknowledge, and the person who answered sees who to contact straight away, chosen by your clinic's country (set it in **Settings → General**). They are never shown their score.
+
+  - It applies to forms set as a PHQ-9 and to signed PHQ-9 documents. See [Scored measures](/practice/forms/scored-measures#when-a-phq-9-response-indicates-risk-of-self-harm).
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital"]} description="Forms and Records">
+  ## A form your patient fills in now updates their chart, like a signed intake always did
+
+  If you replaced your intake document with a form, the answers used to sit on the form's **Responses** tab and never reached the chart. Now, once a patient's form is submitted and on their chart, an answer for a field that is still empty fills it in, and an answer that differs from what the chart holds waits for you to accept or reject.
+
+  - A form filled in from a public link or an embedded form is matched to a chart only by a typed email address, so all of its answers wait for your decision, even for empty fields.
+  - Forms already submitted before this update are not read again.
+  - See [Records](/hospital/records/overview#conflicts--decide-what-the-chart-says) and [Send a form](/practice/forms/send-a-form#are-completed-forms-saved-to-the-patients-chart-automatically).
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital"]} description="Mail">
+  ## Mail no longer loses a message when sending is briefly unavailable, and you can send a failed one again
+
+  If ClinikMail cannot send for a reason at our end, your message now waits in **Outbox** marked **Waiting to send** and goes out on its own once sending is back, instead of running out of attempts and failing.
+
+  - A message that did fail has a **Send again** button under its red notice in **Outbox**. See [Send again](/practice/work/mail-delivery#send-again).
+  - If attachments cannot be added at the moment, Mail says "Attachments can't be added right now" and you can still send the message without one.
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital"]} description="Texting registration">
+  ## Changing the business behind your texting registration
+
+  If your business was already verified and you enter a different EIN when you resubmit, **Fix and resubmit** now registers the new business with the carriers instead of reusing the old one, so the registration and the texts we write name the same business.
+
+  - Before you resubmit, the sheet tells you when the business has changed and that it can take a few days. It counts as a normal resubmission (free for the first two, then the review fee), with nothing extra for registering the new business. See [Register for texting](/practice/settings/communications#register-for-texting).
+  - If the EIN stays the same and you change only your legal business name, Doing business as name, address, website or contact, we send the updated details to the carriers with your resubmission instead of starting a new registration, with nothing extra for sending them; the sheet tells you when that applies.
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital"]} description="Patients and wards">
+  ## See new patients by age group, and add a consultation's prescriptions to the ward drug chart
+
+  - **New patients by month and gender** now has a **Break down by** choice: **Gender**, **Age group** or **Gender × age group**. Age is counted on the day the record was created, and **Minor** means under your clinic's age of majority, which the card shows. A record with no usable date of birth is **Age not recorded**. Export CSV follows your choice, and Ozni can answer the same question. See [Patients](/hospital/front-desk/patients).
+  - On a ward patient's drug chart, **From consultation: add to MAR** carries the patient's recent consultation prescriptions onto the chart. Nothing is copied: the drug is still dispensed and billed once, and it waits under **Needs scheduling** until you set its schedule. See [Admissions](/hospital/inpatient/admissions#add-a-patients-consultation-prescriptions-to-the-drug-chart).
+  - A ward order cancelled at the pharmacy or in billing now stops its future doses: they are closed on the drug chart, which keeps the drug marked **Cancelled** with its history.
+  - Owners and managers can set how many hours before admission a consultation prescription is still offered (72 by default) under **Consultation prescriptions on the drug chart** in [Facility settings](/hospital/settings/facility).
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital","Billing","Pharmacy"]} description="Ozni">
+  ## Ask Ozni for custom counts and totals
+
+  Some questions no report answers: "How many no-shows did each doctor have per month this year?" or "How many invoices did we send each week in October?" Ozni can now count and total these for you, for appointments, invoices, payments, new patients, diagnoses, consultations, prescriptions, lab and imaging orders, triage, sales, expenses, memberships, store orders, the waitlist, your own tasks, insurance claims, ward stays, form sends, CRM contacts and inventory movements.
+
+  - Every answer shows a chart and a table, says which dates it covers, and lists exactly what was counted, including the clinic time zone and what is left out by default. See [Reports, charts and what changed](/platform/ozni/reports-and-charts).
+  - Clients you cannot open are not counted, except in payments, invoices, counter sales, insurance claims, reduced amounts, stock recalls, Drive files and maternity activity, which count them (and their money where there is one) as those pages do. Every other analysis, and the different-patients figure of every analysis, leaves them out. Amounts show as a dash unless you have the **View the net position** permission; invoice and payment amounts also need a plan with Financial Reports and a role that can open it.
+  - Prescriptions, lab orders, imaging orders and inventory movements leave out whatever is sensitive: records marked sensitive, maternity tests, and medicines, tests and studies for HIV, opioid and alcohol treatment, mental health, benzodiazepines, ADHD stimulants, smoking cessation, contraception, pregnancy, sexually transmitted infections and drug screens. Ozni recognises them by ingredient and by name, so a local brand it does not know may still be counted. Clinics that run a Part 2 substance-use program cannot use the prescription, lab or imaging analyses.
+  - In a downloaded file, counts under 5 show as `<5` and the grand total is hidden when any figure is. Diagnoses broken down by age or gender are shown by whole finished quarters, and a quarter that cannot be split safely is counted under **Not broken down**. A breakdown by provider is for owners and managers.
+  - Ask for the figures as a CSV file and confirm the download, which is recorded in your audit log. Each analysis is recorded there too, with no patient in the entry.
+  - An analysis cannot be saved or shared from the chat yet; download it to keep it.
+  - Each analysis follows the screen it counts: it needs the same page, plan and permissions. Clinical analyses need the permission to see clinical records and never count anything marked as sensitive. Sales and expenses are for pharmacies; the sales value is completed sales only, on your clinic's day. Insurance claims follow your clinic's insurance setting: HMO claims outside the US, US insurance claims in the US.
+  - In Pharmacy, the till's daily summary already followed your clinic's time zone; what changed is that a clinic with no time zone set is now read as New York time (it was UTC), the same day the sales analysis counts.
+  - Because sensitive classes are recognised by ingredient and name, a few ordinary items (Paxlovid, midazolam for sedation, amitriptyline for pain, misoprostol for ulcers) are left out of those counts too.
+  - You can also count prescription pickups, stock recalls, reduced amounts, webhook deliveries, automation runs, shifts and time off, Drive files and storage, and maternity activity by month (Enterprise structure, Maternity care area). Invoice counts and amounts now include the invoices of patients you cannot open, as the Revenue report and the Payments page do. Each follows the screen it counts (reduced amounts need the View the net position permission and Financial Reports, webhook deliveries need a plan with API access and the permission to manage API access, and automation runs need access to Agent Studio) and never shows an address, a reason, an input or an output. See [Reports, charts and what was counted](/platform/ozni/reports-and-charts).
+  - Lab and imaging orders follow the Lab analytics page: only roles that can open it can count them (in Diagnostics clinics, and in clinics with role-restricted navigation).
+  - Diagnostics (lab) clinics can count lab and imaging orders, your tasks and inventory movements; Pharmacy clinics can count sales, expenses, store orders, your tasks and inventory movements; the other analyses are not available there yet.
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital","Billing"]} description="Fax and Ozni">
+  ## Fax only the sections of a note you want to send
+
+  A long clinical note can run to many pages when it is faxed, and each page uses communication credits. You can now choose which sections go.
+
+  - In **Send by fax**, a clinical note with more than one section shows a **Sections to fax** list with **All sections** ticked. Untick what you do not want to send. The pages and credits update for your choice before you can press **Send fax**. See [Faxing a document](/practice/settings/communications#faxing-a-document).
+  - A fax of chosen sections is titled **Sections from a clinical note** and says it is not the complete note. The letterhead, client details, signature and licence are always on it.
+  - Ozni can do the same: ask it to fax just the sections you name, and its card lists them. See [Making changes with Ozni](/platform/ozni/making-changes).
+  - Ozni's fax card now shows the estimated pages and credits, the same estimate the **Send by fax** screen gives, instead of only the price per page.
+</Update>
+
+<Update label="November 23, 2026" tags={["Platform","Solo & Team","Hospital","Pharmacy"]} description="Analytics and Executive">
+  ## Every report now leaves out clients you cannot open, and counts days in your time zone
+
+  Last release did this for the patient and appointment reports and for **New clients by month and gender**. The rest of **Analytics** and the **Executive** page still counted a restricted client for people who were not allowed to open them, and counted days by the server's clock rather than yours. Now:
+
+  - Appointments, consultations, notes, telehealth sessions, lab and imaging orders, prescriptions, e-Prescribing, claims, memberships, ward stays, nursing records and theatre cases of a client you are not allowed to open are no longer counted for you. Owners have every client counted; a team member assigned to a client, or with emergency access to them, has that client counted. See [Client security](/practice/work/client-security).
+  - Claim counts on Insurance and Electronic claims, and member counts on Memberships, leave those clients out too. In Predictive Analysis the appointment demand leaves them out and the revenue forecast does not. Revenue, POS Sales, Store, the money tiles on **Executive**, the billed, approved and paid amounts on Insurance and Electronic claims, and membership recurring revenue still include those clients' payments and claims, so they match your **Payments** and Claims pages. Ozni's custom counts differ on one point: payments, invoices, counter sales, insurance claims, reduced amounts, stock recalls, Drive files and maternity activity are counted for those clients too, as the pages for them do. Every other analysis, and the different-patients figure of every analysis, leaves them out.
+  - In Wards, **Currently admitted** and the bed count still include every client, so a bed held by a restricted client never shows as free. Admissions, discharges and average stay leave them out.
+  - Reports count a record on the day it happened in the time zone set in **Settings → General** (a practice that has never set it is read as New York time), so something recorded late in the evening no longer lands on the next day; a payment or invoice dated by picking a day keeps that day. Expiry risk and the Maternity months are unchanged. See [Analytics](/practice/insights/analytics).
+</Update>
+
+<Update label="November 23, 2026" tags={["Solo & Team","Hospital"]} description="Notes and AI Notes">
+  ## Number answers start empty, and AI drafts keep their own sub-headings out of your sections
+
+  A number question in a note template (a score, a count) started at 0 as if you had answered it, so an untouched question looked like an answer of zero and a note could count as started when nothing was written. Now:
+
+  - An unanswered number question is empty and shows a dash. A 0 you type is a real answer and is kept as 0. See [Notes](/practice/clinical/notes).
+  - When ClinikEHR AI writes a note from a template, a heading that matches none of your template's sections, and is not a sub-heading of the section it follows, moves with its text into the block marked as an AI draft to review. A sub-heading under a matching section (for example Vitals under Objective) stays in that section. A heading line inside a code block is no longer read as a new section, and a whole reply wrapped in a code block is read normally. See [AI Notes](/practice/clinical/ai-notes).
+  - Recording minutes for an AI note are used once the note has been saved. If a note cannot be saved, you are still given its text to copy. That is free once per recording and at most three times a day for the whole clinic; beyond that, or when the save failed because of the data you supplied, the minutes are counted. For a long recording that finishes in the background the same rule applies and the text is kept for 7 days, or until you confirm you copied it.
+  - Every recording is measured before the note is written. If its measured length is more than your clinic can cover (included minutes with credits off, or too few credits), it is refused at that point with the usual message, and nothing is generated or used. If the length cannot be measured at that moment you are asked to try again; nothing is used and your recording stays. A video with no sound is refused with a clear message.
+  - Several recordings processed at once can no longer use more of your included minutes than you have. If an earlier note used more than your credits covered, the meter shows the credits owed and the next note waits until your balance covers what is owed. Credits owed are collected from your credits even when using credits for extra minutes is switched off; with that switch off, a note only starts if its measured length fits in your remaining included minutes. If the included minutes were used up by the time it finished (for example another note's minutes were counted first), the part beyond them is recorded as credits owed, collected from your credits before the next note.
+  - AI Note Taker minutes are counted from the length of the audio actually heard, for AI Notes recordings and for video visit recordings alike, so uploading a large audio or video file costs its length in minutes, not an amount based on its file size. Each document you upload (PDF, Word, text, Markdown) counts as one minute, whatever its size. See [AI Notes](/practice/clinical/ai-notes).
+  - Older AI notes now name the assistant ClinikEHR AI everywhere.
+</Update>
+
 <Update label="November 19, 2026" tags={["Solo & Team","Hospital"]} description="AI Notes">
   ## An AI note opens in the right editor, complete, and marked as an AI draft
 

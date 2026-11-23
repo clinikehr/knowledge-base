@@ -213,6 +213,22 @@ The **MAR** tab is the drug chart. For each due dose you can give it — a dialo
 
 **Edit schedule** opens the schedule sheet for a drug. A **Needs scheduling** band above the grid catches active drugs with no schedule at all — without it an unscheduled drug is invisible, and a blank grid reads as "nothing due". Read the two empty messages carefully: **No doses due in this window.** means the drug is active and nothing falls here, while **No doses in this window — this drug is no longer generating any.** means it has been stopped.
 
+### Add a patient's consultation prescriptions to the drug chart
+
+A patient admitted from a consultation often arrives with prescriptions that were written there. Select **From consultation: add to MAR** above the grid to carry them onto the drug chart instead of typing each drug again. The sheet lists the patient's active prescriptions that were written in the hours before the admission (72 hours by default, and never later than the admission itself; your owner or a manager can change it under **Consultation prescriptions on the drug chart** in [Facility settings](/hospital/settings/facility)), each with a badge that says whether it has been dispensed. A prescription is offered whether it is still waiting at the pharmacy or has already been dispensed; only cancelled, held or stopped ones are left out. Tick the ones to add, select **Add to MAR**, and confirm.
+
+Nothing is copied. The consultation's own prescription is attached to this admission, so it is still dispensed once and billed once. A drug still waiting at the pharmacy stays in the pharmacy queue under the consultation, and is listed there only once. An added drug appears in the **Needs scheduling** band and gives no doses until you select **Edit schedule** and set one. It also shows up when you pull in prescriptions during medication reconciliation.
+
+An added drug still belongs to the consultation and the pharmacy, so it cannot be removed from the drug chart: use **Stop** or **Hold** on the **MAR** tab (the **Orders** tab shows **From consultation** instead of **Remove**). In the consultation it is shown as **On the ward drug chart** and cannot be changed or removed there. A save that tries is refused with nothing written, you are told "These medicines are on the ward drug chart; stop or change them there. Nothing was saved.", and the medicines reappear as they are, with **They have been put back; save again.** Editing the note afterwards leaves the medicine as it is (the note save tells you so). A medicine merge is refused while it is still waiting to be dispensed.
+
+If the ward holds or stops it, the pharmacy shows it as held or stopped and will not dispense it. If the pharmacy or billing cancels it, it stays on the drug chart marked **Cancelled**, with the doses already charted; every dose still waiting, including any that was overdue, is closed (as Stop does), and it can no longer be given, scheduled, held or stopped. If a cancelled prescription is brought back, the doses closed at the cancellation are not reopened on their own: the drug shows **Brought back after a cancellation** with a **Continue** button, which re-opens them at the times of the current schedule (setting a new schedule does the same).
+
+A dose that was really given before a cancellation, hold, stop or schedule change closed it, and recorded on a device that reconnects afterwards, is still saved with the time it was given. The rule is exact: the dose must have been given before the moment the dose was closed, no more than an hour before its scheduled time, and the dose must have been scheduled no later than an hour after that moment; a dose given after, or outside those hours, is refused. A dose closed before late recording was supported has no recorded closing moment, so a late capture for it is refused.
+
+A held drug can be given a new schedule; nothing is created until it is continued. Changing a schedule closes the old schedule's future doses and creates the new ones in one step. **Continue** works out the doses from the schedule in force now: it re-opens only the closed doses at those times (whether the hold or the stop closed them), creates any that are missing, and leaves every other closed dose closed. So a drug that is held, rescheduled and continued, or stopped and continued, never shows two sets of doses. A dose a nurse held with her own reason is never re-opened by the system.
+
+A prescription is not offered when it was cancelled, held or stopped, when it was not written in your clinic's window before the admission, when it is already on a ward drug chart, or when it belongs to a different patient. If you tick one that has become ineligible, the confirmation names it and adds the rest. The button is for staff who may change medication orders and needs a connection; once a patient is discharged nothing can be added.
+
 ### Claiming the round
 
 **Claim this round** reserves that patient's outstanding doses for the device you are holding, so you can keep recording if the signal drops and so a second nurse cannot give the same dose elsewhere. **Hand back** releases it. A round claimed by someone else shows amber with no way to take it — give from the device that holds it, or ask an owner to release it.
@@ -268,7 +284,7 @@ Owners and managers can always admit or discharge, whatever a clinic has chosen.
   </Accordion>
 
   <Accordion title="The MAR grid is empty but the patient is on drugs">
-    Look at the **Needs scheduling** band above the grid — an active drug with no schedule produces no doses at all. Select **Edit schedule** to give it one.
+    Look at the **Needs scheduling** band above the grid — an active drug with no schedule produces no doses at all, including a drug you added with **From consultation: add to MAR**. Select **Edit schedule** to give it one.
   </Accordion>
 
   <Accordion title="The round is claimed by someone else">

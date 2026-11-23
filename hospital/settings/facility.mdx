@@ -9,7 +9,7 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 
-<Availability editions={['clinic']} plans="Enterprise" roles="Owner to change most of this tab; manager or accountant to read; owner or manager to change Triage, Queue windows, Automatic check-out and Triage locations" note="Only the owner can change the care-area switches and the rest of this tab" />
+<Availability editions={['clinic']} plans="Enterprise" roles="Owner to change most of this tab; manager or accountant to read; owner or manager to change Triage, Queue windows, Automatic check-out, Consultation prescriptions on the drug chart and Triage locations" note="Only the owner can change the care-area switches and the rest of this tab" />
 
 The **Facility** tab does two jobs. The top half decides which units this hospital runs: "Which departments this hospital runs. These control what appears in navigation." The bottom half carries the schedules, charts and timing thresholds that decide what the antenatal worklist, the labour chart, the Nursing Station, the front desk board and the Records desk measure against — and those exist nowhere else in the product.
 
@@ -60,6 +60,10 @@ Nine care-area switches under **Clinical units** and **Operational units**, then
 | **Charge patients for vaccines given from stock** | Under **Vaccine charges**: "Each vaccine given from stock is added to the patient's bill, unpaid, at the vaccine's selling price for each unit given. A vaccine with no selling price is not charged. Doses given before this was turned on are not charged." Covers vaccines given from **Inventory → Vaccines** and the newborn doses on a birth record. The selling price is the **Sale price** on the vaccine's item in Inventory. Owner or manager | **Off** |
 | **Charge ward admissions automatically** | Under **Ward admission charges**: "When on, a patient's stay is added to their pending payments at your bed fee for each 24 hours started, and grows each day until they are discharged. Stays are charged from the moment you turn this on: days before that are never added. When off, nothing is added for you. Add a Bed Fee yourself on the patient's bill." The bed fees are set in [Ward management](/hospital/settings/wards#bed-fees). Shown when the **In-patient care** area is on. Owner or manager | **Off** for a clinic that has not set a bed fee; **On** for a clinic that already had one when this was added |
 
+## Consultation prescriptions on the drug chart
+
+Under **Consultation prescriptions on the drug chart**, set **Consultation prescriptions you can add to the MAR: written in the N hours before admission**. When staff select **From consultation: add to MAR** on a ward patient's drug chart (see [Admissions](/hospital/inpatient/admissions#add-a-patients-consultation-prescriptions-to-the-drug-chart)), only that patient's active consultation prescriptions that were written in this many hours before the admission (and not after it) are offered. The default is 72 hours; you can enter any whole number from 24 to 336 (14 days). Select **Save**. Changing it affects what is offered from then on; prescriptions already added stay on the drug chart. An owner or a manager can change it, and the change is recorded in the [audit log](/hospital/settings/security).
+
 ## Antenatal profile tests
 
 Under **Antenatal profile tests**, choose the booking tests your midwives order in one action from a woman's antenatal card. The card shows the list in force and whether it is the **Built-in list** or **Your clinic's list**.
@@ -105,6 +109,9 @@ Turning it on never adds charges for days before that moment. Leave it off if yo
   </Step>
   <Step title="Set how far back each queue looks">
     Under **Queue windows**, choose how far back each module — Consultation, Triage, Pharmacy, Laboratory, Radiology — looks on its live queue, then select **Save queue windows**. History always holds every record regardless of this setting; it only decides how far the *live* list looks back.
+  </Step>
+  <Step title="Set the consultation prescriptions window">
+    Under **Consultation prescriptions on the drug chart**, enter how many hours before an admission a consultation prescription can still be added to the ward drug chart (24 to 336, default 72), then select **Save**.
   </Step>
   <Step title="Choose the automatic check-out window">
     Under **Automatic check-out**, choose how long an unclosed check-in stays open before it closes on its own, then select **Save automatic check-out**. On any subscription below Enterprise, the choice is fixed at 24 hours and the control is read-only.
