@@ -9,7 +9,7 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 
-<Availability editions={['clinic']} plans="All plans" roles="Owner, manager or accountant" note="Webhook trigger: Team · Agent-to-agent access: Essential and above" />
+<Availability editions={['clinic']} plans="All plans" roles="Owner, manager or accountant" note="Webhook trigger and agent-to-agent access: Essential and above" />
 
 An agent is an assistant you build that follows steps you define. This tab holds the account-level settings behind them: how many credits you have, which outside tools they may use, and how an outside system can start one. Building the agents themselves happens in [Agent Studio](/platform/ai/agents).
 
@@ -23,6 +23,8 @@ An agent is an assistant you build that follows steps you define. This tab holds
 
 ## What this tab controls
 
+The page is split into four sub tabs: **Credits and usage** (agent credits, AI Note Taker minutes and automatic top-up), **Tools and integrations** (connected tools, the webhook trigger and agent-to-agent access), **Care programmes** (programmes, renewals and care reminders) and **Partner access**. **Credits and usage** opens first.
+
 | Card | Control | What it does |
 | --- | --- | --- |
 | **Note assistant** | Choose ClinikEHR or EvidenceMD | Which assistant helps with notes. **Draft with EvidenceMD** appears in the note editor only when EvidenceMD is chosen and connected; with ClinikEHR the **AI Note Taker** is the entry. Owner-only; see [Choose a note assistant](/practice/clinical/note-assistant) |
@@ -32,7 +34,7 @@ An agent is an assistant you build that follows steps you define. This tab holds
 | | **No auth** · **Bearer token** · **OAuth** | How the tool checks it is you. **OAuth** opens a sign-in window and keeps itself refreshed |
 | | **Test** | Reaches the server and lists the tools it offers, before you save anything |
 | | Reconnect · Remove | Re-authorise a connection marked **Reconnect**, or delete one. Owner or manager only |
-| **Webhook / API trigger** | Enabled / Disabled switch | Whether the endpoint accepts anything at all. Team plan |
+| **Webhook / API trigger** | Enabled / Disabled switch | Whether the endpoint accepts anything at all. Essential and above |
 | | **Endpoint URL** + **Copy** | The address an outside system posts to |
 | | **Signing secret** — **Reveal**, **Copy**, **Rotate** | The shared password that proves a request really came from your system |
 | | **How to sign a request** + **Copy snippet** | Ready-made instructions for whoever builds the integration |
@@ -84,7 +86,7 @@ For a connected tool, select **Test** — a tick and a list of tool names means 
 
 <AccordionGroup>
   <Accordion title="An upgrade panel sits where the webhook should be">
-    The webhook trigger is a Team feature: "Let any external system (Zapier, a form backend, another app) fire your agents by POSTing a signed request to your clinic's webhook endpoint." See [Change your plan](/platform/plans/change-plan).
+    The webhook trigger needs the Essential plan or above. On Free it is switched off, and your endpoint and signing secret are kept, so upgrading turns it back on: "Let any external system (Zapier, a form backend, another app) fire your agents by POSTing a signed request to your clinic's webhook endpoint." See [Change your plan](/platform/plans/change-plan).
   </Accordion>
   <Accordion title="The webhook panel says only clinic owners and managers can configure webhook triggers">
     Ask an owner or manager. Credits and connected tools are visible to everyone; connected tools are managed by owners and managers.

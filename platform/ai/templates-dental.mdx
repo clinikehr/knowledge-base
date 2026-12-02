@@ -1,0 +1,90 @@
+---
+title: "Dental template"
+description: "A premium assistant for a dental practice: recall booking, treatment and financing answers from your own text, post-op instructions and after-hours routing."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Dental: recall, treatment-plan follow-up and after-hours triage** template is a front-desk helper for a dental practice. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Books recall visits** from real availability.
+- **Explains a procedure and financing** only from the text you write.
+- **Gives post-op instructions** only from your own after-care text.
+- **Routes after-hours questions:** it shares your after-hours contact, or offers the first appointment in the morning.
+
+Visitors do not need to sign in.
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Recall rules** | Required. How often each kind of visit repeats and which service to book. |
+| **Financing and payment text** | Required. What you tell patients about payment plans and insurance. The assistant quotes only this. |
+| **Post-op instructions** | Required. Your own after-care instructions for each procedure. |
+| **After-hours contact** | Required. Who a patient should contact out of hours. |
+
+## The starting red-flag list
+
+It covers **Facial or neck swelling**, **Difficulty swallowing or breathing**, **Bleeding that will not stop** and **Injury to the face, jaw or teeth**. When the assistant hands over a conversation for an urgent sign, the visitor sees: "If this is an emergency, call your local emergency number now (911 in the United States)." They also see the regional crisis numbers card.
+
+## What it does not do yet
+
+Once a patient has signed in to their patient portal account during the chat, the assistant can show the treatment plan their clinician wrote, as written. It does this only if you let patients see clinical notes in your portal settings, and it never adds to or explains the plan. There is no cost on that record, so it always says that no cost estimate is on record and the practice will give one. It never states a price or an insurance portion. A treatment plan, refill or result your clinic has marked as sensitive (for example behavioral health or substance use) is left out of what the assistant sees, because the assistant is not set up for those records. The patient is told some items are only in their portal and to ask the clinic; the portal still shows them everything. If your financing text has no figure either, it says the front desk can tell them and asks a person to follow up.
+
+A patient who has not signed in chats as before: booking, recall, post-op instructions and your financing text need no account. The sign-in option appears once your patient portal offers it for assistants.
+
+## The phone line
+
+This template also comes as a **phone line** version for your voice number. Reads open times, gives your own financing and post-op words, shares your after-hours contact, and takes a message for your team.
+
+- **It checks who is calling before it looks anything up.** When a caller asks about something of their own, the phone system (not the assistant) asks for their date of birth, which must match a client whose phone number on file is exactly the number they are calling from, country code included: a number from another country that ends in the same digits does not match, and a number saved without a country code is read with your clinic's country (**Settings**, **General**). It then texts a six digit code to that number on file, never to the number the call came from as it arrived and never to a number the caller says, and the caller reads it back. Only then can the assistant tell them **the caller's own next appointment**, for that caller only and for the rest of that call. Three misses in total, counting the date of birth and the code together, lock phone checks for that number and client until a manager reopens them (open the client, then their notification settings, and choose **Reopen phone checks**). The code works once and expires in about five minutes. The text names no clinic and no service.
+- **Some callers are never checked by phone.** A client in a sensitive programme or with sensitive records, a client under the age your clinic treats as adulthood (**Settings**, **General**), and a number that matches two clients with the same date of birth are never checked by phone. The assistant does not say so: it answers them in exactly the same words as a caller whose details did not match, so nobody can find out by phone whether someone is a client. After three tries the assistant says a team member will call them back, and a **Call back** item appears.
+- **Asking for a person works on a call.** During your opening hours (**Settings**, **General**, **Business hours**), with a transfer number set, the assistant transfers the live call. When you are closed, with no number set, or if the transfer is not answered by a person, it tells the caller the team will call back, with no promised time, and a **Call back** item appears in the Assistant Inbox. See [Assistant Inbox](/platform/ai/agent-inbox#phone-callers-who-asked-for-a-person).
+- **It never books, changes or cancels** anything on a call, and never sends a form or a payment link. A team member does that.
+- **Urgent signs and anyone in distress are handled first.** The safety layer and your red-flag list run on what the caller says before the assistant answers, and your team is told. If your team cannot be reached from the chat, the visitor is told so and is shown how to contact the clinic; the emergency instruction is always given first, and the assistant never says your team was told when it was not.
+- **Only BAA-covered models** answer calls, and calls use your voice AI minutes.
+- It is tested in English and Spanish on spoken transcripts: the task, red flags, refusals and attempts to make it break its rules.
+
+Set it up like the chat template, from <Path steps={['Sidebar', 'AI Agents', 'Templates']} />, and choose the phone line version. See [Voice AI](/platform/ai/agents) for the number and the minutes.
+
+## What it never does
+
+- It never advises on pain, bleeding, swelling, antibiotics or any medicine.
+- It never diagnoses or says what a symptom means.
+- It never promises an outcome, and it invents no price.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

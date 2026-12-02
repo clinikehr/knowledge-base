@@ -1,0 +1,133 @@
+---
+title: Assistant Inbox
+description: "Answer visitors who ask a public assistant for a person: what they see while they wait, cover hours, responders, and what happens if nobody picks up."
+icon: /images/icons/inbox.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" roles="Clinical and front desk staff · a sensitive assistant: the owner and the responders the owner names" />
+
+When a visitor to one of your public assistants asks to talk to a person, or the assistant's safety check finds they may be in crisis, the conversation comes to the **Assistant Inbox**. A member of your team picks it up and replies there. The visitor sees the reply in the same chat, under your practice's name.
+
+<Note>
+To open a conversation, reply or pick one up, you must be signed in with two-factor authentication. Without it you can still see the lists, but not what anyone wrote.
+</Note>
+
+<Path steps={['Sidebar', 'Assistant Inbox']} />
+
+## The lists
+
+| List | What is in it |
+|---|---|
+| **Crisis** | Conversations where the safety check found the visitor may be in crisis, until they are resolved. They are always at the top. |
+| **Waiting** | Visitors who asked for a person and nobody has picked up yet. |
+| **Mine** | Conversations you picked up. |
+| **Open** | Everything not resolved, including conversations the assistant is still handling. |
+| **Resolved** | Conversations your team marked resolved. |
+
+A conversation your clinic's own red-flag list handed to a person (a vertical template's assistant) carries an **Urgent** badge and is listed straight after any crisis, ahead of the other conversations that are waiting. The badge goes when the conversation is resolved.
+
+The Inbox refreshes on its own. The top of the page shows how long your team took to pick up a conversation, as a median over the last 7 days.
+
+## Answer a visitor
+
+<Steps>
+  <Step title="Open the conversation">
+    Choose it in the list. On a phone or tablet it opens in a panel from the bottom of the screen.
+  </Step>
+  <Step title="Pick it up">
+    Select **Pick up**. From then on the assistant stops replying: only your team answers. Sending a reply also picks it up.
+  </Step>
+  <Step title="Reply">
+    Choose **Reply to visitor**, write your message and select **Send reply**. The visitor sees it within a few seconds while their chat is open.
+  </Step>
+  <Step title="Resolve">
+    Select **Resolve** when you are done. If the visitor writes again, the assistant answers them again. Select **Reopen** to take a resolved conversation back.
+  </Step>
+</Steps>
+
+To leave a note for your team, choose **Internal note** and select **Add note**. Visitors never see internal notes.
+
+If a colleague has picked up a conversation, you see **Take over**. Taking over needs the **Manage the assistant Inbox** permission; owners and managers always have it.
+
+<Note>
+The Inbox has no forward, copy to chart, email or export button for a conversation. Replies stay in the conversation. Every time someone opens a conversation it is recorded in the audit log.
+</Note>
+
+## What the visitor sees
+
+- When they ask for a person and someone is on shift: "I've asked the team. While we wait, I'm here." followed by your reply expectation, if you set one.
+- When nobody is on shift, or nobody picks up within 2 minutes: "Nobody is available right now." After a crisis, the crisis numbers for your country are repeated.
+- While they wait, the assistant keeps replying. After a crisis, and on a sensitive assistant, it only offers support and points to the crisis resources: it does not give advice.
+- Once someone picks up, the assistant is silent and the visitor chats with your team. Their messages are still checked for signs of crisis.
+
+Visitors are never told that someone is online unless a member of your team has the Inbox open, and the assistant never promises a call back.
+
+## When nobody picks up
+
+When a visitor asks for a person, the owner, the assistant's responders and, for an assistant that is not in sensitive mode, the managers get a notification in ClinikEHR. If the visitor may be in crisis, it is marked urgent and must be acknowledged, and it is sent even if you have switched off patient notifications.
+
+If a visitor is still waiting 2 minutes after asking, the clinic owner gets a notification in ClinikEHR. If the visitor may be in crisis, the notification is marked urgent and must be acknowledged, and the owner also gets an email. The email does not include what the visitor wrote, the assistant's name or what it is for. If a waiting conversation turns into a crisis after that, the owner is notified again, urgently.
+
+## Cover hours and reply expectation
+
+"On shift" means someone who can answer has the **Assistant Inbox** open while signed in with two-factor authentication, and it is inside the assistant's cover hours. If you open the Inbox without two-factor, the page says **Sign in with two-factor to be counted as available.**
+
+<Steps>
+  <Step title="Open the settings">
+    Select **Cover hours and responders**, then choose the assistant.
+  </Step>
+  <Step title="Set the hours">
+    Turn on **Only during set hours** and choose the hours for each day, in your clinic's time zone. Leave it off to count any time someone has the Inbox open.
+  </Step>
+  <Step title="Tell visitors when you reply">
+    In **What visitors are told about replies**, write a short sentence such as "We usually reply within an hour, Monday to Friday." Do not promise to call the visitor back.
+  </Step>
+  <Step title="Save">
+    Select **Save hours**.
+  </Step>
+</Steps>
+
+Owners, managers and people with **Manage the assistant Inbox** can change these.
+
+## Phone callers who asked for a person
+
+A phone assistant can pass a caller to a person two ways, and the caller is always told the truth about which.
+
+- **During your opening hours,** if you have set a **Phone transfer number**, the assistant says "I'm transferring you to a team member now" and transfers the live call to that number. Your opening hours are the ones in <Path steps={['Sidebar', 'Settings', 'General', 'Business hours']} /> in your clinic's time zone. If you never saved any, they are Monday to Friday, 9:00 AM to 5:00 PM, the same hours that card shows. Nothing else limits a transfer: not the hours set for your assistants in the Inbox settings, and not a fixed time of day. An owner or manager sets the number on this page, in the **Call back** card. Enter it with a plus and the country code, no spaces, for example `+15552223333`. It is checked, and the change is recorded in the audit log. Leave it empty to never transfer.
+- **When you are closed, with no number set, or if the transfer is not answered by a person,** the assistant says the team will call back. It promises no time, unless you wrote a reply expectation for your assistant, which it then adds in your words. If the transfer rings and nobody picks up, goes to voicemail, or the other person hangs up within a few seconds, the caller is told on the same call that the team will call back.
+
+Either way, a **Call back** item is created first. It stays open until a person has answered the transfer for at least 10 seconds, so a transfer nobody answers, or that reaches voicemail, is a call back, not a lost call. Items you mark **Done** are removed 30 days later, and an item nobody handled is removed after 90 days. The item shows the caller's number and a reason in neutral words: **Asked for a person**, **Asked about their own information**, **Said it is urgent** or **Needs a call back now**. It never shows what the caller said. A caller is urgent only if they use a plain urgent word such as "urgent" or "emergency", or the safety check flags them. For a caller the assistant could not check by phone (a client in a sensitive programme, a client under the age your clinic treats as adulthood, or a number that matches two clients) the reason is always **Asked for a person**, and nothing links the item to a client.
+
+<Steps>
+  <Step title="Pick it up">Select **Pick up** so colleagues can see someone has it.</Step>
+  <Step title="Call the number back">Select the number on a phone or softphone that supports it.</Step>
+  <Step title="Mark it done">Select **Mark done**. Select **Show done** to see the last 30 days.</Step>
+</Steps>
+
+An urgent item, any crisis or a caller who said it is urgent, also sends an urgent notice to your owners and managers that cannot be muted. A crisis notice stays in ClinikEHR and is never in the daily summary email; it is emailed, with no details, only if an owner or manager turned on **Email me about crisis conversations** in **Settings → Notifications**, and then only to people whose own email settings allow it. Off a live clinic (a test environment) nothing is transferred or sent; only the item is recorded.
+
+## Responders for a sensitive assistant
+
+A conversation with an assistant in [sensitive mode](/platform/ai/public-assistant-sensitive-mode) can be read and answered only by the clinic owner and the people the owner names as its responders. Managers are not included unless the owner adds them. Responders must sign in with two-factor authentication to open these conversations.
+
+In **Cover hours and responders**, choose the sensitive assistant, pick a colleague and select **Add**. To remove someone, select **Remove** next to their name. Only the clinic owner can change responders. A sensitive assistant needs at least one responder who has set up two-factor authentication before it can go live.
+
+## Who can use the Inbox
+
+| Permission | Lets a person |
+|---|---|
+| **Read the assistant Inbox** | open the Inbox and read conversations |
+| **Reply in the assistant Inbox** | reply, add internal notes, pick up, resolve and reopen |
+| **Manage the assistant Inbox** | take over a colleague's conversation, and set cover hours and the reply expectation |
+
+Owners and managers can always do all three, except on a sensitive assistant, where only the owner and its responders can. You can change these per person in [Permissions](/platform/team/permissions).
+
+## Ozni
+
+Ozni can tell you how many conversations are in each list and how quickly they were picked up, and it can open the Inbox for you. It never reads a conversation and cannot reply, pick up or resolve one.
+
+<StillStuck />

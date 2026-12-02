@@ -1,0 +1,131 @@
+---
+title: Follow up on missed visits and unfinished notes
+description: "See missed visits, unfinished notes and work not billed, record why, and follow each one up. Reports show rates by provider, location and week."
+icon: /images/icons/calendar-days.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic', 'lims']} plans="Paid plans" roles="Owners and managers can turn it on and change its settings; receptionists and schedulers can work the list once an owner ticks the permission; a provider sees their own visits" />
+
+**Visit Follow-up** gathers the visits that need someone to do something. It flags a scheduled visit the patient never came to, a visit that happened but whose note is not finished, and (if you turn it on) a completed visit that has no invoice. Each one has a reason, an owner and an age, so nothing is forgotten.
+
+<Path steps={['Appointment', 'Visit Follow-up']} />
+
+<TaskHeader before="An owner or manager turns Visit Follow-up on in Settings" time="A few minutes a day" after="Every missed visit has a reason and an outcome" />
+
+## Turn it on
+
+An owner or manager opens **Settings**, then **Appointments**, and finds the **Visit Follow-up** card.
+
+1. Turn on **Turn on Visit Follow-up**. It only looks at visits from the moment you turn it on. Nothing before that is flagged.
+2. Choose how long after a visit ends it is flagged, and the note deadline in hours.
+3. Select **Save**.
+
+Until it is on, the **Visit Follow-up** page says it is off and where to turn it on. It is not available on free plans. Group classes are not included.
+
+## The tabs
+
+- **Uncompleted visits** lists visits that were never seen and visits whose note is incomplete. The counts at the top show **Open**, **Missed**, **Rescheduled**, **Closed**, **Seen late** and **Completed** for the dates you choose.
+- **Notes to finish** shows each provider's own visits whose note is not finished, with the deadline and whether it is overdue.
+- **Not billed** lists completed visits with no invoice after the delay you set. It is off until you turn on **Not billed** in Settings.
+- **Recall** lists patients who are due back and have not booked. It is off until you turn on **Recall list**.
+- **Reports** shows the figures described below.
+
+## Work the list
+
+Use the filters for **Provider**, **Location**, **Date range**, **Kind**, **Assigned to** and **Age**. **My queue** shows only what is assigned to you. The filters are kept in the address, so you can share a link. A visit with no location shows —, and you can filter for **No location**.
+
+A row turns amber after two days and red after five (you can change both in Settings). The words **ageing** and **overdue** are shown as well, so colour is never the only signal.
+
+Select **Open** on a row to record what happened:
+
+1. Choose a **Reason**. A reason is needed to close a visit, and **Other** needs a short note. **Patient did not attend** is not offered for a patient who has already arrived or been seen (for example, a visit whose note is unfinished, or a patient who was checked in): the sheet says why and you choose another reason. Marking a No Show, by hand or automatically, is refused for the same visits, and nothing is charged or emailed.
+2. Choose what happens next:
+   - **Save reason, decide later** keeps the visit on the list.
+   - **Close visit** removes it from the list and keeps it in your reports. The appointment itself is not changed.
+   - **Choose a new time** moves the same appointment on the calendar, with the calendar's own checks and notices, and resolves the visit as rescheduled. The earliest day you can pick is today in that visit's own time zone (the location's, or your clinic's if the location has none), so an evening visit can still be moved to later the same day.
+   - **Mark as No Show** marks the appointment as a No Show on the calendar. This can charge your no-show fee and email the patient, so you are asked to confirm first.
+3. Use **Assign** to give the visit to a colleague, or **Pick this up** to take it yourself. **Show on calendar** opens the appointment.
+
+Every row also has its own **Show on calendar** button. It opens the calendar on that visit's day and highlights the appointment for a few seconds, without opening it.
+
+### From the calendar
+
+Open a flagged appointment on the calendar and its **Visit follow-up** block shows **Record why and decide**. It opens the same sheet as **Open** on the list, with the same choices. People who can manage follow-up (owners, managers and anyone ticked for it) can record and decide; a provider who can only see the visit gets **View follow-up** and reads it.
+
+To work several at once, tick their boxes, then choose **Assign** or **Close**. Each visit is checked on its own, and any that could not be changed are listed. Choose **Export CSV** to download the list (or only the ticked rows).
+
+If a visit has been resolved some other way (the patient was seen late, the note was finished, the appointment was cancelled or moved), it leaves the list by itself.
+
+## Bill a visit that is not billed
+
+On a **Not billed** row, select **Bill this visit**. **New invoice** opens already filled in with the client, the visit's service (or services) at the price it was booked at, and the visit's location, and linked to the visit. Check it, change what needs changing and save as you would any invoice. The row leaves the list once the invoice exists. If a service has no price on file, you are told and you type the amount: nothing is guessed. A visit gets one invoice. If it already has one, or a payment or a matching invoice is recorded against it, you are told so and nothing new is made. When the visit has an invoice you can open it with **Add to existing invoice**. This holds even if two people press save at the same moment. You only see the button if your role can open Billing.
+
+The same **Bill this visit** button is on a completed appointment on the calendar. See [Create and send an invoice](/practice/money/invoices).
+
+## Who can see and do what
+
+Owners and managers can do everything. Receptionists and schedulers cannot see or work the list until an owner or manager ticks **See uncompleted visits** and **Manage uncompleted visits** for them in the staff permissions. Providers without those permissions see only their own visits, read-only.
+
+Only an owner or manager can change the settings and the list of reasons.
+
+## Reasons and settings
+
+In **Settings**, **Appointments**, **Visit Follow-up**, an owner or manager can:
+
+- add, rename and retire reasons (a retired reason stays on old visits);
+- change the grace period, the note deadline, when rows turn amber and red, when managers are alerted once about a long-waiting visit, and the repeat no-show flag;
+- choose **Mark No Show automatically when the reason is Patient did not attend**, which asks you to confirm the fee and email warning;
+- turn on **Offer a freed slot to the wait list automatically** (off by default, and it asks you to confirm; see [Offer freed slots automatically](/practice/work/waitlist));
+- turn on the other options: no-show risk score, confirm or cancel from the reminder, track board, **Not billed**, **Recall list**, the weekly report email, and your no-show policy and letter wording.
+
+## Reports
+
+Open the **Reports** tab, or choose **Visit Follow-up reports** on the Analytics page.
+
+### Choose what to look at
+
+- **Date range:** pick dates, or use **Last 7 days**, **Last 30 days**, **Last 90 days**, **This month** or **Last month**. These start from today in your clinic's time zone, and the page opens on the last 30 days.
+- **Provider** (listed by name) and **Location** (inactive locations last, and **No location** for visits without one).
+- The choices are kept in the page's link, so you can reload the page or share the link and the same view opens. A choice that is not valid is ignored.
+- Each choice you make appears as a chip with **Clear filters** beside it. **Refresh** shows that it is working, and the figures dim while they update.
+- Every figure on the page uses the same choices, and a visit is counted on the day it fell in its own location's time zone.
+
+### What the figures count
+
+- **Missed rate:** missed visits as a share of the visits that were due. A visit is due once its end time has passed. Cancelled and rescheduled appointments and group appointments are not counted. Visits with no provider or no location are included, and a visit is counted once. The figure at the top is the clinic's total for the range, not a sum of the tables, so it always matches them.
+- **Median time to resolve:** the middle time between a flagged visit's end and the moment it was resolved, across the flagged visits resolved in the range (missed visits, unfinished notes and work not billed). The line under it says how many were resolved.
+- **Open past target:** flagged visits that are still open and older than the ageing limit, out of all that are still open.
+- **Rescheduled:** missed visits that were closed as rescheduled, out of the missed visits in the range.
+- **Recovered:** rescheduled visits where the new visit was completed. **Recovery rate** is recovered divided by rescheduled, and the line under it shows both counts. When there is nothing to compare, the figure shows — and no line.
+- Missed rates by provider, location and week, with a weekly trend, and why visits were missed.
+
+### Revenue at risk
+
+An estimate in your currency. It is not an invoice and not money collected. Use **By location** or **By provider**; each has its own table and total.
+
+- **A visit's value** is the total of its booked lines, including add-ons, counted once. A visit whose lines add up to 0 is a free visit and counts as 0. Only a visit with no lines uses its service's price.
+- **Value missed** is that value minus any no-show or late-cancellation fee already collected for the visit, and never below zero. A fee that is still pending, failed, waived, voided or refunded does not reduce it. **Fees charged** shows what was collected.
+- **At risk** means a missed visit that is still open or was closed as declined or other, and a visit not yet billed that is still open. A visit is counted once, as missed if it is both. Group appointments are not counted.
+- **No price** counts visits that have no lines and no service price, and visits with a line in a different currency from your clinic's. Those add nothing and show a dash when nothing in the group has a price, never 0.
+- The amounts are shown only to people who can see your clinic's net position; everyone else sees the counts and a dash.
+
+### Scorecards
+
+Provider and location scorecards use the same choices. A provider sees their own figures.
+
+## Alerts
+
+Owners, managers and anyone who can manage visits get an in-app notice and one email summary when visits are flagged. The assigned provider also gets an email with counts and appointment times. Neither email names a patient or a reason. Both follow your clinic's email settings (the clinic-wide switch and the **Appointments** category) as well as each person's own notification settings. A "still waiting" alert counts missed visits and unfinished notes only; work that has not been billed has its own line.
+
+## Ozni
+
+Ozni can answer questions about this list, the reports, the recall list, the co-sign queue, outreach results, patient wait times and the [call list for high-risk patients](/practice/work/call-high-risk-patients), and can prepare cards to record how a call went, or cards to record a reason, close, assign, reschedule or mark a No Show, or to draft the invoice for a completed visit (in the Diagnostics edition as well as the full edition, for roles that can open Billing). A visit still gets one invoice: Ozni refuses a second one and points you to **Add to existing invoice**. You confirm every card, and it uses the same steps as this page. Ozni never changes the settings.
+
+<StillStuck />
+
+{/* source of truth: components/clinic/appointment/visit-followup/*, components/clinic/dashboard/settings/visit-followup-settings-card.tsx */}

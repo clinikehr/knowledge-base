@@ -71,7 +71,7 @@ The moment an appointment reaches the status you chose, its unpaid invoice is ch
 Who is actually affected is narrower than it first sounds.
 
 - **Only clients with a saved card are charged.** "Anyone without a card on file is skipped and left for manual collection." Everyone else still needs an invoice exactly as before, so this does not replace your billing process — it removes the easy cases from it.
-- **A card that is declined, or that needs extra verification (3-D Secure), is never force-charged.** You are notified to collect it manually instead. A failed Auto Pay leaves the invoice unpaid, not stuck.
+- **A card that is declined, or that needs extra verification (3-D Secure), is never force-charged.** Auto Pay tries the card again later (see "A charge failed and the client was not billed" below), and you are notified so you can collect it manually instead. A failed Auto Pay leaves the invoice unpaid, not stuck.
 - **Each invoice is only ever charged once**, even with both triggers on.
 - **A receipt is emailed** on every successful charge if you left that switch on.
 
@@ -102,7 +102,15 @@ The badge at the top right of the card should read **● On**. Then run the real
     Only clients with a card on file are eligible. Everyone else is skipped by design and left for manual collection — check whether the client has ever saved a card.
   </Accordion>
   <Accordion title="A charge failed and the client was not billed">
-    Declines and cards needing 3-D Secure are never retried automatically. Collect that one manually; the invoice is still there, unpaid.
+    A declined card, or one that needs 3-D Secure, is tried again automatically, but not indefinitely. Auto Pay makes **up to 3 attempts in total** (the first charge and then up to 2 more), and waits at least **6 hours** after a failed attempt before the next one. After the third failure it stops, and the invoice stays unpaid for you to collect manually.
+
+    Each failed attempt:
+
+    - adds a notice to your clinic's notifications (**Auto Pay needs attention**, shown once per invoice) unless you have muted billing notices;
+    - emails the clinic owner and your clinic email address (unless billing email notices are off), with the reason the charge failed;
+    - emails the client, only if the option to email the client a receipt is on. The email tells them the charge didn't go through and shows the amount and card, and asks them to contact your clinic. It does not contain a link to update their card.
+
+    A saved card that belongs to a previous payment account is not charged: you get the notice, and the client is not emailed.
   </Accordion>
 </AccordionGroup>
 

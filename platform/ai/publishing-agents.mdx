@@ -52,21 +52,26 @@ On Free the **Public UIs** button is not shown at all: "Public Agent UIs are ava
 
 ## Publish a public UI
 
+Only an **owner** or **manager** can publish an agent on a public page: create its public UI, or switch **Live** on. Other team members see **Enable** and **Live** greyed out with "Only an owner or manager can publish an agent on a public page." Anyone who can open the screen can still switch a live page off.
+
 <Steps>
   <Step title="Open Public UIs">
     Select **Public UIs** on the **Agent Builder** page. The **Public Agent UIs** screen shows a live preview beside the editor and a badge counting how many of your allowance you have used.
   </Step>
   <Step title="Choose an agent">
-    Under **Choose an agent**, select **Enable** on the one you want. Only deployed agents that are set to de-identified and use safe tools can be made public; anything ineligible says why on its row. A public agent can check availability, book, and say when the clinic or a provider is away (**Get away dates** — the dates, never why); it can never move, cancel or confirm an existing appointment, or change events, tasks or Out of Office.
+    Under **Choose an agent**, select **Enable** on the one you want. Only deployed agents that are set to de-identified and use safe tools can be made public; anything ineligible says why on its row. Visitors who sign in with their patient portal account can ask about their own information too, and only theirs (see [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in)). A public agent can check availability, book, and say when the clinic or a provider is away (**Get away dates** — the dates, never why). It can confirm, move or cancel only a booking the visitor made through the assistant, using the booking reference the assistant gave them, and send that booking's forms or payment link. It can never change anyone else's appointment, or change events, tasks or Out of Office.
   </Step>
   <Step title="Set the address">
     Your link appears under **Your link**. On Team you can set your own address; on lower plans the address is generated and **Regenerate** issues a new random one. Custom links are a Team feature.
   </Step>
   <Step title="Write what visitors see">
-    Under **Content**, set the **Title**, **Headline**, **Welcome message**, **Input placeholder**, up to six **Suggested prompts** and a **Footer note** (your own note, which stays as you wrote it). The **Show "Powered by ClinikEHR"** line sits beneath it: it stays on for Free, Essential and Starter practices, and Team and Enterprise can turn it off. Under **Branding**, set an accent colour, a **Theme** and a logo.
+    Under **Content**, set the **Title**, **Headline**, **Welcome message**, **Input placeholder**, up to six **Suggested prompts** and a **Footer note** (your own note, which stays as you wrote it, below the line every public page shows: "AI assistant, not a clinician." and your country's emergency line). The **Show "Powered by ClinikEHR"** line sits beneath it: it stays on for Free, Essential and Starter practices, and Team and Enterprise can turn it off. Under **Branding**, set an accent colour, a **Theme** and a logo.
   </Step>
   <Step title="Set the abuse caps">
-    Under **Access & limits**, keep **Live** on, and set **Messages / minute per visitor**, **Daily messages per visitor** and a **Monthly run cap**. Turn on **Require email to chat** if you want visitors identified before they can ask anything — disposable addresses are blocked.
+    Under **Access & limits**, keep **Live** on, and set **Messages / minute per visitor**, **Daily messages per visitor** and a **Monthly run cap**. Turn on **Require email to chat** if you want visitors to give an email before they can ask anything — disposable addresses are blocked. To have visitors prove their address with a one-time link instead, use the **Visitor sign-in** card; see [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in). In **If the assistant can't help right now**, type the line visitors should see when the assistant can't answer (for example "Call our front desk on 555 0100."); see [Limits and busy times](#limits-and-busy-times).
+  </Step>
+  <Step title="Choose how long conversations are kept">
+    On the **Privacy & retention** card, select **Change** to set **Keep conversations for (days)** (0 to 90, starting at 30) and the **Screening of what visitors type**. This card saves on its own. See [Public assistant privacy](/platform/ai/public-assistant-privacy).
   </Step>
   <Step title="Save changes">
     Select **Save changes**. The preview and the live page both update.
@@ -87,6 +92,44 @@ A public UI can also live on your own domain — `assistant.yourclinic.com` — 
 
 **Live** switches the page off without losing the configuration. **Take offline & remove** deletes the public UI entirely: the link stops working immediately, and a new one later gets a new address.
 
+## Which AI models answer visitors
+
+A public UI answers people outside your practice, so every reply on it comes from **Claude models from Anthropic, under our BAA** (our business associate agreement with Anthropic):
+
+| Kind of step | Model |
+| --- | --- |
+| Standard | Claude Haiku 5.5 |
+| Advanced | Claude Sonnet 5.5 |
+
+- **Once an agent has a public UI, the builder's model list shows only these two.** Staff-only agents keep the full list.
+- **An agent you built on another model still works.** If a step names Gemini, GPT, Claude Opus or Claude Fable, the public page runs that step on the nearest of the two above: Opus, Fable, Claude Sonnet 4.6 and GPT-5 run on Claude Sonnet 5.5, and Gemini, Claude Haiku 4.5 and GPT-5 mini run on Claude Haiku 5.5. In the builder, the step's model shows **outside people get** and the model that answers.
+- **It never costs more.** A step that moves to another model is charged the lower of the two credit prices.
+- **Only the public page moves.** A chat on your public UI's page (including one you open yourself to try it) runs on these two models. The builder's **Preview**, evaluations and your agent's other triggers keep the model you chose.
+- If no public model is available, the page says the assistant is temporarily unavailable rather than answering on another model.
+- **Phone calls follow the same rule.** An agent that answers your phone (**Inbound phone call (voice)**) or places calls talks to people outside your practice, so the caller hears Claude Haiku 5.5 or Claude Sonnet 5.5, chosen the same way and charged the same or less. The builder's model list for such an agent shows only these two. If neither is available, the caller hears that the line is having trouble and is asked to hold for a staff member.
+- **No MCP servers for outside people.** A public UI, a phone call it answers or a call it places never reaches an MCP server: an **Agent** step runs without its MCP servers, and an **MCP** step stops the run. Your agent's own tools (availability, booking, clinic information) keep working. The builder says so on those steps.
+
+## Visitors' conversations
+
+Each visitor's chat with a public UI is kept as one conversation, and what is said in it is stored encrypted.
+
+- **Only that visitor's browser can continue it.** The page keeps a private key for the conversation in that browser tab, and the key is never shown to your team.
+- **Not on the Agent runs page.** A visitor's message still appears there as a run, with its status, steps, model and credits, but what the visitor wrote, the replies and any error text are not shown. The run reads "Kept private: this run came from a public chat, so what the visitor wrote is not shown here."
+- **Who can read it:** owners and managers, from a session that has passed two-factor sign-in. Every time someone opens a conversation, the [Audit Log](/platform/security/audit-log) records it.
+- **Getting a copy:** owners and managers, signed in with two-factor, can export the conversations under **Settings** → **System** → **Data Export**, as **Public Assistant Conversations** (see [Data export](/practice/settings/data-export)).
+
+### A visitor can delete their conversation
+
+A visitor can select **Delete conversation** at the top of the chat. They are asked to confirm, then the conversation is deleted from the service, along with any email address they gave for it, and their browser forgets it. The page tells them: "This conversation was deleted from the service; backup copies expire within 7 days." The deletion is recorded in your Audit Log, without the conversation's content. A visitor can still delete their conversation after you switch the page off or your plan changes.
+
+If your practice has placed a legal hold, the conversation is not deleted yet. The visitor sees: "We couldn't delete this conversation right now. Your request has been recorded and it will be deleted as soon as we're allowed to." It is deleted as soon as the hold is released. While the hold is in place, the assistant and its public page cannot be deleted either: release the hold first.
+
+### How long conversations are kept
+
+Each public assistant deletes its conversations a set number of days after their last message: 30 days unless you change it, between 0 and 90 (sensitive mode: at most 30, starting at 7). Deletion is automatic, every 15 minutes, and cannot be undone. Before a message reaches the AI model, common identifiers in it are replaced with placeholders; the **Strict** level replaces more. See [Public assistant privacy](/platform/ai/public-assistant-privacy).
+
+An assistant for a substance use or mental health programme runs in sensitive mode, which the clinic owner declares. See [Sensitive mode for public assistants](/platform/ai/public-assistant-sensitive-mode).
+
 ## Bookings made through the assistant
 
 An assistant that books appointments follows the same rules as your [booking page](/practice/work/booking-page):
@@ -102,8 +145,19 @@ Replies are written into the page as the assistant produces them, rather than ap
 
 Two things worth knowing:
 
-- **The finished reply is what counts.** If the assistant says something like "let me check that for you" before looking something up, that line is replaced by the real answer — the page always ends up showing exactly the reply recorded on the **Runs** page.
+- **The finished reply is what counts.** If the assistant says something like "let me check that for you" before looking something up, that line is replaced by the real answer — the page always ends up showing exactly the reply kept in the visitor's conversation.
 - **Nothing about your limits changes.** A streamed reply is still one message against **Messages / minute per visitor**, your daily limit and your monthly cap, and it debits the same credits.
+
+## Limits and busy times
+
+Every public assistant has the same protections, whatever its plan:
+
+- **A quick security check.** A visitor's first message starts with a short automatic check that they are a person, and a chat without a passed check is refused. After that the conversation carries on for up to two hours without another check. The check always runs on ClinikEHR's own address, including when the chat is on your website or your own domain.
+- **One visitor's pace.** **Messages / minute per visitor** and **Daily messages per visitor** count each conversation's messages, so many people on one network (a clinic's Wi-Fi, a school) are not limited as one visitor. One network also has its own ceiling: 60 messages a minute, and ten visitors' worth of your daily number a day (1,000 with the default of 100, never more than 3,000 unless your daily number is higher). A visitor or network that goes over is asked to wait a moment, or to come back tomorrow.
+- **How many conversations at once.** One public assistant answers up to **25** conversations at the same moment on Essential and **200** on Team. Enterprise is set by your agreement. When it is full, the visitor sees "It’s busy right now. Please try again in a moment." and the page tries again on its own a few seconds later, up to three times.
+- **Messages are a sensible length.** A message over 4,000 characters is refused.
+
+When the assistant can't help right now, because your [agent credits](/platform/ai/credits) have run out, the **Monthly run cap** is reached or it is busy, the visitor sees a plain line, your **If the assistant can't help right now** line under it, and the same support resources every refusal shows.
 
 ## The QR code
 
@@ -140,13 +194,16 @@ Owners and managers see **Last 30 days** on the card: **Opened from the code** a
   </Accordion>
 
   <Accordion title="My agent isn't in the list to enable">
-    Only deployed agents can be made public, and only ones set to de-identified that use safe tools. Deploy it first, and check the reason shown on its row.
+    Only deployed agents can be made public, and only ones set to de-identified that use safe tools; patient portal sign-in does not change that. Deploy it first, and check the reason shown on its row.
   </Accordion>
 
   <Accordion title="I can't set my own address">
     Custom addresses are a Team feature. On Essential, use the generated link, or **Regenerate** for a different one.
   </Accordion>
 
+  <Accordion title="Visitors say the assistant is busy">
+    Each public assistant answers a set number of conversations at once (25 on Essential, 200 on Team; Enterprise by agreement), and the page retries on its own. If visitors see it often, contact support about your plan, and fill in **If the assistant can't help right now** so they know another way to reach you.
+  </Accordion>
   <Accordion title="Visitors are burning through credits">
     Lower **Messages / minute per visitor** and **Daily messages per visitor**, set a **Monthly run cap**, and turn on **Require email to chat**. Switching **Live** off stops it immediately.
   </Accordion>
@@ -174,4 +231,4 @@ Owners and managers see **Last 30 days** on the card: **Opened from the code** a
 
 <StillStuck topic="a public agent link" />
 
-{/* source of truth: components/clinic/agents/agent-ui-settings.tsx; lib/agents/agent-plan.ts; lib/agents/agent-ui-plan.ts */}
+{/* source of truth: components/clinic/agents/agent-ui-settings.tsx; lib/agents/agent-plan.ts; lib/agents/agent-ui-plan.ts; lib/agents/agent-public-models.ts (which models answer visitors, P1a-WS2); components/clinic/agents/agent-ui-privacy-card.tsx and lib/agents/agent-public-disclosure.ts (retention, screening, disclosure line, P1a-WS1c); agent-chat-public PUBLIC_SAFE_TOOLS (decisions 199/200: the visitor's own booking) */}

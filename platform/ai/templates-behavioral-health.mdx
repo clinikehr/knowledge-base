@@ -1,0 +1,84 @@
+---
+title: "Behavioral health template"
+description: "A premium intake and availability assistant for behavioral health, in sensitive mode. It is not therapy and never scores anything."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Behavioral health: intake and availability** template answers questions and books a first appointment for a behavioral health practice. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Answers insurance, programme and availability questions** only from your own text.
+- **Books a first appointment** after the visitor accepts the booking notice.
+- **Asks for a person** when it does not have the answer.
+
+It is intake and availability only. It is not therapy, and it does not ask for a name, date of birth, diagnosis or the reason for care.
+
+## Sensitive mode
+
+The template runs in sensitive mode. The owner declares the programme in the Agent UI, staff need two-factor sign-in, and visitors see the consent text. See [Sensitive mode](/platform/ai/public-assistant-sensitive-mode). If your clinic also treats substance use, you declare that programme in the Agent UI and the Part 2 notice rules apply.
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Insurance accepted and fees** | Required. Plans you accept, whether you offer a sliding scale, and how new clients pay. |
+| **Programmes and services** | Required. What kinds of care you offer, described the way you describe them to the public. |
+
+## The starting red-flag list
+
+It covers **Thoughts of self-harm or of being better off dead** and **Someone is hurting the visitor, or they are not safe**. Both hand the conversation to your team, and the visitor also sees the regional crisis numbers card. The assistant tells them warmly to call their local crisis or emergency number now.
+
+## Forms and the waitlist
+
+This template can list your forms, record that a signed-in client did their homework (the fact and the day, never what they did) and list your own providers so the client can choose.
+
+**A screener the assistant sent.** When the assistant sends a scored screener from the chat and the person's answer shows a risk of self-harm, the conversation takes the same safety path as a crisis typed in the chat, as soon as the form is submitted. The person sees the regional crisis numbers when they submit the form. Your owners and managers get the urgent assistant notice in ClinikEHR, which cannot be muted (and the short email only if you turned on **Email me about crisis conversations** in **Settings → Notifications**). The conversation moves to the **Crisis** list in the Assistant Inbox, and your team still gets the urgent screening alert. The assistant's next reply in the chat is the platform's fixed safety message with the regional numbers, not an answer from the assistant, and the conversation stays in the safer supportive mode after that. If the person had already triggered the safety path in that conversation, nothing is sent twice. The rule is the one your screening forms already use: the standard suicide-risk question on the PHQ-9, plus any extra items you set under the screening display settings. It adds no second rule. The person is never shown a score or told why, and nothing in the message names the screener. If the assistant sent the same open form again in a newer conversation, the person's answer reaches the conversation they are in now. This applies to a form the assistant sent from a conversation; a form opened any other way still shows the crisis numbers and alerts your team, but is not connected to a chat.
+
+It can also **send a form** and **add someone to the waitlist** from the chat, the quiet way. A form link arrives from a general sender with a plain subject and no practice, programme or form name, and it opens on a general address. A wait-list request goes to the Assistant Inbox, where only the people who answer this assistant's conversations see it: it is not added to your contacts or CRM, so no marketing or front-desk screen shows it. Neither is sent until the visitor has read and accepted the notice, neither follows a patient who has turned those emails off, and a single person can only be sent a few a day. If the assistant cannot send one the quiet way, it says so and offers to ask a person.
+
+The booking notice lists this plainly: "We may email you a form link or add you to the wait list; the email names no service." Visitors who accepted the notice before this line was added are asked to accept it again.
+
+## Signing in during the chat
+
+New visitors chat without an account. A visitor who has a patient portal account can sign in to it during the same conversation, and the conversation then continues as theirs, so the assistant can log their homework and match them with a provider. Signing in never merges two people's chats: if the account already has a conversation here, that one stays as it is and this one stays a conversation without an account. The sign-in option appears once your patient portal offers it for assistants.
+
+## What it never does
+
+- It never scores or interprets anything, and never counsels.
+- It never diagnoses or promises an outcome.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

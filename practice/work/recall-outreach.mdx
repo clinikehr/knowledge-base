@@ -1,0 +1,62 @@
+---
+title: Send recall and missed-visit messages in bulk
+description: "Message up to 50 patients at a time who are due back or missed a visit, and see how many booked afterwards."
+icon: /images/icons/mail.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic', 'lims']} plans="Paid plans" roles="Staff who manage uncompleted visits. An owner or manager turns it on" />
+
+**Outreach** lets staff send a "time to book your follow-up" message to patients on the recall list, or a "we missed you" message to patients who did not attend, by email or text. You choose who and when: every bulk send is started by a person. A clinic can also let recall messages go out by themselves a set number of days before the due date, which is off until an owner turns it on.
+
+<Path steps={['Appointment', 'Outreach']} />
+
+<TaskHeader before="Recall is on, and patients are on the recall list" time="A couple of minutes" after="Messages sent, with the patients who were skipped explained" />
+
+## Send messages
+
+<Steps>
+  <Step title="Choose the list">
+    Select **Recall** for patients due back, or **Missed visits** for patients who did not attend.
+  </Step>
+  <Step title="Choose patients">
+    Tick the patients, or **Select up to 50**.
+  </Step>
+  <Step title="Send">
+    Select **Send email** or **Send text**, and confirm. The result says how many were sent and why anyone was skipped.
+  </Step>
+</Steps>
+
+The message names your clinic and gives your booking link. It never includes a reason, a note or anything clinical.
+
+### Who is skipped
+
+Each patient is checked on their own. Someone is skipped, with the reason shown, when the booking is private, they have chosen not to receive this kind of message, they have not agreed to texts, there is no email or phone on file, they were already messaged, or the clinic has reached its daily limit. Texts are sent through the clinic's registered number. In a test environment nothing is actually sent, and the result says so.
+
+## See the results
+
+Select **Results** and pick a period. You see how many messages were sent, how many patients booked an appointment within 30 days afterwards, and the conversion rate. It shows counts only, never names.
+
+## Who can do this
+
+| Action | Who can do it by default | Governed by |
+| --- | --- | --- |
+| Send messages | Owner, manager, and anyone ticked for it | **Manage uncompleted visits** permission |
+| Turn recall and automatic recall on | Owner or manager | Role |
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="Nobody is sent a message">
+    Open the result: it names why each patient was skipped. If the daily limit was reached, the rest can go the next day.
+  </Accordion>
+  <Accordion title="I can't see Outreach">
+    Visit Follow-up is on paid plans and an owner or manager turns it on.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />

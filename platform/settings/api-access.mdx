@@ -11,7 +11,7 @@ import { StillStuck } from '/snippets/support.mdx';
 
 {/* source of truth for the "API add-on" section below: docs/ClinikEHR_API/IMPLEMENTATION_WAVES.md decisions W39-W47 (owner, 2026-09-28). Written to be true the day this release merges — the add-on cannot be bought before then. */}
 
-<Availability editions={['all']} plans="Team and Enterprise — Business and Enterprise on the Pharmacy and Diagnostics editions" roles="Owner, manager, developer, CTO, or staff granted the API access permission" />
+<Availability editions={['all']} plans="Team and Enterprise — Business and Enterprise on the Pharmacy and Diagnostics editions" roles="Owner, manager, or staff granted the API access permission (a developer or CTO has it ticked by default)" />
 
 **API access** lets another system — your own website, a partner's software, an internal report — read your inventory straight out of ClinikEHR, without anyone exporting a file by hand. You choose exactly what it can see when you create the key, and you can switch it off at any moment.
 
@@ -25,12 +25,14 @@ import { StillStuck } from '/snippets/support.mdx';
 
 ## What this tab controls
 
+The page is split into four sub tabs: **Keys** (the **Allow API access** switch, your keys and automatic acceptance), **Connections** (the organizations connected to your practice and your insurer links), **Listing and stock** (getting listed with network partners, and where pharmacy stock comes from) and **Plan and add-on** (the API add-on). **Keys** opens first. The **Plan and add-on** sub tab is not offered on the stock-report-only plan.
+
 | Control | What it does | Default |
 | --- | --- | --- |
 | **Allow API access** | Master switch for the whole workspace. With it off, no key on this workspace can answer a request, even one you already created | Off |
 | **Create key** | Opens the panel for a new key. Creating a key needs a session that has just passed your second factor; if yours has not, you are asked to verify first (**Verify now**), and if you have not set up two-factor you are taken to set it up. See [Two-factor authentication](/platform/security/mfa#actions-that-always-ask-for-your-second-factor) | — |
 | **Key name**, in the panel | A label so you can tell keys apart later — name it for the system that will use it, not for yourself | — |
-| **Permissions**, in the panel | What this specific key is allowed to read. Every permission in this release is read-only — a key can look, never change anything. Inventory permissions are always offered; patient-record permissions (below) only once your clinic's **API add-on** is active and you've accepted the **API data agreement** | None selected — choose what this key may read |
+| **Permissions**, in the panel | What this specific key is allowed to read. Every permission in this release is read-only — a key can look, never change anything. Inventory permissions are always offered; patient-record permissions (below) only once your clinic's **API add-on** is active, or your clinic is on Enterprise, and you've accepted the **API data agreement** | None selected — choose what this key may read |
 | **Expires**, in the panel | The date the key stops working on its own. Required, and at most 12 months from today | — |
 | **Allowed IP addresses**, in the panel | Restricts this key to specific addresses or ranges. A request from any other address is refused, even with the right key. Leave it blank to allow any address | Any address |
 | A key's row (a card on a phone) | Opens a panel showing that key's name, **Key ID**, every permission, when it was created, last used and expires, its allowed addresses and its status. The key itself is never shown there — it was shown once, when you created it | — |
@@ -44,7 +46,7 @@ import { StillStuck } from '/snippets/support.mdx';
 - **Catalogue** — item names, strengths, forms, barcodes and prices.
 - **Stock levels** — exact quantities, by location and batch.
 
-**What each patient-record permission means** (offered only once the **API add-on** below is active and you've accepted the API data agreement — greyed out, with the reason shown, until then; if your clinic requires two-factor authentication for staff, you must also complete it yourself before these are enabled for you):
+**What each patient-record permission means** (offered only once the **API add-on** below is active, or your clinic is on Enterprise, and you've accepted the API data agreement — greyed out, with the reason shown, until then; if your clinic requires two-factor authentication for staff, you must also complete it yourself before these are enabled for you):
 
 - **Appointments — read** / **Appointments — book, reschedule, cancel**
 - **Patients — read** / **Patients — create / update**
@@ -52,7 +54,16 @@ import { StillStuck } from '/snippets/support.mdx';
 - **Drug requests — read** / **Drug requests — create / cancel / confirm substitution**
 - **Dispensing history and flags — read** (what was dispensed to a linked patient, and the refill and duplicate-dispensing flags recorded for them; never a price or another customer)
 
-A key only ever sees what you selected for it. There is no permission in this release for your CRM, or for a sale's price or total, or who served it.
+**What each agent permission means.** These let another system talk to your published agents through the API. They need the **API add-on** below, or Enterprise. Your permissions list shows them under **Agents**:
+
+- **Agents - read** — list your agents and read their public page settings. Never an agent's instructions, tools or model.
+- **Agents - change the public page** — change how an agent's public page looks and whether it is on. It cannot change the model, the tools or the sensitive-programme setting.
+- **Agents - usage** — counts of an agent's conversations and turns by day. No text and no price.
+- **Agent conversations - start, message and delete**, and **Agent conversation transcripts - read**, which carry conversation text, sit under **Patient records** and need the API data agreement like the other patient-record permissions.
+
+**A sensitive assistant takes no conversations through the API,** whatever a key was given. Only you, the owner, can turn the sensitive-programme setting on or off, in the product. See [Sensitive programmes](/platform/ai/public-assistant-sensitive-mode).
+
+A key only ever sees what you selected for it. A key you create has no permission for your CRM, or for a sale's price or total, or who served it. A connected **organization** can be granted more; see [What a connection can be granted](#what-a-connection-can-be-granted).
 
 Your API settings and keys — never the secret itself — are included when you export this clinic's data. See [Data export](/platform/security/data-export).
 
@@ -147,13 +158,22 @@ There is no directory or search for this — the other organization can only rea
 - **Manage**, then **Revoke**, then confirming **Revoke connection** ends that organization's access immediately. This cannot be undone — if they need access again, they need a brand-new code from you.
 - A declined or revoked connection sits in a collapsed **History** section at the bottom of the list, so today's view stays focused on what needs your attention.
 
-<Info>
-  Patient information is not part of any connection yet. A request may list it, but approving it has no effect today — the platform does not yet allow any key to read patient data, for any **organization** you connect. The **API add-on** below is different: it is about keys **you** create for your own systems, not about what you share with someone else's.
-</Info>
+### What a connection can be granted
+
+What you can tick for an organization depends on your plan:
+
+| Your plan | An organization can be granted |
+| --- | --- |
+| **Team** (and the Business plans) | Your inventory, appointment availability (open times, no patients), and your CRM pipelines and their stages. Not CRM contacts or activities, not booking, rescheduling or cancelling appointments, and no patient information |
+| **Enterprise** | Everything Team allows, plus CRM contacts and activities, booking, rescheduling and cancelling appointments, and patient information |
+
+**Patient information needs more than Enterprise.** An organization can ask for a patient-information item only after ClinikEHR has reviewed it and approved it for that kind of information. It must also have accepted the current data-protection addendum, and you record a basis for sharing when you approve. Even then, it reaches only the patients you have linked to the connection (below).
+
+The **API add-on** below does not change any of this: it is about keys **you** create for your own systems, not about what you share with someone else's.
 
 ### Which patients an organization can reach
 
-When a connection does eventually cover patient records, it will only ever reach patients you have specifically **linked** to it — never your whole patient list. From a connection's **Manage** screen you will be able to link an existing patient, or end a link at any time; a patient the organization creates through its own systems is linked automatically. A recorded **basis** for sharing (for example, that the patient is the organization's own enrollee) is required before any patient-data item can be approved at all.
+A connection that covers patient records only ever reaches patients you have specifically **linked** to it, never your whole patient list. From a connection's **Manage** screen you can link an existing patient (**Link a patient**), or end a link at any time (**End link**); a patient the organization creates through its own systems is linked automatically. A recorded **basis** for sharing (for example, that the patient is the organization's own enrollee) is required before any patient-data item can be approved at all.
 
 A patient's own profile shows an **External access** card: which organizations are linked to that patient, since when, on what basis, and the last thing that was shared with them. While sharing is not switched on, the card says so and nothing can be received. Opening the card is recorded in your audit log.
 
@@ -162,7 +182,7 @@ Patients can see this too. In the patient portal, **Privacy & Security** has a *
 To keep your own copy, go to **Settings** → **Data Export** and choose the **API access** group: **Linked Patients** and **Disclosures**.
 
 <Info>
-  Not available yet. Sharing a patient's information with an outside organization stays off for every clinic until the platform's own agreement with that organization is in place — the mechanism above is built, but nothing is shared today, regardless of what a connection lists.
+  Nothing about a patient reaches an organization unless every condition in [What a connection can be granted](#what-a-connection-can-be-granted) holds: your clinic on Enterprise, the organization reviewed and approved by ClinikEHR for that kind of information, its data-protection addendum accepted, a basis recorded, and the patient linked.
 </Info>
 
 ## Insurer links — tell us which connected organization is an insurer
@@ -184,7 +204,7 @@ Linking does not grant anything by itself. The organization still needs the insu
 
 ## The API add-on — reach your own patient records
 
-By default, a key you create can read your workspace's own non-patient data. The **API add-on** is what will open everything else your own keys can reach: patients, appointments, clinical notes, your CRM, and your full inventory — still only with keys you create yourself, for your own systems. It does not change what a connected **organization** can see (that stays as described above, and above Team is available on the Pharmacy and Diagnostics Business plans too).
+By default, a key you create can read your workspace's own non-patient data. The **API add-on** opens your own patient records to keys you create yourself, for your own systems: patients, appointments, clinical notes, drug requests, dispensing history and agent conversations, once the owner accepts the API data agreement. On **Enterprise** these are included. Your CRM is not offered to your own keys on any plan. It does not change what a connected **organization** can see (that stays as described above, and above Team is available on the Pharmacy and Diagnostics Business plans too).
 
 <Note>
   **EvidenceMD needs the same two things.** Using EvidenceMD, either as your note assistant or as a connected tool in Agent Studio, requires the add-on (or an Enterprise agreement) to be active **and** the current API data agreement to be accepted. If either is missing, EvidenceMD is refused with a message naming which one, and a connection you made earlier is kept, not deleted — it works again once both are in place.
@@ -197,7 +217,7 @@ By default, a key you create can read your workspace's own non-patient data. The
 | | |
 | --- | --- |
 | **Price** | \$250 a month (₦375,000), on top of your plan. Yearly: \$2,400 (₦3,600,000) |
-| **Available on** | **Team**, **Business** (Pharmacy and Diagnostics) — plans that already have API access. Enterprise includes everything the add-on opens, in your contract, at no extra charge, once it exists |
+| **Available on** | **Team**, **Business** (Pharmacy and Diagnostics) — plans that already have API access. Enterprise includes everything the add-on opens, in your contract, at no extra charge |
 | **Included use** | 2,000,000 requests a month; beyond that, \$0.30 (₦450) per 1,000 requests — billed on your next invoice, never interrupted |
 | **Connected organizations** | Up to 10, once you have the add-on (3 without it) |
 | **Before it's bought** | Nothing about this changes until you buy it — your existing keys keep working exactly as they do today |
@@ -269,7 +289,7 @@ Available on **any paid plan** — Starter and above — unlike the rest of this
   </Step>
 </Steps>
 
-**Browse integrations** is for choosing among several organizations rather than the one offered by name. Each entry shows a category (**Marketplace**, **HMO / payer**, **Analytics**, **Logistics** or **Other**) and, when the organization has supplied them, a description and links. If none are listed you'll see **No integrations are listed yet.** A listing gives an organization no access by itself — **Request connection** shares only your listing profile and availability bands, never exact quantities, customers or sales, unless you turn on **Share prices** yourself.
+**Browse integrations** is for choosing among several organizations rather than the one offered by name. Each entry shows a category (**Marketplace**, **HMO / payer**, **Analytics**, **Logistics** or **Other**) and, when the organization has supplied them, a description and links. Entries ClinikEHR features appear first; the rest follow in name order. ClinikEHR can also hide an entry, which takes it off the list for every clinic, without changing any connection you already have. If none are listed you'll see **No integrations are listed yet.** A listing gives an organization no access by itself — **Request connection** shares only your listing profile and availability bands, never exact quantities, customers or sales, unless you turn on **Share prices** yourself.
 
 For a pharmacy with more than one branch under the same owner, **List with other branches** lists every eligible branch at once — a branch that is not on a paid plan, or has no saved profile, is skipped and shown as such, never listed silently.
 
@@ -318,10 +338,10 @@ Confirming which items are which medicine, and seeing which items have nothing p
     No — revoking is permanent. Create a new key with the same permissions and give the new one to the integration instead.
   </Accordion>
   <Accordion title="I need a permission that isn't listed">
-    Inventory permissions (Availability, Catalogue, Stock levels) and patient-record permissions (Appointments, Patients, Clinical notes, Drug requests, Dispensing history and flags) exist in this release. CRM and sales permissions aren't available yet.
+    A key you create can carry inventory permissions (Availability, Catalogue, Stock levels), agent permissions, and patient-record permissions (Appointments, Patients, Clinical notes, Drug requests, Dispensing history and flags). CRM and sales permissions are not offered to your own keys. A connected organization can be granted CRM pipelines on Team, and CRM contacts and activities on Enterprise; see [What a connection can be granted](#what-a-connection-can-be-granted).
   </Accordion>
   <Accordion title="Patient-record permissions are greyed out in the key-creation panel">
-    Two separate things can cause this, and the panel names which: either your clinic's API add-on isn't active yet, or the current API data agreement hasn't been accepted (the owner does this from the add-on card above) — or, if your clinic requires two-factor authentication for staff, you haven't completed it yet this session. Buying the add-on and accepting the agreement clears the first two; signing in with two-factor clears the third.
+    Two separate things can cause this, and the panel names which: either your clinic's API add-on isn't active yet (and your clinic is not on Enterprise), or the current API data agreement hasn't been accepted (the owner does this from the add-on card above) — or, if your clinic requires two-factor authentication for staff, you haven't completed it yet this session. Buying the add-on and accepting the agreement clears the first two; signing in with two-factor clears the third.
   </Accordion>
   <Accordion title="A key that has the right permission still gets refused">
     Check its **Allowed addresses** column. If it shows a count rather than **Any**, the key only answers from those specific addresses or ranges — a request from anywhere else is refused, even though the key and its permissions are correct. Either send the request from an allowed address, or create a new key with no address restriction.

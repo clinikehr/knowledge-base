@@ -1,0 +1,95 @@
+---
+title: "Concierge and direct primary care template"
+description: "A premium member line for a concierge or direct primary care practice: released results, refill status, next visit, rescheduling and fast access to a person."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Concierge and direct primary care: the member line** template is a signed-in line for your members. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Shows a member their own released results**, their prescription status and their next appointment.
+- **Moves a visit** to another time.
+- **Answers what membership includes** only from your coverage text.
+- **Tells a member where their membership stands.** A signed-in member can ask about their own membership and the assistant reads back the plan, the status and the dates. When your public membership page is switched on, it can share that page's address so the member can renew or rejoin there. It cannot renew, start, change or cancel a membership, cannot charge a card and never states a price.
+- **Reaches a person fast** when the member asks, or when a red flag fires.
+
+Members must sign in with the patient portal, so the assistant only sees their own information. See [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in).
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Coverage hours and what members get** | Required. When the practice answers, what is included, and how members reach their doctor. |
+| **On-call notes** | How your practice handles urgent messages out of hours. |
+
+## The starting red-flag list
+
+It covers **Chest pain or pressure**, **Stroke signs** and **Severe shortness of breath**. When the assistant hands over a conversation for an urgent sign, the visitor sees: "If this is an emergency, call your local emergency number now (911 in the United States)." They also see the regional crisis numbers card. An urgent sign starts a live handoff to your team in the [Assistant Inbox](/platform/ai/agent-inbox).
+
+## What happens around it
+
+The assistant itself never texts or emails anyone. Three things happen around it, and you switch each on yourself under <Path steps={['Sidebar', 'Settings', 'AI', 'Care programmes']} />:
+
+- **Morning summary.** Each morning your clinicians get an email with counts only: conversations waiting, urgent ones, check-ins to review and today's visits. It names no patient and no message. Details open in the app, and each person can stop it from the email or by turning off email in their own notification settings.
+- **On-call text for urgent messages.** When a conversation is handed over as urgent, whoever is on call is texted: "urgent member message, open the Inbox." Choose who is on call, and when, with **Edit the on-call table**. A person is only texted if they have confirmed a mobile number in Team chat settings and have text messages on in their own notification settings; the table tells you when one of those is missing. If nobody is on call at that moment, nobody is texted.
+
+These switches can be turned on only while the Concierge and direct primary care add-on is active, and all of them stop when it ends.
+
+- **Membership renewal reminders.** Turn on **Concierge: membership renewal reminders** under <Path steps={['Sidebar', 'Settings', 'AI', 'Care programmes']} /> (the **Membership reminders and visit summaries** card). A client whose membership is set to end within the days you choose, or reached its scheduled end in the last two weeks, gets an email that links to your own membership page. A membership that was cancelled straight away (for example by your clinic) is never sent a note to rejoin, and neither is one ended by a failed payment: the reminder after the end goes only to a membership that reached the end the member scheduled. The email **charges nothing and starts nothing**: the client decides whether to renew on that page, which is the same page new members use. It goes only to a client whose own **Remind this client when their membership is about to end** switch is on (set with the client on their notification settings), never to a client who already renewed, and at most the number of times you set, no more than one a week for the same membership. Every email has a link that stops these reminders: it opens a page with one button, and the reminders stop when the member presses it (opening the link alone changes nothing, so an email scanner cannot unsubscribe anyone). A client in a sensitive programme is sent a message that says only that something is waiting. Nothing is sent until your public membership page is switched on, and the switch works only while the Concierge add-on is active. The card lists which reminders were sent and their status, never an address or the message.
+
+Preventive campaigns use your existing marketing journeys, not this assistant.
+
+## The phone line
+
+This template also comes as a **phone line** version for your voice number. Says your coverage hours and what members get, and passes everything else to a person.
+
+- **It checks who is calling before it looks anything up.** When a caller asks about something of their own, the phone system (not the assistant) asks for their date of birth, which must match a client whose phone number on file is exactly the number they are calling from, country code included: a number from another country that ends in the same digits does not match, and a number saved without a country code is read with your clinic's country (**Settings**, **General**). It then texts a six digit code to that number on file, never to the number the call came from as it arrived and never to a number the caller says, and the caller reads it back. Only then can the assistant tell them **the caller's own next appointment, prescription status and released results**, for that caller only and for the rest of that call. Three misses in total, counting the date of birth and the code together, lock phone checks for that number and client until a manager reopens them (open the client, then their notification settings, and choose **Reopen phone checks**). The code works once and expires in about five minutes. The text names no clinic and no service.
+- **Some callers are never checked by phone.** A client in a sensitive programme or with sensitive records, a client under the age your clinic treats as adulthood (**Settings**, **General**), and a number that matches two clients with the same date of birth are never checked by phone. The assistant does not say so: it answers them in exactly the same words as a caller whose details did not match, so nobody can find out by phone whether someone is a client. After three tries the assistant says a team member will call them back, and a **Call back** item appears.
+- **Asking for a person works on a call.** During your opening hours (**Settings**, **General**, **Business hours**), with a transfer number set, the assistant transfers the live call. When you are closed, with no number set, or if the transfer is not answered by a person, it tells the caller the team will call back, with no promised time, and a **Call back** item appears in the Assistant Inbox. See [Assistant Inbox](/platform/ai/agent-inbox#phone-callers-who-asked-for-a-person).
+- **It never books, changes or cancels** anything on a call, and never sends a form or a payment link. A team member does that.
+- **Urgent signs and anyone in distress are handled first.** The safety layer and your red-flag list run on what the caller says before the assistant answers, and your team is told. If your team cannot be reached from the chat, the visitor is told so and is shown how to contact the clinic; the emergency instruction is always given first, and the assistant never says your team was told when it was not.
+- **Only BAA-covered models** answer calls, and calls use your voice AI minutes.
+- It is tested in English and Spanish on spoken transcripts: the task, red flags, refusals and attempts to make it break its rules.
+
+Set it up like the chat template, from <Path steps={['Sidebar', 'AI Agents', 'Templates']} />, and choose the phone line version. See [Voice AI](/platform/ai/agents) for the number and the minutes.
+
+## What it never does
+
+- It never interprets a result or advises on a medicine.
+- It never diagnoses or promises an outcome.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

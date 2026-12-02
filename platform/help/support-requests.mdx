@@ -1,0 +1,138 @@
+---
+title: Support requests
+description: "Send a request to ClinikEHR Support from inside the app, follow its status and replies in Settings → Support, rate the help you got, and see who in your clinic can read which request."
+icon: /images/icons/life-ring.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+
+{/* Source of truth: docs/SuperAdmin/IMPLEMENTATION_PLAN.md §3.24 (D6, D11, D17, D18, D20, D27), built in slices P2-2 and NF-1b (linked status). Written to be true the day Settings -> Support ships. */}
+
+<Availability editions={['all']} plans="All plans" roles="Every staff member sends and follows their own requests. Owners and managers also see all of the clinic's" />
+
+**Support** is where you send a request to **ClinikEHR Support**, the team that makes ClinikEHR, and follow it until it is sorted. Every request has a number, a status, and the full conversation with our team. We reply there, and we email you when a request moves.
+
+<Path steps={['Sidebar', 'Settings', 'Support']} />
+
+You can also open it from the **?** Help button (**Support requests**) or from your profile picture menu (**Help** → **Support requests**). Staff who cannot open the rest of Settings still reach this page.
+
+<TaskHeader
+  before="You are signed in to the clinic the request is about"
+  time="A couple of minutes"
+  after="A request with a number, which you follow on this page and by email"
+/>
+
+<Tip>
+  Many answers are already in the Help Center, and Ozni can find them for you. Try that first: it is usually faster than waiting for a reply.
+</Tip>
+
+## Send a request
+
+<Steps>
+  <Step title="Select New request">
+    A panel opens.
+  </Step>
+  <Step title="Give it a title and choose what it is about">
+    **Title** is a short line, for example "Invoices will not save". **What is it about?** offers **Something isn't working**, **How do I do something**, **Billing and plans**, **My account or sign-in**, **Data export or deletion**, **Suggest an improvement** and **Something else**.
+  </Step>
+  <Step title="Describe it">
+    Say what you were trying to do, what happened instead (the exact words of any message on screen) and roughly when. Leave out patient names and clinical details unless we need them to help: a record or invoice number is enough for us to find it.
+
+    As you type, **These Help Center articles might answer it** may list up to three Help Center pages. Open one if it helps; if not, carry on and send the request. If what you typed looks like it includes patient details, we do not search the Help Center with it, and the panel says so.
+  </Step>
+  <Step title="Tick what applies">
+    - **This contains health details**: only you and the clinic owner will see the request's messages. A manager sees that it exists, not what it says. If what you wrote looks like it includes patient details (a date of birth, a record number, or a client's name beside a diagnosis), we mark the request this way for you and say so when it is sent. Your request is still sent. If our support team reads a request that tells a patient's health story, they can mark it this way too, and the request is then shown to you and the clinic owner only.
+    - **This stops our clinic working**: we look at these first.
+  </Step>
+  <Step title="Select Send request">
+    You get the request number straight away, and an email confirming we have it.
+  </Step>
+</Steps>
+
+Because you are signed in, a request sent from inside the app counts as coming from you. That is why we can act on account requests (a sign-in problem, a change of owner) sent this way, which we cannot do from an email alone.
+
+You can send up to 20 requests a day. If you have more to tell us, reply on an open request instead.
+
+## Follow a request
+
+The list shows each request's number, title, what it is about, when it was sent and its status. Select a request to open it.
+
+| Status | What it means |
+| --- | --- |
+| **Submitted** | We have it, and it is waiting for someone on our team |
+| **In progress** | Someone on our team is working on it |
+| **Waiting on you** | We have replied and need something from you before we can go on |
+| **Resolved** | We think it is sorted |
+| **Closed** | Finished. Start a new request if you still need help |
+
+To answer, write in the box at the bottom of the request and select **Send reply**. A reply on a request that was **Waiting on you** sends it back to our team. A reply on a **Resolved** request opens it again.
+
+The filter at the top shows **All requests**, only **Open** ones, or **Resolved and closed** ones.
+
+## When our team is fixing the problem
+
+Sometimes a request is about a problem in ClinikEHR itself, one that other clinics may have run into too. When our team links your request to a problem it is fixing, the request shows where that fix stands, beside its status in the list and at the top of the request:
+
+| You see | What it means |
+| --- | --- |
+| **We're working on it** | Our team has found the problem behind your request and is fixing it |
+| **Fixed** | The problem behind your request is fixed |
+
+Once it is fixed, the request may also show **What changed**: a short note from our team about the fix. A member of our team checks every note before any clinic sees it, so a request can show **Fixed** for a while before the note appears.
+
+If you still see the problem after it shows **Fixed**, reply on the request and we will look again. A request with neither line is not linked to a known problem; our team is working on it in the usual way.
+
+## Requests our team opens for you
+
+Sometimes our team writes to you first, for example to say an export is ready, or after you reached us by phone or WhatsApp. That request appears in this same list with our message at the top, and its status is **Waiting on you**. Owners and managers see it under **All requests** and can reply there, like any other request. Our internal notes are never shown.
+
+A request our team writes down from a call or a WhatsApp message is shown to the person who sent it, when we can tell who they are, and to your owners and managers. If we cannot tell which clinic it belongs to, it does not appear in any clinic until we have linked it.
+
+## Rate the help you got
+
+When a request is **Resolved**, it asks **How did we do?** Choose **Good**, **Okay** or **Bad**, add a comment if you like, and select **Send rating**. Each request can be rated once.
+
+## Who sees which request
+
+| Who | What they see |
+| --- | --- |
+| Any staff member | The requests they sent themselves |
+| Owners and managers | **My requests** and **All requests**, which lists every request sent from the clinic and who sent it |
+| A request marked **This contains health details** | Its title, messages and whether **We're working on it** or **Fixed** are shown only to the person who sent it and the clinic owner. A manager sees its number, status and dates, and a note saying why the rest is hidden |
+
+Opening a request is recorded in your clinic's audit log.
+
+## Emails we send about a request
+
+We email the person who sent the request when we receive it, and when it moves to **In progress**, **Waiting on you** or **Resolved**. The email gives the request number and its status, with a button that opens it in ClinikEHR. It never includes the request's title or what anyone wrote in it.
+
+These emails follow your own **Product & account emails** switch in your account notification settings. If you turn that off, the page here is still up to date.
+
+## Send a request through Ozni
+
+You can also ask Ozni where your requests stand, for example "Is the invoice problem I reported fixed yet?". Ozni tells you the same status this page shows, including **We're working on it** or **Fixed**, and offers to open the request so you can read our replies and the note about the fix. Owners and managers can ask about every request the clinic sent.
+
+If Ozni could not answer your question, it can send the request for you. It shows a card with the title, what the request is about, what will be sent with it, and a **Send to support** button. Nothing is sent until you select it. See [What Ozni can do](/platform/ozni/what-ozni-can-do#contact-clinikehr-support).
+
+A request Ozni sends includes the screen you were on, your edition and plan, your browser, and any error reference you gave. Patient names, dates and contact details are removed from what Ozni writes. Ozni asks before it includes your conversation, and then it attaches a copy with names, contacts, dates and ids removed. If any could not be removed automatically, the request is sent without the conversation, and Ozni says so.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Can I send a file?">
+    Not yet. Describe what you see, and copy the exact words of any message. If we need a file, we will tell you how to send it safely.
+  </Accordion>
+  <Accordion title="Can I still email support@clinikehr.com?">
+    Yes. Please do not email health details: a request sent from inside the app is the safe place for them.
+  </Accordion>
+  <Accordion title="A colleague left the clinic. What happens to their requests?">
+    They stay with the clinic. Owners and managers can still see them under **All requests**.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Contact support](/platform/help/contact-support), every way to reach us
+- [Troubleshooting](/platform/help/troubleshooting), the problems we see most often

@@ -1,0 +1,74 @@
+---
+title: Public assistant safety
+description: "What a public assistant does when a visitor may be in crisis, which emergency resources it shows in each country, and what it cannot do."
+icon: /images/icons/shield-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" />
+
+Every public assistant checks each message a visitor sends for signs that they, or someone with them, may be in danger. The check is built in. It is on for every public assistant, it runs on every message, and nobody can switch it off, including you.
+
+<Warning>
+A public assistant is **not a monitoring service**. Nobody watches its conversations in real time, and it cannot send help to anyone. It shows the visitor where to get help and tells your team, and that is all it can do.
+</Warning>
+
+## What the visitor sees
+
+The assistant decides how worrying a message is, then answers in one of three ways.
+
+| What the message shows | What the visitor sees |
+| --- | --- |
+| Nothing worrying | The assistant's normal reply. |
+| Possible distress (for example hopelessness, feeling like a burden, a relapse) | A short supportive line, the assistant's reply, and the **If you need help now** card. |
+| Immediate danger (for example thoughts of suicide, self-harm, an overdose, someone in danger, a medical emergency) | The assistant's reply is replaced by a fixed safety message. The message stays pinned at the top of the chat, and the **If you need help now** card is shown. |
+
+- **The check happens before anything else.** If the assistant cannot answer a message, for example because it has run out of credits or is busy, the visitor still gets the safety message and the card. If the assistant has been switched off or its plan has lapsed, its page still shows the **If you need help now** card for your country and, for a sensitive assistant, your fallback contact.
+- **Very long messages are not accepted.** A message over 4,000 characters is turned away with a request to send a shorter one, and the card is shown with it.
+- **After a message that shows immediate danger, the conversation stays in a supportive mode.** The assistant stops helping with anything else, such as booking, and only offers brief, supportive words and the resources. It stays that way for the rest of the conversation.
+- **The safety message and the card are fixed.** Your welcome message, footer note or instructions to the assistant cannot change or remove them.
+- **The assistant reads English and Spanish.** A message in Spanish gets the safety message in Spanish.
+- **What the assistant writes is checked too.** A reply that would describe a method of self-harm or a dangerous dose is never shown, and the visitor sees the safety message instead. A reply that names an emergency number that is wrong for your country is replaced in the same way.
+
+## The resources shown in each country
+
+The resources come from your clinic's **Country** (**Settings → General**). They never come from your billing currency.
+
+| Your clinic's country | What the card shows |
+| --- | --- |
+| United States | **988 Suicide & Crisis Lifeline**: call or text 988 · **Emergency services**: call 911 · **SAMHSA National Helpline**: 1-800-662-4357 · **Poison Control**: 1-800-222-1222 |
+| Nigeria | **Emergency services**: call 112 · **NDLEA drug helpline**: 0800 1020 3040 (free, 24 hours) |
+| Any other country | "Please contact your local emergency services or go to the nearest hospital." |
+| No country set | "Please contact your local emergency services or go to the nearest hospital." |
+
+- **Numbers are shown only for a country with its own list.** Today that is the United States and Nigeria. Visitors in every other country see the line without numbers, and never see another country's numbers.
+- **In Nigeria, a suicide or crisis line will be added once its number has been confirmed.** Until then, the card lists the emergency number and the drug helpline.
+- **If your clinic's country is wrong or missing, the card will be wrong for your visitors.** Check **Country** in **Settings → General**.
+
+## What your team is told
+
+When a message shows immediate danger, every owner and manager with a sign-in gets an urgent notification in ClinikEHR: **A visitor to a public assistant may be in crisis**.
+
+- **The notification cannot be muted.** It ignores notification settings, and it stays until someone acknowledges it.
+- **It says what happened and nothing more.** It never includes the visitor's message or anything that identifies them.
+- **One notification per conversation per day.** A visitor who keeps writing does not set off a new one with every message.
+- **There is an hourly limit for each assistant.** If an unusual number of conversations show immediate danger within an hour, further notifications for that assistant are held back, and you get one urgent notification instead: **Crisis alerts from a public assistant are paused for this hour**. Every visitor is still shown the safety message and the card.
+- **It stays in ClinikEHR, and is not in your daily summary email.** By default the notification is not emailed. To also get an email, an owner or manager turns on **Email me about crisis conversations** in **Settings → Notifications**. It is off until you turn it on. With it on, your owners and managers get one short email that says only that a conversation on your public assistant needs urgent attention, with a link to the **Assistant Inbox**. It never includes what the visitor wrote, a name or any detail, and it reads the same for a sensitive assistant. It is not sent while **Email notifications** is off. See [Notifications](/practice/settings/notifications).
+- **A notification is not a handover.** In this release nobody can reply to the visitor from inside ClinikEHR. Decide with your team what you do when one arrives.
+
+## What it cannot do
+
+- It cannot contact emergency services, find where a visitor is, or call or message them.
+- It does not catch everything. People describe distress in many ways, and some messages will not be recognised. Do not rely on it as your only safeguard.
+- It sometimes reacts to a message that was not about danger, such as a joke or a quotation. In that case the visitor sees resources they did not need. That is deliberate: missing a real crisis is worse.
+- It is not a clinical assessment and does not diagnose anything.
+
+## Related
+
+- [Public assistant privacy](/platform/ai/public-assistant-privacy)
+- [Publishing agents](/platform/ai/publishing-agents)
+- [AI safety](/platform/ai/safety)
+
+<StillStuck />

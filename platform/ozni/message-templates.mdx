@@ -1,0 +1,79 @@
+---
+title: Message templates
+description: "Write your clinic's own wording once. Ozni drafts client messages from it and fills only the placeholders. Paid plans."
+icon: /images/icons/sparkles.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck, AuditNote } from '/snippets/support.mdx';
+
+<Availability editions={['all']} plans="Paid plans" roles="Owners and managers write and approve them; everyone with Ozni uses them" />
+
+A **message template** is your clinic's own wording for a kind of message, such as an appointment reminder or a payment reminder. When a live template exists for a message, Ozni asks whether to use it, then fills in only the placeholders.
+
+## Add a template
+
+<Steps>
+  <Step title="Open the page">
+    Go to <Path items={['Settings', 'Ozni Assistant', 'Message templates']} />. On the Free plan the page shows a prompt to choose a plan instead.
+  </Step>
+  <Step title="Start from a starter or write your own">
+    Select **Starter templates** and **Add** to create a draft from a ready-made one, or select **New template**. Choose the **Message type**, give it a **Name** and a **Channel** (**Email** or **Text message**), and write the **Message**. The preview shows it with sample details, and nothing is sent. For a text message a counter under the message shows how many characters it has and how many text segments that is.
+  </Step>
+  <Step title="Approve it">
+    A new template is a **Draft**. An owner or a manager selects **Approve and make live** and confirms. Only one template of each type and channel is live, so making one live archives the one it replaces. You can have a live **Email** and a live **Text message** appointment reminder at the same time.
+  </Step>
+</Steps>
+
+<Warning>
+A template holds wording and placeholders only, such as `{{client_first_name}}` or `{{appointment_time}}`. If you type an email address, a phone number or an ID number it is not saved, and the text is also checked for anything that looks like a client's details. If that check is unavailable, nothing is saved and you can try again. Each message type lists the placeholders it allows.
+</Warning>
+
+## Text message templates
+
+A text message template can be at most **320 characters** (two text segments). A longer one is not saved, and the editor tells you how far over it is. A **Client text message** template is always a text message template. Placeholders are filled in when the text is sent, so the sent text can be a little longer or shorter than the counter shows.
+
+If a text still comes out longer than 320 characters once it has been filled in, for example because of a long clinic name, it is not sent from the template and not shortened: the reminder goes out in the standard wording instead, and Ozni tells you when a text it was asked to write from a template is too long.
+
+A template for **Email** is never used for a text, and a text template is never used for an email.
+
+## Change a template
+
+Select **Edit as new draft** on a live template. The live wording keeps being used until an owner or manager approves the new draft.
+
+## How Ozni uses them
+
+- If a live template exists for the message, Ozni asks **Use it, or write it freehand?** before drafting.
+- If you choose the template, the card says **From template** and the name. Ozni gives only the placeholder values, and your wording is not changed.
+- If you choose freehand, Ozni drafts it and the card says **Not from a template**.
+- A template never gives Ozni more access, and anything in a template that tries to is not followed.
+
+## Use a template on a send screen
+
+The same live templates are offered on the screens where your team writes to a client.
+
+- In **Mail**, the new message window shows **Use a template** above the subject. Choose one and it fills the subject and the message, which you can still edit before you send.
+- When you send a document for signature from **Forms**, **Use a template** appears above the message and fills the note the client sees.
+- Anything the screen cannot know shows as a bracket, such as `[appointment time]`. Replace it before you send.
+- When you send an invoice from **Billing**, **Use a template** appears above **Note to the client (optional)** and fills it from your **Invoice or payment reminder** template. The note shows above the invoice summary in the email.
+- The picker only fills the fields. It sends nothing and changes no template.
+
+The picker does not appear if your clinic has no live template for that kind of message.
+
+## Ozni and the other message types
+
+Ozni drafts client emails and texts from the **Client email** and **Client text message** templates. For a document, form or invoice email it can use a **Document send** or **Invoice or payment reminder** template as the note on the card. 
+
+## Appointment reminders
+
+When your clinic has a live **Appointment reminder** template, the reminder your clients get, by email or text, uses your wording for its message, whether it goes out automatically, from **Send reminder now** or through Ozni. It fills the client's first name, your clinic name, the date and time in the appointment's timezone, the service, the provider and a link. Everything around your wording stays: the **Confirm**, **Cancel** and **Reschedule** options, the clinic footer and, in a text, **Reply STOP to opt out**. A template cannot remove them. A template for **Email** is used for emails only and one for **Text message** for texts only. A text reminder is only worded from a **Text message** template of 320 characters or fewer; without one, texts go out in the standard wording. Your clinic name, the date and time and the service name can appear in the text.
+
+The reminder switches still decide who is reminded. A template never sends a reminder that would not have gone out, and it is not used for a sensitive booking, which keeps its neutral wording. If the template cannot be used, for example it holds a placeholder the type does not allow, or the clinic is on the Free plan, the standard reminder goes out unchanged.
+
+## Who can use them
+
+Templates are part of the paid plans. A paid introductory trial counts. When a clinic moves to the Free plan, Ozni stops offering them.
+
+<AuditNote action="Adding, approving or archiving a template" />
+<StillStuck topic="message templates" />

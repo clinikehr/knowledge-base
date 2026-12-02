@@ -77,6 +77,35 @@ This is the usual route, because it settles a specific balance.
   Once a payment is recorded against an invoice, that invoice can no longer be deleted — only cancelled. Record against the right invoice: correcting one afterwards is a deliberate, recorded reversal, not a quiet edit.
 </Warning>
 
+## Charge a client's saved card
+
+With a connected Stripe account, a client who has saved a card, and the Essential plan or above, **Record payment** on the client's record offers **Stripe (Saved Card)** as a payment method.
+
+<Steps>
+  <Step title="Choose the invoices and the card">
+    Tick the invoices and set each amount, choose **Stripe (Saved Card)**, then choose the card.
+  </Step>
+  <Step title="Select Add payment">
+    The card is charged once, and the payment is recorded on each invoice for the amount you set. A 1.9% platform fee applies.
+  </Step>
+</Steps>
+
+Charging the card more than the invoices still owe asks you first (**This is more than the invoice owes**, then **Charge anyway**). An invoice with nothing left to pay is refused before the card is charged.
+
+### When the charge cannot be confirmed straight away
+
+If the connection drops, or the card processor is slow to answer, you are told "We couldn't confirm the charge" instead of a decline: the card may have been charged. The sheet then shows "A card charge for this client is still being confirmed", with **Check status**.
+
+- **Check status** asks the card processor what really happened. If the card was charged, the payment is recorded on the invoices, and the card is not charged again. If nothing was taken, you are told "No payment was taken. You can charge the card again."
+- Until the charge is settled, the card cannot be charged again for those invoices, from this sheet, a second tab, or after a reload. Don't record the same payment another way meanwhile. The client's other invoices are not held up: select only invoices that are not in the list and the card can be charged for them.
+- A payment the card network is still processing shows as processing. It is recorded on the invoices when it is confirmed.
+- A card that needs the client to approve the payment cannot be charged from here, and nothing is taken. Send a payment link instead.
+- The list also shows a payment the client started from their portal that is not settled yet, labelled **Patient's portal payment**. The card cannot be charged for those invoices until it settles either. If the client is still completing their bank's check, **Check status** says "The patient is completing their bank check in the portal" and when that check lapses (a day after it started), and leaves their payment alone.
+- If that payment has been waiting for more than 30 minutes, the list also offers **Cancel the patient's unfinished payment**. It asks you to confirm first (**Cancel their payment**): no money was taken by it, and cancelling stops it for good, so the client would pay again. If they finish it just before you cancel, it is recorded on the invoice instead and nothing is cancelled. A payment that is still processing is never cancelled. Once it is cancelled you are told "The patient's unfinished payment was cancelled. No money was taken. You can charge the card now." Under 30 minutes only **Check status** is offered.
+- If a charge you were told did not go through succeeds later after all, the payment is recorded on the invoices, and the person who charged the card gets a notice in the app: "A charge you were told didn't go through has now succeeded. Check this client's balance." If that person is no longer on the team, everyone who gets Billing notices sees "A card charge recorded as not going through has now succeeded. Check this client's balance." instead. The notice opens the client's **Billing** tab. It follows the clinic's Billing notice setting and each person's own notification choices, so it does not appear if Billing notices are switched off. Check the client's balance and refund anything taken twice.
+- If an earlier charge for some of the invoices you chose had already gone through, it is recorded on those invoices and the card is not charged again for them. The sheet stays open with the other invoices still selected: they were not charged.
+- If a charge went through but an invoice it was for was deleted or voided in the meantime, the part for that invoice is recorded in **Payments** for review, and everyone who gets Billing notices sees **Card payment needs review**. Apply it to another invoice or refund it. The card is not charged again.
+
 ## Reduce what a client pays (subsidy)
 
 When a charge is subsidised or reduced for a client, record what they will pay so the item reads **Paid** instead of **Partially paid** or **Pending**. In **New Payment**, tick the item and choose **Reduced amount**; enter **Amount the patient will pay** and a **Reason (required)**. The item takes exactly that amount and, once the payment is recorded, is **Paid** and no longer in **Pending**.
@@ -207,6 +236,10 @@ See [Staff permissions](/platform/team/permissions).
 ## Common issues
 
 <AccordionGroup>
+  <Accordion title="Online payment links are paused for this clinic">
+    If you see "Online payment links are paused for this clinic. Contact ClinikEHR Support.", ClinikEHR has paused new payment links for your clinic while it looks into something with you, and online booking cannot take a payment either. Payments already made are not affected, and you can still record cash or transfer payments. Write to support@clinikehr.com and a person will help.
+  </Accordion>
+
   <Accordion title="The prefilled amount is not what they paid">
     Overtype it. The prefill is the balance due, not a fixed value, and a part payment is a normal thing to record.
   </Accordion>

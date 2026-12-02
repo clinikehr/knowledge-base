@@ -1,0 +1,93 @@
+---
+title: "Home visits and mobile care template"
+description: "A premium scheduling assistant for a practice that visits patients at home: zones, slots, a pre-visit checklist and rescheduling, with no access codes in chat."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Home visits and mobile care: zones, slots and the pre-visit checklist** template schedules visits for a practice that goes to the patient. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Checks your service zones and slots** and reads back only what the availability check returns.
+- **Sends the pre-visit checklist** through your own forms.
+- **Moves a visit** when you change a route.
+- **Gives an arrival window** only if you wrote one for the zone.
+- **Tells a signed-in patient about their own visit.** A patient who signs in to your patient portal from the chat can ask when their next visit that is not online is, and where it stands: planned, on the way, arrived or done. It reads back the date, the booked time window and the status, and, once the clinician has tapped **On my way**, the clinician's own estimate, called an estimate. It never promises an arrival time and cannot see a location, a clinician's name or an address. It cannot change anything except by the existing **reschedule** step.
+
+Booking and checklist questions need no sign-in. Questions about a patient's own visit need the patient to sign in with the patient portal for your clinic, and then only their own record is read: another person's visit, or a visit named by an id typed in chat, is refused, and a visitor who is signed out or whose sign-in has expired is asked to sign in again. A patient in a sensitive programme, or with sensitive-booking or substance-use markers or a restricted record, gets no visit details from the assistant. See [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in).
+
+An access code is never taken in chat. If a visitor types a door, gate or alarm code, the assistant does not repeat it and points them to the secure checklist form.
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Service zones** | Required. The postcodes or areas you visit, one per line. |
+| **Slot rules** | Required. Which days and times each zone is visited. |
+| **Travel estimates per zone** | The arrival window you tell patients for each zone. Leave empty and the assistant gives none. |
+
+## The starting red-flag list
+
+It covers **A fall at home**, **Chest pain or trouble breathing** and **Not responding or newly confused**. When the assistant hands over a conversation for an urgent sign, the visitor sees: "If this is an emergency, call your local emergency number now (911 in the United States)." They also see the regional crisis numbers card.
+
+## What it does not do yet
+
+**On my way.** Turn on **Home visits: On my way message** under <Path steps={['Sidebar', 'Settings', 'AI', 'Care programmes']} />. A **Home visit** strip then appears on each in-person visit for your clinicians, with **On my way**, **Arrived** and **Done** and an optional estimate in whole minutes. If the patient has asked for appointment messages, they are sent the estimate you typed, rounded to the nearest five minutes and called an estimate. The switch works only while the Home visits or the IV hydration add-on is active, and the message stops when it ends. Only the clinician who tapped **On my way**, or an owner or manager, can send it, and not for a patient you are restricted from or a record Patient Records keeps from you. A patient in a sensitive programme is sent a message that says only that something is waiting. No phone location is read or stored, and there is no live map. Without your estimate the assistant makes no arrival promise at all.
+
+**Summary after the visit.** Turn on **Home visits: send the approved visit summary** under <Path steps={['Sidebar', 'Settings', 'AI', 'Care programmes']} /> (the **Membership reminders and visit summaries** card). After you tap **Done**, the **Summary for the patient** section opens on the visit. Choose what was done from the list, what happens next and, if you like, add a short note you write yourself, then choose how to draft it. **Draft the summary** puts it together from your choices with a fixed template, with no AI. **Draft with AI** costs 1 agent credit and asks an AI model to write it from the same choices and your short note, and nothing else: it never sees the patient's name, contact details or record. The AI is one of the models covered by our business associate agreement. An AI draft is marked **AI-drafted**, can miss things or get them wrong, and is checked before it is shown: a draft that names a condition, a result, a medicine or a dose, gives advice, comments on how someone is doing (for example, high, low, better or worse) or contains a link or any number other than a date is thrown away and you are told to use the template or write it yourself. **Draft with AI** is not used for a patient in a sensitive programme, and you can always type the summary yourself. The draft is written in the patient's language (Spanish when their preferred language is Spanish, English otherwise), and you can ask for up to five AI drafts for one visit in a day. You are charged only for a draft you get: if the AI draft fails, is thrown away by the check, or cannot be made, the credit is not charged (or is given back), and pressing the button again is a new request. With no agent credits left, the button says so, and **Draft the summary** and typing it yourself still work. Read the draft, edit it, then select **Approve**. Approving is yours: an AI draft is never approved or sent for you. A summary that is not approved cannot be sent: the **Send to the patient** button appears only after approval, and nothing is ever sent on its own. It goes by email, only to a patient who asked for appointment messages and has an email address, and only while the Home visits or IV hydration add-on is active. A patient in a sensitive programme is sent a message that says only that something is waiting, never the summary. The list of what was done has no results, diagnoses or doses, so keep your note free of them too. An approved or sent summary cannot be rewritten; discard a summary that has not been sent to start again.
+
+**ID and insurance photos.** The visitor sends them through the chat's photo button after reading the photo notice. Each item on the strip (photo ID, insurance card front and back) can be marked **Mark received**, **Not needed** or **Still needed** by your team. A photo waits in Intake until a clinician accepts it; marking an item received does not accept it.
+
+## The phone line
+
+This template also comes as a **phone line** version for your voice number. Says which zones you visit, reads open times and takes the request for your team. It never takes a door or gate code and never promises an arrival time.
+
+- **It checks who is calling before it looks anything up.** When a caller asks about something of their own, the phone system (not the assistant) asks for their date of birth, which must match a client whose phone number on file is exactly the number they are calling from, country code included: a number from another country that ends in the same digits does not match, and a number saved without a country code is read with your clinic's country (**Settings**, **General**). It then texts a six digit code to that number on file, never to the number the call came from as it arrived and never to a number the caller says, and the caller reads it back. Only then can the assistant tell them **the caller's own next appointment**, for that caller only and for the rest of that call. Three misses in total, counting the date of birth and the code together, lock phone checks for that number and client until a manager reopens them (open the client, then their notification settings, and choose **Reopen phone checks**). The code works once and expires in about five minutes. The text names no clinic and no service.
+- **Some callers are never checked by phone.** A client in a sensitive programme or with sensitive records, a client under the age your clinic treats as adulthood (**Settings**, **General**), and a number that matches two clients with the same date of birth are never checked by phone. The assistant does not say so: it answers them in exactly the same words as a caller whose details did not match, so nobody can find out by phone whether someone is a client. After three tries the assistant says a team member will call them back, and a **Call back** item appears.
+- **Asking for a person works on a call.** During your opening hours (**Settings**, **General**, **Business hours**), with a transfer number set, the assistant transfers the live call. When you are closed, with no number set, or if the transfer is not answered by a person, it tells the caller the team will call back, with no promised time, and a **Call back** item appears in the Assistant Inbox. See [Assistant Inbox](/platform/ai/agent-inbox#phone-callers-who-asked-for-a-person).
+- **It never books, changes or cancels** anything on a call, and never sends a form or a payment link. A team member does that.
+- **Urgent signs and anyone in distress are handled first.** The safety layer and your red-flag list run on what the caller says before the assistant answers, and your team is told. If your team cannot be reached from the chat, the visitor is told so and is shown how to contact the clinic; the emergency instruction is always given first, and the assistant never says your team was told when it was not.
+- **Only BAA-covered models** answer calls, and calls use your voice AI minutes.
+- It is tested in English and Spanish on spoken transcripts: the task, red flags, refusals and attempts to make it break its rules.
+
+Set it up like the chat template, from <Path steps={['Sidebar', 'AI Agents', 'Templates']} />, and choose the phone line version. See [Voice AI](/platform/ai/agents) for the number and the minutes.
+
+## What it never does
+
+- It never gives clinical advice, diagnoses or promises an outcome.
+- It never promises an exact arrival time.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

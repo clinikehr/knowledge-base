@@ -1,0 +1,86 @@
+---
+title: Clinical reports
+description: "Count your own consultations, triage visits, admissions, lab tests and notes by age group and condition, then export a CSV or print a PDF."
+icon: /images/icons/chart-line.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck, AuditNote } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Owners and managers, clinical staff, and anyone an owner gives Run clinical reports. Also needs access to clinical records" />
+
+**Clinical reports** answers questions such as "how many consultations did we have on 21 November, in children aged 0 to 14, in each age group, and what was treated?" It counts **your own patients' records** for your own returns, monthly reports and outbreak checks.
+
+<Path steps={['Sidebar', 'Analytics', 'Clinical reports']} />
+
+<TaskHeader
+  before="Some recorded visits in the dates you choose"
+  time="A minute to run; seconds to export"
+  after="A table of counts by age group and condition, with a note on where each condition came from"
+/>
+
+## Run a report
+
+<Steps>
+  <Step title="Choose the dates and what to count">
+    Select **Filters**. Pick **From** and **To** (the same day for one day). Dates are in your clinic's time zone, so a visit at 00:30 belongs to the day you see on the clock at your clinic.
+
+    Choose what to count: **Consultations**, **Triage visits**, **Ward admissions**, **Lab tests**, **Prescriptions** or **Clinical notes**. One kind counts its own records, for example every lab test. Several kinds count visits: a visit's triage, tests, medicines and note are counted once.
+  </Step>
+  <Step title="Choose the ages and the age groups">
+    Under **Ages**, pick **Everyone**, **Paediatric, 0 to 14 years**, or **A range I choose**. Age is the age on the day of the visit, not today.
+
+    Under **Sub age groups**, pick a preset (the WHO paediatric groups, under 5, adult decades, and **NHMIS-style**: under 1, 1 to 4, 5 to 14, 15 to 44, 45 to 64, 65 and over) or **Custom age groups** and type where each group starts in years. `0, 1, 5, 15` gives under 1, 1 to 4, 5 to 14 and 15 and over.
+  </Step>
+  <Step title="Group it and run it">
+    **Group by** can be **Age group and condition** (the default), **Sex**, **Clinician** or **Day**. Select **Apply**, then **Run report**.
+  </Step>
+</Steps>
+
+## Read the result
+
+The big number is the total. Under it, one tile per age group. The table lists each age group and condition with a **Count**.
+
+- **Where it came from** says which record gave the condition. Conditions are taken from the best evidence there is: the ICD-10 code on the diagnosis, a diagnosis typed on the consultation, a superbill, the problem list, the assessment field of the template, and last the presenting complaint. A condition read from the **presenting complaint** is a complaint, not a diagnosis.
+- **About these figures** lists what is missing, for example "10 of 13 consultations have no recorded diagnosis or assessment". If your team does not record diagnoses, the report still answers from what was written, and says so.
+- Visits in a sensitive category that you may not open are not in the table or the total. For a **finished whole month, quarter or year** (one that has ended in your clinic's time zone) the page shows one line, for example **Restricted: about 10 visits you can't open**, for all ages and rounded to the nearest 5. This figure counts calendar months in UTC, not in your clinic's time zone, so its edges can differ from the report by a few hours. If it cannot be worked out, the page says **Restricted visits: not available right now**. Under 5 it says **fewer than 5**, with no number. For any other range it says **Restricted visits are shown for whole months only** (or **finished months only** while the period is still running) and gives no number. A figure for a past period can still change slightly if a draft is finalised late or a record is marked sensitive later. It is never split by age or day.
+- A visit with several ICD-10 codes is counted once, under its first code, so the totals add up.
+- The triage report groups by a simple vitals finding (temperature 38.0 °C or above, oxygen saturation below 94%, blood pressure 140/90 or above, adult thresholds). It is vitals-based, not a diagnosis.
+- For lab tests, "positive" is read from the result text (for example positive, reactive, detected). Check unusual wordings in the result.
+- Records with no date of birth, or outside the ages you chose, are listed in **About these figures** and are not counted in a group.
+
+### Group wordings with AI
+
+Staff type conditions in different ways ("URTI", "upper resp tract infection"). Select **Group wordings with AI** to merge wordings that mean the same condition. The wordings stay listed under each group so a clinician can check them. A suggested ICD-10 code is marked **Suggested**: it is not confirmed and nothing is saved to any record. The report works without it.
+
+## See the patients, export or print
+
+- **Open patient list** (or **Patients** on one row) lists the patients behind the numbers. Opening a patient follows that patient's own access rules, including restricted categories and two-factor sign-in.
+- **Export CSV** saves the table as a spreadsheet file. A wording that starts with a formula character is saved as plain text, so it cannot run in a spreadsheet.
+- **Print PDF** makes an A4 document from the records as they are now.
+
+<AuditNote>Running, exporting and opening the patient list are recorded in the audit log with the dates and counts, never a patient's name or a diagnosis.</AuditNote>
+
+## Who can run it
+
+Owners and managers can. Clinical staff (doctors, nurses and the other clinical job titles) can by default. The receptionist, cashier, biller and pharmacy-only staff cannot unless an owner ticks **Run clinical reports** for them in **Staff permissions**. Everyone also needs access to clinical records, so a clinic that has separated **Patients** from **Patient Records** needs **See clinical records** too, and a person whose clinic requires two-factor sign-in must have signed in with it. If you are refused, the page says so and an owner or manager can change it.
+
+You can also ask Ozni: "How many consultations on 21 Nov, children 0 to 14, by sub age group, with the condition treated?" Ozni uses the same report and the same rules. See [Reports, charts and what changed](/platform/ozni/reports-and-charts).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="It says I do not have access">
+    You need **Run clinical reports** and access to clinical records. Ask an owner or manager. If your clinic requires two-factor sign-in, sign in again with your authenticator.
+  </Accordion>
+  <Accordion title="Most conditions say presenting complaint">
+    The diagnosis and assessment were left empty on those visits. Recording a diagnosis, or filling the assessment field, makes the report more exact.
+  </Accordion>
+  <Accordion title="A day shows fewer visits than I expected">
+    Dates use your clinic's time zone. Check **Settings**, **General** if your clinic's time zone is wrong.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />

@@ -1,0 +1,126 @@
+---
+title: Public assistant privacy
+description: "How long a public assistant keeps its conversations, how what visitors type is screened before it reaches the AI model, and what every visitor is told."
+icon: /images/icons/shield-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" />
+
+A public assistant talks to people who are not signed in and may not be your clients yet. This page covers the three things you decide, or need to know, about what they type: how long it is kept, how it is screened, and what the page tells them.
+
+<Path steps={['Sidebar', 'AI Agents', 'Public UIs', 'Privacy & retention']} />
+
+## How long conversations are kept
+
+Each public assistant has its own period, set on the **Privacy & retention** card. Only an owner or a manager can change it.
+
+| Setting | Allowed | Starts at |
+| --- | --- | --- |
+| A public assistant | 0 to 90 days | 30 days |
+| A public assistant in sensitive mode | 1 to 30 days | 7 days |
+
+- **The period counts from the last message** in a conversation, not from when it started.
+- **0 days** deletes a conversation within about two hours of its last message. It is not offered in sensitive mode, where the visitor's consent text names the period.
+- **Deletion is automatic and cannot be undone.** Conversations past their period are deleted every 15 minutes, together with the assistant's working records for them. A conversation still waiting on an approval or on your team is kept until that is done.
+- **Lowering the period also shortens conversations already in progress.** You are asked to confirm first, because the conversations past the new period are deleted within 15 minutes. Raising it applies from then on; it never brings back a deleted conversation.
+- **A conversation the law requires you to keep** is kept longer: place a legal hold (below).
+- **Every public assistant that existed before this setting starts at 30 days.** Conversations older than 30 days are deleted once automatic deletion is switched on, shortly after this setting arrives.
+- Deleted means deleted from the service; backup copies expire within 7 days.
+
+{/* backup window: owner decision 2026-11-23 (Q-B): 7 days */}
+
+### A legal hold comes first
+
+If your practice has placed a legal hold, conversations covered by it are not deleted, either when their period ends or when the visitor asks. They are deleted once the hold is released. A visitor who asks to delete a held conversation sees: "We couldn't delete this conversation right now. Your request has been recorded and it will be deleted as soon as we're allowed to." Your team sees **Delete requested by the visitor** on that conversation.
+
+### Change the period
+
+<Steps>
+  <Step title="Open the card">
+    In **Public UIs**, choose the assistant, then select **Change** on the **Privacy & retention** card.
+  </Step>
+  <Step title="Set the days">
+    Enter a number in **Keep conversations for (days)**.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The change is recorded in your [Audit Log](/platform/security/audit-log).
+  </Step>
+</Steps>
+
+## How what visitors type is screened
+
+Before a visitor's message reaches the AI model, common identifiers in it are replaced with placeholders. The assistant's reply puts them back, so the visitor reads their own details, but the model works with placeholders. Choose the level under **Screening of what visitors type**.
+
+| Level | Also replaces |
+| --- | --- |
+| **Standard** | Email addresses, phone numbers (including international and Nigerian numbers), US Social Security numbers, dates |
+| **Strict** | Everything Standard does, plus street and plot addresses, ZIP+4 codes and UK postcodes, dates of birth, member and record numbers, and names written with capital letters (including accented names and names in capitals) |
+
+- **Sensitive mode always uses Strict**, and the setting cannot be changed while it is on.
+- **Screening catches many identifiers, not all of them.** A name typed in lower case, a first name on its own in the middle of a sentence, or an address without a house number can get through. Strict also replaces some words that are not identifiers, such as a capitalised clinic name; the reply still reads correctly.
+- What keeps what gets through protected is where it goes: public assistants answer only with Claude models from Anthropic, covered by our business associate agreement (see [Which AI models answer visitors](/platform/ai/publishing-agents#which-ai-models-answer-visitors)).
+
+## What every visitor is told
+
+Every public assistant page shows a line under the message box that your team cannot remove: "AI assistant, not a clinician." followed by the emergency line for your practice's country.
+
+- **United States:** "In an emergency, call 911."
+- **Nigeria:** "In an emergency, call 112."
+- **Everywhere else, and a practice with no country set:** "Please contact your local emergency services or go to the nearest hospital."
+
+The country comes from your practice's country setting, never from its currency. Your own **Footer note** appears below this line; it adds to it and never replaces it.
+
+If your assistant's page can be found by search engines, its answer to "what happens to what I type" is written from these same settings: the period you chose (kept longer only where the law requires it), the screening level, and the backup sentence above. It never claims more than that: until automatic deletion is switched on for the platform, it names no period at all, and the **Privacy & retention** card says the period applies once automatic deletion is switched on.
+
+## Check it worked
+
+- The **Privacy & retention** card shows the period you saved, for example "Deleted 30 days after the last message" (followed by "once automatic deletion is switched on for the platform" until it is).
+- Opening your assistant's link in a private browser window shows "AI assistant, not a clinician." under the message box.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="I can't change the period">
+    Only an owner or a manager can change it.
+  </Accordion>
+
+  <Accordion title="Save says to enter a number of days">
+    The **Keep conversations for (days)** box is empty. Enter a number from 0; an empty box is never saved as 0.
+  </Accordion>
+
+  <Accordion title="I can't set more than 30 days">
+    The assistant is in sensitive mode, which keeps conversations for at most 30 days.
+  </Accordion>
+
+  <Accordion title="The screening choice is greyed out">
+    Sensitive mode is on, and sensitive mode always uses **Strict**.
+  </Accordion>
+
+  <Accordion title="A conversation I needed has gone">
+    It passed its period and was deleted; it cannot be recovered. Raise the period for future conversations, or place a legal hold before a conversation you must keep reaches the end of its period.
+  </Accordion>
+</AccordionGroup>
+
+## Removing a public assistant
+
+Only an owner or a manager can select **Take offline & remove**. A public assistant in sensitive mode can be removed only by the owner.
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Publish an agent" icon="/images/icons/globe.svg" href="/platform/ai/publishing-agents">
+    Put an assistant on a public web address.
+  </Card>
+
+  <Card title="AI safety and patient data" icon="/images/icons/shield-check.svg" href="/platform/ai/safety">
+    What the product enforces for every AI feature.
+  </Card>
+</Columns>
+
+<StillStuck topic="a public assistant's privacy settings" />
+
+{/* source of truth: components/clinic/agents/agent-ui-privacy-card.tsx; lib/agents/agent-ui-privacy-form.ts; lib/agents/agent-public-privacy-copy.ts; lib/agents/agent-public-disclosure.ts (P1a-WS1c) */}

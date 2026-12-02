@@ -1,0 +1,99 @@
+---
+title: Sensitive mode for public assistants
+description: "Declare a substance use or mental health programme: what sensitive mode changes, what it needs before going live, and who can read its conversations."
+icon: /images/icons/shield-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" roles="Owner only for every change · managers can see the settings" />
+
+A public assistant for a recovery, substance use or mental health programme runs in **sensitive mode**. You say what the assistant is for. A template can suggest a programme, but it never decides one for you.
+
+<Path steps={['Sidebar', 'AI Agents', 'Public UIs', 'Programme & sensitive mode']} />
+
+## Declare the programme
+
+<Steps>
+  <Step title="Open the card">
+    On **Public UIs**, choose the assistant, then select **Change** on **Programme & sensitive mode**. Only the clinic owner sees **Change**.
+  </Step>
+  <Step title="Choose what the assistant is for">
+    Choose **General**, **Mental health** or **Substance use**. **Mental health** and **Substance use** always turn **Sensitive mode** on. You can also turn **Sensitive mode** on for a general assistant.
+  </Step>
+  <Step title="Part 2 (United States only)">
+    For a substance use programme in the United States, tick **This programme is a 42 CFR Part 2 program** if it is one. You and your counsel decide whether Part 2 applies; ClinikEHR does not decide it for you. When it is ticked, visitors are shown the Part 2 notice. Outside the United States the box is not available.
+  </Step>
+  <Step title="Save and declare">
+    Select **Save**, read the summary, then select **Declare**.
+  </Step>
+</Steps>
+
+<Warning>
+Once the assistant has conversations, the programme cannot be lowered, sensitive mode cannot be turned off, and a Part 2 attestation cannot be withdrawn. Only the clinic owner can remove a sensitive assistant. Conversations already under way when you turn sensitive mode on become sensitive too, and are kept for no longer than the sensitive period.
+</Warning>
+
+## What sensitive mode changes
+
+- Conversations are kept for 1 to 30 days, 7 by default. See [Public assistant privacy](/platform/ai/public-assistant-privacy).
+- What visitors type is always screened strictly before it reaches the AI model.
+- The assistant can answer questions about your clinic, services, providers and days away, use its playbooks and files, and ask for a person. It can check availability and, once the visitor accepts the booking notice, book, move, confirm or cancel that visitor's own appointment (see [Booking from a sensitive assistant](#booking-from-a-sensitive-assistant)). It cannot send forms, payment links or any other message, and it cannot add people to your contacts.
+- Before their first message is kept or answered, each visitor reads and accepts the consent text for your country (in the United States, with the Part 2 notice when you ticked Part 2; in Nigeria, the consent to transfer under the Nigeria Data Protection Act). The text names your clinic and how long this assistant keeps conversations, and says the conversation is stored in the European Union (Germany) and processed in the United States. Outside Nigeria, a visitor whose browser is set to Spanish reads it, and the booking notice, in Spanish. The assistant records which version they accepted, and when.
+- Only you and the responders you name can read its conversations, and only after signing in with two-factor authentication. Managers are not included unless you name them. Every read is recorded in the audit log.
+- Its conversations are never forwarded, copied into a chart, emailed, posted to Team chat or sent to a webhook, and it takes no conversations through the API.
+- The safety layer still runs on every message. A visitor in crisis is always shown where to get help, even before they accept the consent text. See [Public assistant safety](/platform/ai/public-assistant-safety).
+
+## Before it can go live
+
+The **Programme & sensitive mode** card lists anything still missing. A sensitive assistant that does not meet every item is switched off, and it stops answering at once if one stops being true later (the safety card is still shown).
+
+| Requirement | Where |
+|---|---|
+| Staff two-factor authentication is required | **Settings** → **Security** → **Require Two-Factor Authentication** |
+| The current Business Associate Agreement is accepted | **Settings** → **Legal** |
+| The owner has accepted the Qualified Service Organization Agreement | **Read and accept** on the card |
+| Your country has a reviewed list of crisis numbers (United States, Nigeria), or you accepted the number-free safety line | **Accept the number-free safety line** on the card; your country is under **Settings** → **General** |
+| The consent texts for your country are available | Provided by ClinikEHR |
+| Automatic deletion of old conversations is running, so the consent text can name your period | Provided by ClinikEHR |
+| The assistant uses only the tools sensitive mode allows | The agent's tools in the builder |
+| If the assistant books appointments, the booking notice for your country is available | Provided by ClinikEHR |
+| At least one responder who can sign in with two-factor authentication is named | The assistant's responders |
+| Your workspace is the full edition | — |
+
+<Note>
+If you change your clinic's country after accepting the number-free safety line, accept it again for the new country.
+</Note>
+
+## Booking from a sensitive assistant
+
+Before a sensitive assistant books, moves, confirms or cancels an appointment, the visitor selects **Review booking notice** under the chat and reads one notice. It contains the notice text for your country, a list of every message the booking will send, and a line saying that the visitor's details move from the chat into your clinic's own records. The visitor selects **I agree**. If the list of messages changes later, the visitor is asked again.
+
+A booking made this way is private by design:
+
+- Every email, reminder and calendar entry names only your clinic, the date and the time, the service's **neutral name** and the confirmation code. No price, payment, provider, address or reschedule reason is shown, and the location is your clinic's name. The emails come from the sender name you chose (**Appointments** if you leave it empty), from our no-reply address.
+- Only emails are sent: a confirmation, reminders, a change notice and a cancellation notice. A booking made through a sensitive assistant never gets a reminder text or an automated reminder call, because those would carry your clinic's name from your clinic's own number.
+- A cancellation made through the assistant has no reason written on it.
+- No reason is written on the booking, and add-ons cannot be booked.
+- No payment link is sent. If your clinic takes payment up front, your team follows up.
+- No forms or documents are sent before or after the visit, no rebooking reminder is sent, and no other assistant or Team chat post is started by it.
+- No copy goes to your clinic inbox or to the owner. Your team sees the booking in the calendar as usual.
+- Invoices, receipts, statements and payment links your team sends this patient later are sent as usual, with your normal invoice details.
+- Outside calendars always show the generic title, whatever your calendar naming setting.
+
+Set this up on the assistant's **Booking from this assistant** card: select **Change**, enter a **Sender name** and a neutral name for each service (for example "Appointment"), then select **Save**. A service without a neutral name can't be booked from the assistant.
+
+## The Qualified Service Organization Agreement
+
+Select **Read and accept** to open the agreement. It shows the version and a fingerprint of the exact words. Tick **I have read this agreement and accept it on behalf of the clinic**, then select **Accept**. If a newer version is published, accept it again before the assistant can go live. Until the agreement text is available, the card says **not available yet**.
+
+## Exporting sensitive conversations
+
+Only the clinic owner can include them. Under **Settings** → **System** → **Data Export**, add **Public Assistant Conversations** and tick the box that names the notice that applies to them. Without the tick they are left out. An export that includes them can be seen and downloaded only by the owner who started it. The agreements you accepted are in the **Public Assistant Agreements** export. See [Data export](/practice/settings/data-export).
+
+## Ozni
+
+Ozni can tell owners and managers each assistant's retention, screening, whether sensitive mode is on, the programme and how many responders it has. It cannot read a conversation, and it cannot change the programme, sensitive mode, the agreements, the responders or the booking settings. It never accepts a booking notice for a visitor.
+
+<StillStuck />

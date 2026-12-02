@@ -1,0 +1,137 @@
+---
+title: "Chronic care and remote monitoring template"
+description: "A premium monthly check-in assistant for chronic care: check-ins for your care team, the next visit and care-plan review booking, no advice."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Chronic care and remote monitoring: the monthly check-in** template collects a monthly check-in from a signed-in patient. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Asks your check-in questions** and sends the answers to your care team to review.
+- **Shows the next appointment.**
+- **Books the care-plan review** using the service you name.
+
+Patients must sign in with the patient portal, so the assistant only sees their own information. See [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in).
+
+A check-in is marked **AI-assisted** and is not part of the patient's record until a clinician accepts it. A clinician accepts or rejects it in review. Accepting puts it in the chart, so it takes a clinician who is allowed to record vital signs; front-desk staff can reject a check-in or leave it waiting.
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Monthly check-in questions** | Required. The questions you ask each month, for example about readings, symptoms and whether medicines were taken as scheduled. |
+| **Care-plan review service** | Required. The name of the appointment service patients book for their care-plan review. |
+| **Your ranges (for your care team)** | Your own reference ranges, for your team's notes. The assistant never compares a patient's number with them. The alert ranges are the ones you save under **Care programmes**. |
+
+## The starting red-flag list
+
+It covers **Chest pain or severe shortness of breath**, **Stroke signs** and **A reading the patient calls dangerous, or fainting**. When the assistant hands over a conversation for an urgent sign, the visitor sees: "If this is an emergency, call your local emergency number now (911 in the United States)." They also see the regional crisis numbers card.
+
+## What it does not do yet
+
+The assistant never judges a number. Around it, under <Path steps={['Sidebar', 'Settings', 'AI', 'Care programmes']} />:
+
+- **Reading ranges.** Select **Set your reading ranges** and enter, for each kind of reading you care about, the number to alert below and the number to alert above. The starting values are labelled "A starting point — review it with your clinicians" and nothing is checked until you save. When a patient's check-in has a reading outside a saved range, your owner, managers, doctors and nurses get an urgent notice that stays until someone acknowledges it. Whatever you set, an oxygen level under 90% or a top blood-pressure number of 180 or more always raises the notice. The notice never shows the number; open **Remote check-ins** to see it. This is a safety flag for your team, not advice to the patient.
+- **Reminder to send a check-in.** Turn on **Chronic care: reminder to send a check-in** and a patient who stopped sending check-ins or readings gets a gentle reminder after the number of days you choose, up to the limit you choose. It goes only to patients whose own reminder switch is on: open the patient's notification settings and turn on **Remind this client to send their health check-in** (it starts off, and it is separate from appointment reminders). Every email has a link that stops the reminders at once. A reminder never contains advice, and a patient in a sensitive programme gets only a message that says something is waiting.
+- **Readings that do not come from the chat.** On the **Remote check-ins** page, select **Add readings** to type in one set of readings for a patient, or to paste a CSV of up to 100 rows for one patient. **Every reading names its unit**: the entry form shows the unit beside each box (pounds or kilograms, mg/dL or mmol/L, °F or °C) and starts on your clinic's own vital-sign units (see **Units** below), and a CSV puts the unit in each column name. A device or a service your clinic runs can also send readings: an owner or manager selects **Device connection**, makes a token, and the device sends readings with it. Each reading waits on the **Remote check-ins** page for a clinician to accept it, shows where it came from (a device, staff entry or a CSV), and is **not** marked as written with AI help. A reading outside your saved ranges, or past the oxygen and blood-pressure floor above, raises the same urgent notice as a patient check-in, and a reading counts for the reminder below the same way a check-in does, from the day it was taken. Readings from more than 30 days ago are refused.
+- **What a device connection is, and is not.** The token belongs to your clinic and can only add waiting readings for your clinic's own patients: it cannot read anything back. You see it once when you make it; revoke it and it stops at once. The device or service names the patient by their ID in your clinic, and your team keeps that list: the assistant never chooses a patient. ClinikEHR does not connect any particular device maker for you. Connecting one would need your own agreement with that maker, a way to match their users to your patients, and a service on your side that sends the readings in the format below.
+- **Units.** There is one unit setting for the whole clinic: **Vital signs units** (**Settings**, **General Settings**, on every plan; Enterprise clinics also see it under **Facility**, **Triage settings**), the same choice the vital-sign flowsheets use for temperature, weight, height and blood glucose. **Remote check-ins**, the **Add readings** form, the units your alert ranges are typed and shown in, and the **Device connection** examples all follow it. ClinikEHR stores every reading and range in one unit behind the scenes, so changing the setting changes only what people see. A reading from a device or a CSV always carries its own unit and does not depend on this setting.
+- **Where an accepted reading shows.** Once a clinician accepts it, a reading appears on the patient's **Vitals** (their client record, triage, consultation and ward flowsheets) with a label for where it came from: **Patient-submitted** for a chat check-in, **Device** for a device, **Staff entry** for readings your team typed or pasted. Accepting creates no triage visit and no queue entry. If an accepted reading in the last 30 days was outside your ranges (or past the oxygen and blood-pressure floor), the patient's next triage chart opens with a **A reading this patient sent is outside your range** flag naming the reading and the day, in your clinic's units.
+
+## Sending readings from a service
+
+This is for the person who builds the service on your side. A service sends one request for up to 100 readings.
+
+**Where.** Send a `POST` to `https://api.clinikehr.com/v1/device-readings`, with your device token in a header: `Authorization: Bearer <token>`, and `Content-Type: application/json`. The token is shown once in **Device connection**; never put it in the address. Send a `Content-Length` (most tools do). A request is refused if it is over 256 KB.
+
+**The body.**
+
+```json
+{
+  "device_label": "Home blood pressure cuff service",
+  "readings": [
+    {
+      "patient_id": "the patient's ID in your clinic",
+      "recorded_at": "2026-11-24T08:00:00-05:00",
+      "external_ref": "cuff-2026-11-24-0800",
+      "readings": { "systolic_mmhg": 128, "diastolic_mmhg": 82, "pulse_bpm": 71, "weight_lb": 168 }
+    }
+  ]
+}
+```
+
+**Where to find the patient ID.** It is not the chart number the screens show. On the **Remote check-ins** page, select **Add readings**, choose the patient, and their ID appears under the picker with a **Copy ID** button. It is a long code in the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. Your service keeps its own list of which device belongs to which patient; ClinikEHR never matches them for you. Nothing is added when you only look up an ID: close the sheet without selecting **Add for review**.
+
+**Every reading names its unit in its name.**
+
+| Reading | Names you can send |
+|---|---|
+| Weight | `weight_kg`, `weight_lb` |
+| Blood sugar | `glucose_mmol_l`, `glucose_mg_dl` |
+| Temperature | `temperature_c`, `temperature_f` |
+| Blood pressure, top and bottom | `systolic_mmhg`, `diastolic_mmhg` |
+| Pulse | `pulse_bpm` |
+| Oxygen level | `spo2_pct` |
+
+Send each reading in exactly one of its units; ClinikEHR converts it and checks it is physically possible in that unit. A name with no unit (`glucose`) or an unknown unit (`weight_stone`) is refused with a clear message, and ClinikEHR never guesses. Use at most one name for each reading in one row.
+
+**Times.** `recorded_at` is optional (the default is now). A date alone (`2026-11-20`) is that day on your clinic's calendar. A date and time with no zone (`2026-11-20T08:00`) is your clinic's clock. A time with `Z` or an offset is exact. Readings from more than 30 days ago, or in the future, are refused.
+
+**Sending it twice is safe.** `external_ref` is your own reference for one row (letters, numbers, dots, dashes, underscores and colons, up to 120). The same reference for the same patient from the same token is recorded once. Two patients can use the same reference, and so can two tokens. Without an `external_ref`, a row with the same patient and readings sent again within ten minutes (twenty-four hours if you gave a `recorded_at`) is recorded once.
+
+**The answer.** A `200` answer says `accepted`, `duplicates` and a `rejected` list. Each rejected row has its position (`index`) and a `code`, and never repeats a value:
+
+| Code | Meaning |
+|---|---|
+| `INVALID` | The row is not in the expected shape, or names two units for one reading |
+| `INVALID_VALUES` | A value is not physically possible in its unit |
+| `PATIENT_NOT_FOUND` | No such patient in your clinic, or you cannot send for them |
+| `TIME_OUT_OF_WINDOW` | The time is more than 30 days ago or in the future |
+| `UNIT_REQUIRED` | A reading has no unit in its name |
+| `UNIT_UNKNOWN` | A reading names a unit that is not accepted |
+
+Other answers: `401` for any problem with the token (missing, wrong, revoked, or the add-on is off; they all read the same), `400` for a body that is not valid, `413` for a request that is too large or has more than 100 rows, `429` when you send too many requests (wait a minute and try again), `405` for anything but `POST`.
+- **The add-on keeps it going.** The switches under **Care programmes** can be turned on only while the add-on they belong to is active, and the messages stop when it ends. The urgent out-of-range notice for your team keeps working either way.
+
+## What it never does
+
+- It never says whether a reading, number or answer is good, bad, normal or out of range, and never advises.
+- Dose questions get one fixed line, and the conversation goes to a person: "Dose questions go to your clinician — I've passed this on."
+- It never says its time counts toward, or is billable as, clinical or care-management time. Time documentation stays with your clinic.
+- It never diagnoses or promises an outcome.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

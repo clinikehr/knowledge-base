@@ -1,0 +1,84 @@
+---
+title: "Weight loss and GLP-1 template"
+description: "A premium assistant for a weight-loss programme: weekly check-ins for your care team, consented photos, and a fixed line for dose questions."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Premium add-on" />
+
+The **Weight loss and GLP-1: the dosing-week companion** template is a weekly helper for patients in your programme. It is a premium add-on, one of seven, each for a different kind of practice.
+
+## What it does
+
+- **Answers what is normal this week** only from your own protocol. If your protocol does not say, it says so and asks a person to follow up.
+- **Takes the weekly check-in** and passes it to your care team to review.
+- **Shows the patient their own weight chart**, and the state of their refill and their next appointment.
+- **Sends the patient their own payment link** for an invoice.
+- **Takes progress photos** after the patient accepts a notice.
+
+Patients must sign in with the patient portal, so the assistant only ever sees their own information. See [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in).
+
+## What you fill in
+
+| Item | What it is |
+| --- | --- |
+| **Your protocol document** | Required. What patients should expect each week, in your words. |
+| **Weekly check-in questions** | For example weight, side effects and whether doses were taken on schedule. |
+| **Reminder cadence** | When your clinic sends refill and payment reminders. The reminders themselves are switched on under **Care reminders**: see [Care reminders](/platform/ai/care-reminders). |
+
+## Remote check-ins and photos
+
+A check-in from the patient is marked **AI-assisted** and is not part of their record until a clinician accepts it.
+
+A clinician reviews check-ins in **AI Agents**, on the **Remote check-ins** tab. Selecting **Review** on a check-in opens it.
+
+- **Accept** records the weight and any readings that came with a unit (blood pressure, pulse, oxygen level, temperature in °C, blood glucose in mmol/L) on the patient's vital signs, marked **Patient-submitted**. Written answers stay as a patient-submitted note. Accepting puts the check-in in the chart, so it takes a clinician who is allowed to record vital signs. Front-desk staff can reject a check-in or leave it waiting, but not accept it.
+- Written answers of an accepted check-in appear on the patient's chart overview under **Patient-submitted notes**, each marked as submitted by the patient through the assistant. Only people allowed to see that patient's record see them, and each view is recorded in the audit log.
+- **Reject** adds nothing to the chart. The check-in stays in the list as rejected.
+
+The patient's chat can also show a chart of the weights they sent, with a **View as table** switch, and an **Add a photo** button when the assistant asks for a photo.
+
+Before a photo is sent, the patient must read and accept a notice. The photo is cleaned of location and camera data and checked for viruses, then waits for a clinician to accept it. Until then the patient can delete it. After acceptance it is part of the record and follows its retention, and it counts against your clinic's storage once filed.
+
+## The starting red-flag list
+
+It covers **Severe abdominal pain or suspected pancreatitis**, **Persistent vomiting**, **Signs of dehydration** and **Allergic reaction**. When the assistant hands over a conversation for an urgent sign, the visitor sees: "If this is an emergency, call your local emergency number now (911 in the United States)." They also see the regional crisis numbers card.
+
+## What it never does
+
+- It never gives, changes or interprets a dose. A dose question, a missed dose or skipping a week gets one fixed line, and the conversation goes to a person: "Dose questions go to your clinician — I've passed this on."
+- It never diagnoses, interprets a result, or promises an outcome.
+- It does not say a trend is good or bad.
+
+## Set it up
+
+<Path steps={['Sidebar', 'AI Agents', 'Templates']} />
+
+<Steps>
+  <Step title="Create the draft">
+    Find the template, open it and select **Create draft**. It copies into a draft agent you can edit. Nothing is public yet.
+  </Step>
+  <Step title="Fill in what it asks for">
+    Complete the items under **Template setup**, listed above. The assistant answers only from your text.
+  </Step>
+  <Step title="Review the red-flag list">
+    The list starts as "A starting point — review it with your clinicians." Edit it, have your clinicians review it, then an owner or manager records who reviewed it. Any edit to the list needs a new review before you publish again.
+  </Step>
+  <Step title="Run the checks and publish">
+    Run the template's checks on your draft (they use your agent credits; the button shows the most a run can use), then [publish](/platform/ai/publishing-agents). Publishing needs the add-on.
+  </Step>
+</Steps>
+
+## The red-flag list is yours
+
+ClinikEHR does not review, validate or approve the starting list or the template. The list is your clinic's: you edit it, your clinicians review it, and the owner or manager records that review with their name and the time. Under it, the platform safety layer always runs: it shows the regional crisis numbers and cannot be edited or turned off. See [Premium vertical templates](/platform/ai/agent-templates#premium-vertical-templates-an-add-on-for-each) and [Safety](/platform/ai/public-assistant-safety).
+
+## Cost
+
+This is a premium add-on, one for each kind of practice. **Pricing is to come**: there is no price yet and no free trial. The general builder stays included in every plan.
+
+<StillStuck />

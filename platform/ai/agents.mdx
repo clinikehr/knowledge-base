@@ -57,10 +57,10 @@ Select the **Start** node and pick a trigger.
 | Trigger | Fires when |
 | --- | --- |
 | **Manual / Preview** | You run it yourself. Nothing happens on its own. |
-| **Schedule** | On a fixed cadence — **Every 15 minutes**, **Every 30 minutes**, **Every hour**, **Every day** or **Every week**. |
+| **Schedule** | On a fixed cadence — **Every 15 minutes**, **Every 30 minutes**, **Every hour**, **Every day** or **Every week**, counted from the last run (the first run is shortly after you deploy). **Every day** is about every 24 hours, weekends included; you cannot yet choose a time of day, particular weekdays or a day of the month. |
 | An event | Something happens in your workspace — for example **Appointment rescheduled**, **Invoice paid**, **Document signed**, **Lab result ready** or **Mail received**. |
 | An inbound channel | A message arrives — **Inbound SMS**, **Inbound WhatsApp**, **Inbound email** or **Inbound fax**. |
-| **Inbound phone call (voice)** | Someone calls. Fill in **Voice greeting (spoken on answer)** — the placeholder suggests "Thank you for calling. How can I help?" |
+| **Inbound phone call (voice)** | Someone calls. Fill in **Voice greeting (spoken on answer)** — the placeholder suggests "Thank you for calling. How can I help?" Callers are answered by Claude models from Anthropic, under our BAA, and a call never reaches an MCP server (see [Which AI models answer visitors](/platform/ai/publishing-agents#which-ai-models-answer-visitors)). |
 | **Webhook / API call** | An outside system calls your workspace's endpoint. |
 
 <Note>
@@ -91,7 +91,7 @@ This is the step everyone misses. A saved draft with a schedule trigger does abs
   </Step>
 </Steps>
 
-If your agent uses the **Webhook / API call** trigger, one more thing has to be switched on before anything can reach it — and it needs the **Team** plan. On any lower plan the setting is replaced by an upgrade panel ("Let any external system (Zapier, a form backend, another app) fire your agents by POSTing a signed request to your clinic's webhook endpoint. Available on the Team plan."), which means a webhook-triggered agent built on Essential can never fire, however correctly it is deployed. Open <Path steps={['Settings', 'AI Settings']} />, expand **Webhook / API trigger** ("let any external system fire your agents") and turn it on — you get **Webhook endpoint enabled**. Copy the endpoint and its signing secret from there. You can rotate the secret or disable the endpoint at any time.
+If your agent uses the **Webhook / API call** trigger, one more thing has to be switched on before anything can reach it — and it needs the **Essential** plan or above. On Free the setting is replaced by an upgrade panel ("Let any external system (Zapier, a form backend, another app) fire your agents by POSTing a signed request to your clinic's webhook endpoint. Available on the Essential plan and above. Your endpoint and secret are kept, so upgrading turns it back on."), which means a webhook-triggered agent built on Free can never fire, however correctly it is deployed. Open <Path steps={['Settings', 'AI Settings']} />, expand **Webhook / API trigger** ("let any external system fire your agents") and turn it on — you get **Webhook endpoint enabled**. Copy the endpoint and its signing secret from there. You can rotate the secret or disable the endpoint at any time.
 
 ## Check it worked
 
@@ -107,7 +107,7 @@ If your agent uses the **Webhook / API call** trigger, one more thing has to be 
   </Accordion>
 
   <Accordion title="Nothing arrives at my webhook trigger">
-    The endpoint needs the **Team** plan, and is off by default even there. Turn on **Webhook / API trigger** under <Path steps={['Settings', 'AI Settings']} />, then confirm you are sending a signed `POST` to the endpoint shown there. If you rotated the signing secret, update whatever is calling you.
+    The endpoint needs the **Essential** plan or above, and is off by default even there. Turn on **Webhook / API trigger** under <Path steps={['Settings', 'AI Settings']} />, then confirm you are sending a signed `POST` to the endpoint shown there. If you rotated the signing secret, update whatever is calling you.
   </Accordion>
 
   <Accordion title="Deploy failed and mentions a limit">

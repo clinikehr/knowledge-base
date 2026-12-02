@@ -1,0 +1,79 @@
+---
+title: Follow today's patients on the track board
+description: "See every patient at a location by status with wait times, move them along as they arrive, and show a waiting-room screen that carries only initials and a room."
+icon: /images/icons/calendar-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic', 'lims']} plans="Paid plans" roles="Any staff member who can open Appointments. An owner or manager turns it on" />
+
+The **Track board** shows today's patients by where they are in the visit: **Scheduled**, **Arrived**, **Roomed**, **With provider** and **Checked out**, with how long each person has waited. Staff move a patient along with one button as the visit happens, so the front desk, the nurse and the provider see the same picture.
+
+<Path steps={['Appointment', 'Track board']} />
+
+<TaskHeader before="An owner or manager has turned the track board on in Settings" time="A few seconds per patient" after="A live view of the day, with wait times" />
+
+## What you're looking at
+
+Each patient is a card in the column for their status. The card shows the patient's full name, the appointment time, the provider, the room once there is one, and how long they have waited. A wait turns amber from 15 minutes and red from 30. The **Location** choice at the top shows one location or all of them. Patients you are not allowed to see are left out, as on the calendar, and a provider without permission to see everyone sees only their own patients. Patients who are done, missed or cancelled sit in **Done today** under the columns.
+
+With nobody booked, the columns say **No one here**. If the board is turned off, the page says so.
+
+## Move a patient along
+
+<Steps>
+  <Step title="Mark arrived">
+    On a **Scheduled** card, select **Mark arrived**. This is the same check-in as at the front desk. If the clinic or the provider is out of office, you are asked first, and you can check the patient in anyway.
+  </Step>
+  <Step title="Room the patient">
+    On an **Arrived** card, select **Room patient**, type the room (optional) and select **Room patient**.
+  </Step>
+  <Step title="Provider in">
+    On a **Roomed** card, select **Provider in** when the provider is with the patient.
+  </Step>
+  <Step title="Check out">
+    On a **With provider** card, select **Check out** when the visit is over.
+  </Step>
+</Steps>
+
+The board refreshes by itself every 30 seconds, and **Refresh** reads it now. The wait is counted from arrival until the patient is roomed.
+
+## Add a walk-in
+
+Select **Add walk-in**, pick a free time for the location, and the usual booking sheet opens with that time chosen. The walk-in is booked like any appointment. Back on the board, mark them **arrived**.
+
+## Show the wall display
+
+Select **Wall display** for a list of the people being seen. It opens inside the normal clinic layout, under the usual header, and fits a phone, a tablet and a desktop: one column on a phone, two on a tablet, three or more on a desktop. For a screen the waiting room can see, select **Full screen** so only the list shows, and press **Esc** or **Exit full screen** to leave. Where full screen is not available (for example on an iPhone in Safari), the clinic header stays visible, so use a device or browser that has full screen for a waiting-room screen. It shows **initials and a room only**: no full names, no times, no provider and nothing else about the patient. It refreshes by itself every 20 seconds. Select **Back to Track board** to return.
+
+## Who can do this
+
+| Action | Who can do it by default | Governed by |
+| --- | --- | --- |
+| See the board | Staff who can open Appointments | Role |
+| Mark arrived, roomed, provider in, check out | Staff who can check patients in | The same check-in permission as the front desk |
+| Turn the board on | Owner or manager | Role |
+
+## Check it worked
+
+The card moves to the next column and the wait changes. Open the patient's visit on the calendar to see it checked in.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="I don't see Track board">
+    It is on paid plans and an owner or manager turns it on. Until then it is hidden.
+  </Accordion>
+  <Accordion title="A patient is missing from the board">
+    Only appointments for this location and today are shown, and a patient you are not allowed to see is left out.
+  </Accordion>
+  <Accordion title="A button says it can't be done">
+    A visit moves one step at a time and cannot move once it is checked out. Reopen the check-in from the front desk if checking out was a mistake.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />

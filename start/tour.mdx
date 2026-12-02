@@ -16,7 +16,7 @@ A 48-pixel strip pinned to the top of every page. Reading left to right:
 | --- | --- |
 | Menu button | Opens the navigation drawer. Phones and tablets only. |
 | Logo, workspace switcher, breadcrumbs | The switcher moves you between workspaces; the breadcrumbs show where you are. Desktop only. When the header is narrower than the window, for example with Ozni open beside the page, only the last breadcrumb is shown. |
-| **Search** | Finds a person or a screen. See [Search](#search-finds-people-and-screens). |
+| **Search** | Finds a person, a screen, a setting or a Help article, and can hand a question to Ozni. Press **Ctrl+K** (**⌘K** on a Mac) or **/** to start. See [Search](#search-finds-people-screens-settings-and-help). |
 | **\+** (Quick Add) | Creates the two or three things your edition makes most often. |
 | Secure messages | Opens your message threads. Not shown on the Pharmacy edition. |
 | **Get 1 month free** | Opens the referral dialog. Clinic & Hospital only, and not on the enterprise plan. On a smaller desktop window, or with Ozni open beside the page, it shows as a gift icon; point at it to see its name. |
@@ -46,17 +46,43 @@ A 48-pixel strip pinned to the top of every page. Reading left to right:
   </Tab>
 </Tabs>
 
-## Search finds people and screens
+## Search finds people, screens, settings and help
 
-Select the **Search** box in the header and start typing. Results appear in two groups: the people you serve first — **Patients**, **Clients** or **Customers** depending on your edition — then **Go to**, which jumps you to any screen in the product.
+Select the **Search** box in the header and start typing, or press **Ctrl+K** (**⌘K** on a Mac) from anywhere on the page. Pressing **/** also moves you to the box. Neither shortcut works while you are typing in another box or while a window is open, so they never get in the way of what you are writing. On a wide desktop window the box shows the shortcut as a small hint.
 
-- Use the up and down arrows to move through results and **Enter** to open one.
-- While a lookup is running you see "Searching patients…".
-- With no match you get `No results found for "{query}"` and the hint `Try a patient name, or "Dashboard", "Billing", "Appointment"`.
+Results appear in groups, always in this order:
+
+| Group | What you find |
+| --- | --- |
+| **Patients**, **Clients** or **Customers** | The people you serve, by name, email or phone. Shown for your edition, and only the people you may see. |
+| **Go to** | Any screen you can open, for example **Billing Dashboard** or **Prescription List**. |
+| **Settings** | Settings pages and their sub tabs, for example **AI settings, Partner access**. |
+| **Help** | Help Center articles, matched on their title and description. |
+| **Ask Ozni** | The last row, **Ask Ozni: "what you typed"**. Shown only when Ozni is available to you. |
+
+You only ever see destinations you can open. If your role, your plan or your edition does not include a screen, search does not offer it.
+
+- Use the up and down arrows to move through all the groups, **Enter** to open the highlighted row, and **Esc** to close the list. What you typed stays in the box; press **Esc** again to clear it.
+- Choosing a screen opens it. When the result names one control on that screen, for example an **Import** button, search scrolls to it and highlights it, the same way Ozni's **Show me** does.
+- Choosing a **Help** result opens the article on help.clinikehr.com in a new tab.
+- While a lookup is running you see "Searching patients…". With no match you see `No results found for "{query}"`. If the people lookup itself could not run, the list says "Patients couldn't be searched just now" (or Clients, Customers) so you know a missing name is not proof that no one matches. Screens, settings and Help results still work.
+- On a phone the results open as a full-width list under the header, with large rows.
+
+### Ask Ozni from search
+
+The last row, **Ask Ozni**, opens the Ozni panel and sends what you typed as a new question straight away. You can also press **Shift+Enter** anywhere in the box. If what you typed matches a person, **Shift+Enter** does nothing: choose the **Ask Ozni** row on purpose. See [Meet Ozni](/platform/ozni/meet-ozni).
 
 <Note>
-  There is no keyboard shortcut that opens search from anywhere — select the box in the header. The arrow keys and **Enter** work once you are typing in it.
+  Nothing you type in search is sent to Ozni unless you choose the **Ask Ozni** row, pick one of its suggested questions, or press **Shift+Enter**. A plain search for a name never leaves the search box, and the people it finds are never passed to Ozni. Enter does not highlight the **Ask Ozni** row on its own: move down to it on purpose.
 </Note>
+
+### Recent searches and suggestions
+
+Click the empty box and you see your recent searches and a few questions Ozni can answer.
+
+- Recent searches are kept on **this device only**, for you and this workspace, up to eight. They hold the words you typed and the screens you opened, never a person.
+- A search that found any patient or client is never remembered, and picking a person is never remembered.
+- Select **Clear** to remove them. They are also removed when you log out.
 
 ## Quick Add
 
@@ -118,4 +144,4 @@ None of it changes what the product does — it is a nudge, not a gate.
   </Card>
 </Columns>
 
-{/* source of truth: components/clinic/dashboard/general/clinic-header.tsx, sidebar-nav.tsx, mobile-nav.tsx, search.tsx, notifications-dropdown.tsx, feedback-dropdown.tsx; components/clinic/general/user-nav-client.tsx, onboarding-float.tsx, help-float.tsx; components/clinic/achievements/achievements-content.tsx; lib/clinic-nav-registry.ts */}
+{/* source of truth: components/clinic/dashboard/general/clinic-header.tsx, lib/search/*, sidebar-nav.tsx, mobile-nav.tsx, search.tsx, notifications-dropdown.tsx, feedback-dropdown.tsx; components/clinic/general/user-nav-client.tsx, onboarding-float.tsx, help-float.tsx; components/clinic/achievements/achievements-content.tsx; lib/clinic-nav-registry.ts */}

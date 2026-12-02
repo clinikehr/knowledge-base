@@ -1,0 +1,142 @@
+---
+title: Send a missed-visit message and handle confirm or cancel links
+description: "Send a we-missed-you message, offer a patient a new time, fill a freed time from the waitlist, and see how patients confirm or cancel from a reminder."
+icon: /images/icons/mail.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic', 'lims']} plans="Paid plans" roles="Staff who manage uncompleted visits" />
+
+When a patient did not come, you can send them a short **We missed you** message with a link to rebook, or offer them a specific new time. You choose to send each one: nothing goes out by itself. This page also covers the **Confirm** and **Cancel** buttons in appointment reminders, and the no-show risk shown to staff.
+
+<Path steps={['Appointment', 'Calendar', 'Open a missed visit', 'Visit follow-up']} />
+
+<TaskHeader before="Visit Follow-up is on, and the visit is flagged as not attended" time="Under a minute" after="The patient has a message with your booking link" />
+
+## Send the message
+
+<Steps>
+  <Step title="Open the missed visit">
+    On the calendar, open the appointment. A flagged visit shows **Needs follow-up** and a **Visit follow-up** block.
+  </Step>
+  <Step title="Choose the channel">
+    Select **Send we-missed-you email** or **Send we-missed-you text**.
+  </Step>
+  <Step title="Confirm">
+    The confirmation says what is sent. Select **Send**.
+  </Step>
+</Steps>
+
+The message names your clinic, says we missed the patient and gives your booking link. It never includes why the visit was missed, any note, or anything clinical.
+
+### When it is not sent
+
+You are told the reason. A message is not sent when:
+
+- the booking is private;
+- the patient has chosen not to receive this kind of message;
+- for a text, the patient has not agreed to text messages, or the clinic has no registered number;
+- the patient has no email address or phone number on file;
+- a message was already sent for that visit on that channel.
+
+In a test environment nothing is actually sent, and the page says so.
+
+## Offer this patient a new time
+
+In the same block, **Offer this patient a new time** lets you pick one of the provider's open times and sends this patient a link to book it. The time is held for them for 24 hours.
+
+<Steps>
+  <Step title="Pick a future day">
+    Choose a **Date**. The **Start time** list then shows only the times the provider can be booked at that day, for the same service and length as the missed visit. Times held for another offer are left out. If nothing is open, the block says so: pick another day.
+  </Step>
+  <Step title="Pick an open time and the channel">
+    Choose a **Start time**, then select **Email this time** or **Text this time**.
+  </Step>
+  <Step title="Confirm">
+    The confirmation names the patient, the time and the provider, and says nothing is booked until the patient confirms. Select **Send email** or **Send text**.
+  </Step>
+</Steps>
+
+The message names your clinic and the time, and links your booking page. The patient opens it, sees the offered time already selected with the same provider, and confirms it to book. The time is selected as your clinic's own time, so a patient in another time zone still lands on the right slot. If the time is no longer free, the page says so plainly and shows the day's other times. The message never includes why the visit was missed, any note, or anything clinical.
+
+### You chose the time, so your online rules do not stop it
+
+An offered time can be booked by this patient even when your online booking would not show it to them: inside your online minimum notice, past how far ahead online booking goes (including **Advance Booking Days**), or on a service you hide from online booking or keep for new or existing clients only. You picked it for them. Everything else still applies: the provider's working hours and other appointments, the service still being active, and your booking page still being published. This is true for that one offered time only, and only through that patient's link. Any other time on the page follows your usual online rules.
+
+The booking goes on this patient's own record, with the provider and at the location of the offered time. The patient does not need to type the email address you have for them: a patient you reach by text who has no email can book it, and typing a different email never creates a second record. If the link is passed on and someone types other contact details, those details stay on the booking's answers only: they are never added to the patient's contact details or to Contacts. The appointment is marked **Booked from an offer link.** for staff, and so is the new-booking notice.
+
+The link is for the offered service only. An option of that service can be chosen as usual, but another service or an add-on cannot be added to the offered time: the page says **This offer is for the offered service only.** Book the other services as a separate visit.
+
+### The 24-hour hold
+
+- **Nobody else can book that time** while it is held, online or by staff. On the calendar it shows as **Held for a follow-up offer** (in the **Event Types** filter it is **Follow-up offer hold**). Select it to see until when it is held and to open the visit's follow-up panel, where you release it. Staff who can view the patient also see the patient's name; everyone else sees no name. If someone tries to book or move a visit onto it, they are told **That time is held for a follow-up offer** and, when you can see it, until when.
+- **Only this patient can book it**, through their own link, or by you on their behalf. Booking uses up the hold, and a link used once cannot be used again. When someone else books with **Any available** (online, on the calendar, through Ozni or the API), they are given another free provider instead. When you book this patient yourself with **Any available**, on the calendar, through Ozni or the API, at the held time, they are given the held provider and the hold is used up. A hold never books by itself. If the service is paid for online, the patient pays on the booking page as usual and the held time stays theirs while they pay.
+- **It ends when the visit is closed or resolved.** The held time frees up straight away and the offer link stops working.
+- **It ends after 24 hours.** The time frees up quietly: nothing is sent to the patient, and the block shows **Offer expired** so you can offer a time again.
+- **Release it early** with **Release held time**, then **Release time** to confirm. The time is bookable again and the patient's link stops working. Nothing is sent to the patient.
+- **Offering again** to the same patient replaces the hold: the earlier time is freed and the earlier link stops working, whichever way it was sent. An offer can go by email and then by text (or the other way round), and each way is tracked on its own. If the new message could not be sent, the earlier offer stays held and its link keeps working, unless its time was booked meanwhile. You can correct a wrong time straight away on the same way you just used. The confirmation says when an earlier link will stop working, for example **The link sent by text earlier will stop working.**
+
+When it is sent, the block shows **Offer sent** with the time and the channel, and how long it is held.
+
+If the message service does not answer in time, you are told **The offer may have been sent** and the time stays held for the patient. Check with them before you offer again: a new offer replaces the link they may already have.
+
+### When the patient books it
+
+The visit is followed up as rebooked, exactly as if you had rebooked it yourself, and its block shows **Booked for** with the day and time. The offer buttons are gone, because there is nothing left to offer. The visit counts as rebooked in the queue and in the reports.
+
+If the patient then misses that appointment too, the visit comes back to the queue as a new missed visit and starts fresh: no **Booked for**, no earlier offer, nothing held, and the offer buttons are back. The 3 offers start again, and a we-missed-you message can go on either way again.
+
+### When it is not sent
+
+You are told the reason. Everything in the list above applies (a private booking, the patient's own choices, no consent for texts, no email or phone number, a we-missed-you message already sent on that channel). A time is also refused when:
+
+- it has already passed, on the clock of the visit's location;
+- the provider is already booked or unavailable then, or it is held for another offer. Pick one of the open times in the list;
+- the patient's record is restricted for you;
+- this patient has already had 3 offers for this visit (a message that could not be sent does not count). You see **This patient has had 3 offers for this visit.** Use the booking-link message or call them instead.
+
+Each way of reaching a patient carries one we-missed-you message per visit, so after a we-missed-you email the offer can go by text only, and the other way round. Offers themselves are not limited that way: a channel whose last message was an offer can carry the next one, up to 3 offers for each missed visit.
+
+## Fill a freed time from the waitlist
+
+This is for other people, not this patient. In **Fill a freed time from the waitlist**, pick a **future** day and a **start time** (it starts at the missed visit's own start time) and select **Find matches**. The block shows what it is looking for, such as the provider, the service, the day and the time, before and after you search. People on the waitlist for the same provider, service and time are listed, longest waiting first. Select **Offer this time** to email that person a link to book it. Nothing is booked for them: the first person to book it gets it.
+
+When nobody matches, the block says so in plain words, for example that no one is waiting for that provider and service on that day and time. Someone on the waitlist only matches a time inside the days, hours and provider they asked for.
+
+## Confirm or cancel from a reminder
+
+When the clinic has switched confirm and cancel links on, an emailed reminder carries a **Confirm** and a **Cancel** button, and a text reminder carries one link to a page that offers both. The patient opens the link, sees only your clinic name, the date and the time, and presses one button. Nothing changes until they press it, so a mail program that opens the link in advance changes nothing. The link's secret is kept out of the address bar as soon as the page opens, and the page only offers what your clinic allows (a Cancel button is left out when your online-cancellation rules would refuse it, for example inside the notice window). After a cancellation the patient is told whether any money they paid is on its way back, or to contact the clinic about their refund. A link that has been used or has run out says it is no longer valid and points the patient to their latest reminder. A link works once, expires at the appointment or after seven days, and is never sent for a private booking. A cancellation frees the slot and shows the waitlist matches to staff. If your clinic has turned on automatic offers, the first matching person on the [waitlist](/practice/work/waitlist) is also emailed a link to book it.
+
+## The no-show risk
+
+On the calendar and in the booking sheet, staff see **Low risk**, **Medium risk** or **High risk** on upcoming visits. Tap or click the badge to see the reasons, such as earlier missed visits or a long wait since booking. It is an estimate from the patient's own history and is never shown to the patient. In the booking sheet, once you have chosen the client, the day and the time, the notice shows **No-show risk for this time** as **Low risk**, **Medium risk** or **High risk**. Tap or click it to see why. It changes when you change the day or the time. It is for staff only, never shown to the client, and it never stops you booking.
+
+Where several high-risk visits fall in the same hour, the calendar suggests that a double-booking could be considered. It is only a suggestion.
+
+## Who can do this
+
+| Action | Who can do it by default | Governed by |
+| --- | --- | --- |
+| Send a we-missed-you message | Owner, manager, and anyone ticked for it | **Manage uncompleted visits** permission |
+| Offer this patient a new time | Owner, manager, and anyone ticked for it | **Manage uncompleted visits** permission |
+| Offer a waitlist time | Staff who can edit appointments | **Edit appointments** permission |
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The send buttons are missing">
+    The visit must be one the patient did not attend and still open, and you need permission to manage uncompleted visits.
+  </Accordion>
+  <Accordion title="It says the patient has not agreed to text messages">
+    Send an email instead, or ask the patient for their consent first.
+  </Accordion>
+  <Accordion title="A patient says their link no longer works">
+    Each link works once and expires, and an unusable link says it is no longer valid. Contact them another way and rebook.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />

@@ -1,0 +1,121 @@
+---
+title: Visitor sign-in for public assistants
+description: "Choose whether visitors of a public assistant chat without signing in, sign in with a one-time email link, or sign in with their patient portal account, and what each choice stores."
+icon: /images/icons/shield-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" />
+
+Each public assistant decides how its visitors start a conversation and come back to it. You choose on the **Visitor sign-in** card.
+
+<Path steps={['Sidebar', 'AI Agents', 'Public UIs', 'Visitor sign-in']} />
+
+## The choices
+
+| Choice | What the visitor does | How they come back |
+| --- | --- | --- |
+| **No sign-in required** | Starts typing straight away | In the same browser tab, or on the same browser if they ticked **Remember this device** |
+| **Email sign-in link** | Enters their email and opens a one-time link | By asking for a new link from the assistant's page |
+| **Patient portal account** | Signs in with their patient portal account, then confirms | By signing in to the patient portal again from the assistant's page |
+| **No sign-in, with optional portal sign-in** | Starts typing straight away, and can sign in to their patient portal account during the conversation | The same as **No sign-in required**; after signing in, by signing in to the portal again |
+
+A new public assistant starts on **No sign-in required**, and every assistant you already had stays on it.
+
+## No sign-in required
+
+Visitors see "No sign-in required." under the message box. The conversation stays in the browser tab they used. If they tick **Remember this device**, the conversation stays on that browser after they close it, until they untick it, delete the conversation, or clear their browser data. Anyone else who uses that browser could open it, and the page says so when the box is ticked. The box starts unticked.
+
+## Email sign-in link
+
+The visitor enters their email and selects **Email me a link**. The page then shows the same message whatever address was entered: "Check your email. If the address can receive mail, a sign-in link is on its way. It works once, within 15 minutes."
+
+- **The link works once, within 15 minutes.** Opening it shows the address it was sent to, partly hidden (for example "v***@example.com"), and a **Continue to your conversation** button; the link is used only when the visitor selects it.
+- **A link opened somewhere else asks first.** If the link is opened in a different browser or on a different device from the one that asked for it, the visitor must tick **I asked for this link** before continuing. This stops someone sending a visitor their own link to read what the visitor then types.
+- **The email names nothing.** It comes from "Sign-in link" at auth.clinikehr.com, its subject is "Your sign-in link", and it does not name your practice, the assistant, or what the assistant is for. The link goes to our own web address, not your assistant's address. A visitor whose browser is set to Spanish gets it in Spanish, from "Enlace de inicio de sesión" with the subject "Su enlace para iniciar sesión".
+- **The address is stored encrypted, with the conversation.** It is deleted when the conversation is deleted: when its retention period ends, or when the visitor deletes it.
+- **Coming back opens the same conversation.** A visitor who asks for a new link with the same address returns to their conversation; the earlier browser can no longer open it. Earlier messages are not shown on the page again, but the assistant continues from them.
+- **Temporary and relay email addresses are refused**, and an address can ask for at most three links in 15 minutes.
+- Visitors can still type a message before they sign in. They are asked to sign in first, and the **If you need help now** card is shown with that answer, as with every message the assistant cannot answer.
+
+When you switch an assistant to **Email sign-in link**, **Require email to chat** is turned off, because the sign-in already proves the address. A visitor whose conversation started without signing in is asked to sign in before their next message, and signing in starts a new conversation.
+
+## Patient portal account
+
+The visitor selects **Go to the patient portal**, signs in to your patient portal as usual (the same code and checks as when they open the portal themselves), and then sees **Continue this conversation as** their first name, or **Open the assistant as** their first name when no conversation is open yet. Nothing is shared until they select **Continue**. They are then taken back to the assistant. **Not now** returns them to the portal and shares nothing.
+
+- **Only your own patients.** The visitor must be a patient of your practice with portal access. Anyone else sees the same message as for an expired link: "We couldn't continue this conversation. Go back to the assistant and choose sign in again."
+- **The page shows only the first name of the person signed in.** It never shows anyone else's information, and no name or private detail is put in the web address.
+- **Your patient portal must be switched on** and have its web address set up. Until then the assistant shows no sign-in button.
+- **The sign-in link works once, within a couple of minutes.** If it is used, expired or belongs to another assistant, the visitor is asked to start the sign-in again from the assistant.
+
+## No sign-in, with optional portal sign-in
+
+Visitors chat straight away, as with **No sign-in required**. Once a conversation has started, a **Sign in to see your own information** card offers **Sign in to my account**. Selecting it allows that conversation to be upgraded for 15 minutes, in the same browser tab, and takes the visitor to your patient portal as above.
+
+- **The same conversation continues.** It becomes the patient's own conversation, so the assistant can use tools that show information that is theirs, such as a treatment plan, and only after the visitor has confirmed.
+- **Two people's chats are never merged.** If the patient already has a signed-in conversation with this assistant, the visitor is told so, nothing is joined, and the earlier conversation stays as it was. They can sign in normally to return to it.
+- **A link someone else sends does nothing.** The conversation upgrades only if its own visitor asked first, in the last 15 minutes, in the same browser tab.
+- Behavioral health and dental assistants start on this choice.
+
+## Change the choice
+
+<Steps>
+  <Step title="Open the card">
+    In **Public UIs**, choose the assistant, then select **Change** on the **Visitor sign-in** card.
+  </Step>
+  <Step title="Choose">
+    Pick a choice under **How visitors are known**.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The change is recorded in your [Audit Log](/platform/security/audit-log).
+  </Step>
+</Steps>
+
+## Check it worked
+
+- The **Visitor sign-in** card shows the choice you saved.
+- Opening your assistant's link in a private browser window shows **Sign in with your email** when you chose **Email sign-in link**, **Sign in with your patient portal account** when you chose **Patient portal account**, or "No sign-in required." under the message box otherwise.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="A visitor says the link has expired or was already used">
+    Each link works once, within 15 minutes. Ask them to go back to the assistant's page and select **Email me a link** again.
+  </Accordion>
+
+  <Accordion title="A visitor never received the email">
+    Ask them to check their spam folder and the address they typed. The page shows the same message for every address, so it cannot say whether the address was right. After three requests in 15 minutes no more links are sent to that address for a while.
+  </Accordion>
+
+  <Accordion title="A visitor says 'We couldn't continue this conversation'">
+    The sign-in request may have expired, or been used already. They are not a patient of your practice with portal access, or the assistant's sign-in choice has changed. Ask them to go back to the assistant and choose sign in again. If they are your patient, check that their portal access is switched on.
+  </Accordion>
+
+  <Accordion title="The sign-in button doesn't appear">
+    The assistant shows it only on **Patient portal account** or **No sign-in, with optional portal sign-in**, when your patient portal is switched on and its web address is set up. With the optional choice it also waits until the visitor has started a conversation.
+  </Accordion>
+
+  <Accordion title="The sign-in button opens the portal in a different tab than expected">
+    The sign-in stays in the same browser tab so the conversation can continue. Ask the visitor not to open the portal in a new tab or window part-way through.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Public assistant privacy" icon="/images/icons/shield-check.svg" href="/platform/ai/public-assistant-privacy">
+    How long conversations are kept and how they are deleted.
+  </Card>
+
+  <Card title="Publish an agent" icon="/images/icons/globe.svg" href="/platform/ai/publishing-agents">
+    Put an assistant on a public web address.
+  </Card>
+</Columns>
+
+<StillStuck topic="visitor sign-in for a public assistant" />
+
+{/* source of truth: lib/agents/agent-public-identity.ts (portalAssistantUrl); the portal's /assistant page (Client-portal, WS12-D); components/clinic/agents/agent-ui-identity-card.tsx; components/agents/public/agent-chat-identity.tsx (P1b-Identity) */}

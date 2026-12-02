@@ -34,11 +34,11 @@ Automations run **once**, the moment a response is first submitted.
   <Accordion title="Email the clinic">
     Sends an email to your practice's own address, or to another address you name. You choose the same category as above, and it obeys the same switches: if **email notifications** are off, or that category is off, nothing is sent and the run is recorded as skipped.
 
-    You can include the answers in the email. They are off by default, because the response itself is where they live. Answers are only ever emailed to your practice's own address, to the address of someone on your team, or to another address that someone allowed to manage forms has confirmed — and that person must still have that permission when the rule runs. See [The answers themselves](#the-answers-themselves).
+    You can include the answers in the email. They are off by default, because the response itself is where they live. When they are included, each question is listed in the form's own order with the answer in words: a choice shows the option the person picked (for example **Text message**), a grid shows each row with its choice, and an **Other** answer shows what they typed. Answers are only ever emailed to your practice's own address, to the address of someone on your team, or to another address that someone allowed to manage forms has confirmed — and that person must still have that permission when the rule runs. See [The answers themselves](#the-answers-themselves).
   </Accordion>
 
   <Accordion title="Email a copy of the answers to the respondent">
-    Sends the person who filled the form a copy of what they sent, with your own subject and message above it.
+    Sends the person who filled the form a copy of what they sent, with your own subject and message above it. Answers read in words, as on the **Responses** tab. Files, signatures, locations and any question you keep out of copies are left out, as in the **Send me a copy** email.
 
     It only sends when the form collected an email address. If the respondent is one of your patients and has asked not to be emailed directly, they are skipped and the run is recorded as skipped.
   </Accordion>
@@ -113,6 +113,8 @@ Only people who may manage forms can add, change or delete a rule.
 <Availability editions={['clinic', 'pharmacy', 'lims']} plans="Team and above" roles="Owner or manager" />
 
 A webhook posts the response to an address you control. It carries the response, the form and the automation as identifiers, plus the outcome or score if the form produces one. The answers themselves are only included if you tick the box and confirm it.
+
+When answers are included, a webhook sends them as they are stored, for your own system to read: a choice is the identifier of the option picked, not its wording. Emails and the **Responses** tab show the wording.
 
 **We sign every request.** Each carries an `X-Clinik-Signature` header:
 

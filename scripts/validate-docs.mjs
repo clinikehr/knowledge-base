@@ -282,8 +282,11 @@ for (const [slug, file] of fileSlugs) {
   const prose = body
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+  // A fenced ```json block is a request body a developer copies: the field names in it are the public contract (review 2026-11-25 S3, the device
+  // readings format names `patient_id`), not a description of how the product is built, so the column-name rule skips those blocks only.
+  const proseWithoutJsonBodies = prose.replace(/```json[\s\S]*?```/g, '');
   for (const [term, pattern] of ARCHITECTURE_TERMS) {
-    const m = prose.match(pattern);
+    const m = (term === 'an internal column name' ? proseWithoutJsonBodies : prose).match(pattern);
     if (m) {
       err(`${slug}.mdx contains the internal term "${m[0]}" (${term}). Describe the behaviour a user sees, not how it is built.`);
     }

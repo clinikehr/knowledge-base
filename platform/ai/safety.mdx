@@ -8,7 +8,7 @@ import { Availability } from '/snippets/availability.mdx';
 
 <Availability editions={['all']} />
 
-Every AI feature in ClinikEHR is built on one principle: **a model may draft, a person decides.** Nothing an AI produces enters a record, leaves your workspace, or reaches a patient or customer without a human act in between.
+Every AI feature in ClinikEHR is built on one principle: **a model may draft, a person decides.** Nothing an AI produces enters a record or leaves your workspace without a human act in between. There is one deliberate exception, and it is yours to switch on: a [public assistant](#public-assistants) answers visitors directly, so its limits are set out separately below.
 
 This page sets out exactly what the product enforces, so you can rely on it — and what it cannot enforce, which is where your responsibilities begin.
 
@@ -40,7 +40,7 @@ This page sets out exactly what the product enforces, so you can rely on it — 
   </Accordion>
 
   <Accordion title="Each agent carries its own patient-data setting">
-    An agent is either restricted to de-identified information or explicitly allowed to handle patient data, and that choice is set on the agent itself. Only de-identified agents can be exposed publicly — see [Publish an agent](/platform/ai/publishing-agents).
+    An agent is either restricted to de-identified information or explicitly allowed to handle patient data, and that choice is set on the agent itself. A public assistant is built on a de-identified agent, so identifiers such as names, numbers and addresses are removed from what a visitor types before it reaches a model. Where you choose patient portal sign-in, a visitor who signs in can also ask about their own information, which the assistant reads for that visitor only; anything your clinic marked as sensitive stays out of the chat. See [Publish an agent](/platform/ai/publishing-agents) and [Visitor sign-in for public assistants](/platform/ai/public-assistant-sign-in).
   </Accordion>
 
   <Accordion title="AI processing never happens in your browser">
@@ -83,8 +83,19 @@ Read a draft the way you would read a colleague's note before countersigning it 
 - **Give an agent the narrowest tools that do the job** — one tool on a connected server, not the whole server.
 - **Put a person in the loop before an agent acts** on anything you would want to sign off yourself.
 - **Review what your agents actually did.** The **Runs** page and the audit log are there for that.
-- **Tell patients and customers when they are talking to an assistant.** A public chat UI has a footer note for exactly this.
+- **Tell patients and customers when they are talking to an assistant.** Every public assistant page already says "AI assistant, not a clinician."; use its **Footer note** for anything you want to add.
 - **Never paste patient details into an outside tool yourself.** The de-identification protects what the product sends; it cannot protect what you copy into another window.
+
+## Public assistants
+
+A public assistant is the one place where a model's words reach someone outside your practice without a person reading them first. What keeps it bounded:
+
+- **It says what it is.** Every public page shows "AI assistant, not a clinician." and the emergency line for your practice's country. Your **Footer note** sits below that line and cannot replace it.
+- **It answers only with covered models.** Replies come from Claude models from Anthropic, under our business associate agreement. See [Which AI models answer visitors](/platform/ai/publishing-agents#which-ai-models-answer-visitors).
+- **What visitors type is screened before it reaches the model.** Common identifiers are replaced with placeholders, and the **Strict** level replaces more. Screening catches many identifiers, not all of them.
+- **Its conversations do not last.** Each public assistant deletes its conversations a set number of days after the last message (30 unless you change it). See [Public assistant privacy](/platform/ai/public-assistant-privacy).
+- **It acts only within a narrow set of tools.** It can book, and confirm, move or cancel only a booking the visitor made through it. It cannot look up your clients' records for a visitor. See [Publish an agent](/platform/ai/publishing-agents).
+- **It is not a clinician and not a monitoring service.** It gives general information. Nobody watches a public chat in real time, so it must never be the way someone reaches you in an emergency.
 
 ## Related
 
@@ -106,4 +117,4 @@ Read a draft the way you would read a colleague's note before countersigning it 
   </Card>
 </Columns>
 
-{/* source of truth: components/clinic/consultation/chart/consultation-chart.tsx (unreviewedAiFields gate); components/clinic/agents/agent-builder.tsx (PHI policy selector); components/clinic/dashboard/settings/ai-settings.tsx */}
+{/* source of truth: components/clinic/consultation/chart/consultation-chart.tsx (unreviewedAiFields gate); components/clinic/agents/agent-builder.tsx (PHI policy selector); components/clinic/dashboard/settings/ai-settings.tsx; public assistants: components/agents/public/agent-chat.tsx (disclosure line), lib/agents/agent-public-privacy-copy.ts (P1a-WS1c) */}

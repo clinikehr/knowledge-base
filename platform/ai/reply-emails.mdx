@@ -1,0 +1,65 @@
+---
+title: Reply emails for public assistants
+description: "How a visitor can ask to be emailed when your team replies in their conversation, what the email says, and who controls it."
+icon: /images/icons/shield-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Public agent UIs need Essential and above" roles="Owner and manager" />
+
+<Warning>
+**Reply emails are off for everyone for now.** They are switched on by ClinikEHR for all clinics at once, not by you, and nothing is emailed to a visitor until then. A change will appear in [What's new](/changelog). Do not tell visitors that they will be emailed.
+</Warning>
+
+A visitor to a public assistant can ask to be told when a person from your team replies in their conversation. The email is only a nudge: it carries no message text and does not name your clinic, your programme, the condition or the assistant. It says that there is a new reply and links to the conversation.
+
+## What the visitor sees and does
+
+1. The visitor ticks **Email me when someone replies** and gives an email address. The box starts unticked.
+2. They receive one email asking them to confirm the address. The link works for 24 hours. Until they open it, nothing else is sent, and an address that is never confirmed is deleted after 24 hours.
+3. After they confirm, they get an email when a person from your team replies. At most one email goes out for a conversation in 6 hours, and at most three to the same address in 24 hours across every conversation.
+4. Every email has a link to stop them. Stopping removes the address.
+
+The visitor's address is stored encrypted, is never shown to your team, and is removed if the visitor deletes their conversation.
+
+## What you control
+
+Each public assistant has its own **Allow reply emails** switch on the **Reply emails** card.
+
+<Path steps={['Sidebar', 'AI Agents', 'Public UIs', 'Reply emails']} />
+
+| Assistant | Allowed by default | Who can change the switch |
+| --- | --- | --- |
+| An ordinary public assistant | Yes | An owner or a manager |
+| A public assistant in sensitive mode | **No** | Only the owner |
+
+- **In sensitive mode** the box is unticked, and the visitor is told that anyone who can read their email will see that they have a new reply, before they tick it. Turn it on only if that is acceptable for your programme.
+- Turning the switch off removes the option for new visitors. It does not delete addresses already confirmed; those visitors can still stop the emails from the link.
+- The switch is saved now, but nothing is sent until ClinikEHR switches reply emails on.
+
+## What the email never contains
+
+No clinic name, programme, condition, assistant name or message text. It comes from a neutral sender and links to a neutral address, so it is safe to arrive in a shared inbox, except for the fact that a reply exists.
+
+## Ask Ozni
+
+Ozni can explain reply emails and open the card with **Show me**. It cannot change the switch for you.
+
+## Related
+
+<Columns cols={2}>
+  <Card title="Public assistant privacy" icon="/images/icons/shield-check.svg" href="/platform/ai/public-assistant-privacy">
+    Retention, screening and what every visitor is told.
+  </Card>
+
+  <Card title="Sensitive mode" icon="/images/icons/shield-check.svg" href="/platform/ai/public-assistant-sensitive-mode">
+    The stricter setup for programmes where the topic itself is private.
+  </Card>
+</Columns>
+
+<StillStuck topic="reply emails for a public assistant" />
+
+{/* source of truth: components/clinic/agents/agent-ui-reply-emails-card.tsx; components/agents/public/agent-chat-reply-email.tsx; ClinikEHR-Database migration 20261718020000 (P2 reply emails). Written marked OFF: the sending sweep is not scheduled. Remove the Warning when the owner schedules it. */}
