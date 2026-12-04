@@ -7,6 +7,126 @@ mode: center
 
 New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and ClinikEHR Diagnostics — newest first. Updates reach your workspace automatically; the desktop app updates itself, and installed versions are noted where they matter.
 
+<Update label="December 4, 2026" tags={["Platform","Billing"]} description="US insurance">
+  ## Billers can open Insurance Settings
+
+  A biller given **Set up insurance** could not open **Settings** at all, so the permission had nothing to unlock. Now anyone with **Set up insurance** who cannot open the rest of **Settings** gets **Insurance Settings** on its own: payers, billing profiles, providers and enrollments. See [Insurance settings](/practice/settings/insurance).
+</Update>
+
+<Update label="December 4, 2026" tags={["Platform"]} description="Notes">
+  ## Discard the assistant drafts you no longer need
+
+  After you signed the real note, the assistant's drafts for the same visit stayed in **AI Notes Draft** as **Needs review**, with no way to clear them.
+
+  - Select **Discard draft** on a row and confirm. The draft leaves **AI Notes Draft**, the count beside the tab and your note lists, and it cannot be restored in the app. See [Discard a draft you no longer need](/practice/clinical/note-assistant#ai-notes-draft).
+  - It works only on unsigned drafts an assistant or a connected integration wrote. Signed and locked notes, and notes written by a person, are never affected.
+  - The clinic owner, a manager or the person the draft belongs to can discard it, and the audit log records who did it and when.
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform"]} description="Security">
+  ## Verify now works from inside a panel
+
+  When a change needs your second factor, such as saving a staff member's **Permissions**, a message offers **Verify now**. Inside an open panel that button could not be clicked. It now takes you straight to the verification step, and back to where you were afterwards.
+</Update>
+
+<Update label="December 3, 2026" tags={["Pharmacy","Hospital"]} description="Point of sale · Stock">
+  ## A sale beyond stock takes everything you have, from every location
+
+  When a sale needed more than one location held, the till took stock from only one place. It left usable stock elsewhere, such as in a fridge, and recorded a bigger shortfall than the real one.
+
+  - A sale now takes stock from your point-of-sale location first, then from your other locations, soonest-to-expire first. Only the real gap is listed under **Inventory › Stock shortfalls**. Sales made offline get the same treatment when they sync.
+  - A cart line with more than you have in stock now says so on the line: "Only 43 in stock. 7 will be listed under Inventory, Stock shortfalls." See [Ring up a sale](/pharmacy/pos/index).
+  - **Give a dose** no longer draws a dose bigger than the vials at that location hold. It says **Not enough stock** first, and an empty location says its vials are used up. See [Partial-vial dispensing](/practice/ops/partial-vial-dispensing).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform","Hospital","Pharmacy","Solo & Team"]} description="Dispensing · Booking">
+  ## Witnessed medicines ask for a witness, and shifts extend a working day
+
+  A medicine that needs a second person, such as a hazardous drug, used to be saved as dispensed with nothing taken from stock and a misleading "short" entry. It now asks for the witness first. Separately, a shift on a day someone already has regular hours used to change nothing; it now adds its hours.
+
+  - Dispensing a medicine that needs a witness opens **A second person must witness this dispense**. Choose another staff member and select **Witness and dispense**. Without a witness the dispense is not saved and stock does not move. See [Dispense a prescription](/hospital/pharmacy/prescriptions).
+  - **Stock shortfalls** now lists only a real lack of usable stock. When a dispense draws less than you asked for, one warning says what was dispensed and what was short, instead of a green success message covering it.
+  - A shift adds its hours on top of someone's regular hours on any day: regular hours 09:00 to 12:00 plus a 12:00 to 17:00 shift now offers times until 17:00. Out of Office still wins and a shift past midnight adds nothing. See [Shifts](/practice/settings/shifts) and, for hospitals, [Shifts](/hospital/settings/shifts).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform","Hospital","Pharmacy"]} description="Lab results · Stock">
+  ## Lab tests complete only with a result, and dispenses warn when stock is short
+
+  Saving one test's result could mark the order's other tests as completed, and a cancelled test could come back as completed. Some medicines also left the shelf without the stock moving as the clinic expected.
+
+  - Saving lab results now completes only the tests you entered a result for. Blank tests stay pending and cancelled tests are never touched. See [Laboratory](/hospital/diagnostics/laboratory).
+  - Each test inside a lab order has a **Cancel test** button with a reason (postponed by the patient, ordered in error, or your own words). A cancelled test is never billed or completed.
+  - The dispense sheet shows the course total beside **Quantity** and flags a quantity below it. When a medicine has less in stock than you are dispensing, a **Not enough stock** box asks you to confirm, and the shortfall is listed under **Stock shortfalls** in Inventory, with a banner until it is resolved. See [Prescriptions](/hospital/pharmacy/prescriptions).
+  - New and antenatal prescriptions suggest a quantity from the dose, frequency and duration instead of 1.
+  - When you receive stock for a medicine that comes in packs, you can count the delivery in packs and see the units that go into stock. See [Inventory](/hospital/supply/inventory).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform"]} description="Account">
+  ## Marketing Emails now shows what it will do
+
+  The **Marketing Emails** switch on your **Account** tab used to read as off for anyone who had never touched it, even though the setting had not been chosen either way. It now shows **on** until you turn it off, and your choice is only changed when you switch it yourself.
+
+  - If you changed the setting before, your earlier choice is kept.
+  - Every one of these emails carries an unsubscribe link that turns the setting off in one click. See [Notification settings](/platform/account/notifications).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform","Billing","Desktop"]} description="Receipts · Sign-in">
+  ## Shorter payment receipts, and easier sign-in
+
+  Payment receipts were printing dose frequency, duration and service details that patients do not need on a money slip, and signing in meant retyping your email every time.
+
+  - Payment receipts now show each item, its quantity and its price. Prescription labels and dispensing slips still carry the directions. Owners and managers can bring the directions back with **Show directions on payment receipts** in **Settings** → **Billing**, which is off until you turn it on. See [What a payment receipt shows](/practice/settings/billing#what-a-payment-receipt-shows).
+  - Your browser or password manager can now suggest your saved email on the sign-in page. In the desktop app, the sign-in page also suggests the emails recently used on that computer, never passwords, with a link to forget them. See [Recent sign-in emails](/platform/apps/desktop#recent-sign-in-emails).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform","Solo & Team"]} description="Appointments calendar">
+  ## The staff rota and appointment statuses, on the calendar
+
+  The rota used to live only in Settings, and the calendar did not make it easy to review bookings by status. Both are now on the appointments calendar.
+
+  - A new **Shifts** tab shows the published rota as a large calendar in your shift types' colours, driven by the calendar's own **Today**, arrows, **Day**, **Week** and **Month**. **Filters** shows **My shifts**, staff, department and shift type there, and owners, managers and people who can manage the rota get **Assign shift** and can edit a shift by selecting it. See [the Shifts tab](/practice/work/appointments#the-shifts-tab).
+  - Owners and managers can switch on **Show shifts on the appointments calendar** to see a thin strip of shift badges, with initials and times in each shift type's colour, at the top of each day. It is off until you turn it on. See [Show shifts on the calendar](/practice/work/appointments#show-shifts-on-the-calendar).
+  - **Filters** now lets you tick any combination of statuses, with a count beside each. Cancelled bookings are hidden until you tick them, and your choice is remembered on that device. See [Show or hide bookings by status](/practice/work/appointments#show-or-hide-bookings-by-status).
+  - The **Providers** view is now called **By person**, and a **Working today** box (ticked by default) hides people with no hours or shift that day. Anyone with an appointment that day always stays, and unticking it shows everyone. See [The By person view](/practice/work/appointments#the-by-person-view).
+  - The **Shifts** tab now draws shifts and its red now-line in your clinic's time zone, as its **Clinic time** heading says, even when your device is set to another zone. On a phone, **By person**, **Resources** and **Shifts** are also in **Calendar tools**, and choosing **Shifts** the first time after the page opens now takes effect on that first tap.
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform","Hospital","Pharmacy"]} description="Team chat · Critical results">
+  ## A critical result can no longer sit unnoticed
+
+  A critical lab or radiology result is sent to one person as a card in Team chat. Until now, once that person had opened the chat, nothing reminded anyone if the result was never acknowledged. Now ClinikEHR keeps reminding people until someone acknowledges it.
+
+  - After 1 hour the person it was sent to is reminded, after 4 hours so is their cover, and after 24 hours the clinic's owners and managers are told, with an email that says only that a result is waiting. Then everyone is reminded every 3 days until it is acknowledged. See [When a critical result is not acknowledged](/platform/team/team-chat-patients-and-teams#when-a-critical-result-is-not-acknowledged).
+  - These reminders are a safety notice and cannot be turned off, muted or snoozed.
+  - Owners and managers have a new **Critical results waiting** list in **Team chat** settings. If the person a result was sent to has left, an owner or manager can acknowledge it for them.
+  - Results that had already waited more than a day when this arrives give each owner and manager one notice, not one for every result.
+  - Ask Ozni which results are waiting. It cannot acknowledge one for you. See [What Ozni can do](/platform/ozni/what-ozni-can-do).
+</Update>
+
+<Update label="December 3, 2026" tags={["Platform"]} description="Support">
+  ## ClinikEHR Support now replies inside your request
+
+  When you send a request from **Settings** → **Support**, our team's answers now arrive in the same request, and you get an email saying we replied. Before, a reply could not be sent back to the request from our side.
+
+  - Our reply appears in the conversation as **ClinikEHR Support**, and you get an email with a **Read the reply** button. The email never contains the reply: you read it in ClinikEHR. See [Support requests](/platform/help/support-requests).
+  - A second reply on a request that is already **Waiting on you** now gets its own email, and you are no longer emailed about a reply you wrote yourself.
+  - When you answer a request that was **Waiting on you** or **Resolved**, it returns to our team as **Submitted**.
+  - A plain message such as "No patient or clinical details" is no longer marked **This contains health details** by mistake. Words that only start like a clinical term ("Still", "Standard", "Operations") no longer count, and neither does a note that says there are no patient details. A mark the check sets by mistake can now be removed by two members of our team; a mark you ticked yourself stays.
+  - Ozni can now read a request and tell you what our team said, answer on it for you with a **Send reply** card you confirm, and rate a resolved request with a **Send rating** card. Ozni does not read a request that contains health details, and it never puts patient details into a request unless you tick that yourself. See [What Ozni can do](/platform/ozni/what-ozni-can-do#contact-clinikehr-support).
+</Update>
+
+<Update label="December 3, 2026" tags={["Solo & Team","Billing"]} description="US insurance · Ozni">
+  ## Set up US insurance by asking Ozni
+
+  For clinics that bill US insurance: getting ready to bill used to mean finding your way through several setup screens. Ask Ozni what is missing and it lists the steps in order, with a **Show me** button for each, then prepares the changes for you to confirm.
+
+  - Ozni can save your insurance profile, add or edit billing profiles, switch payers on or off, add, edit or remove providers, and create, send, refresh or withdraw an enrollment with a payer. See [Set up US insurance with Ozni](/platform/ozni/set-up-us-insurance).
+  - Your Tax ID or SSN is typed into a masked box on the card, never in the chat, and only the last four characters show afterwards.
+  - Sending an enrollment to a payer names the payer and says it cannot be undone. Withdrawing one that was sent is a request the payer decides.
+  - Ozni can add a client's coverage with every choice of the **Add Coverage** form.
+  - New **Set up insurance** permission for changing the US insurance setup, on the screen and through Ozni. Owners and managers always have it, and accountants and billers have it by default. Anyone else, including staff you have never opened in the permissions sheet, can look at **Insurance Settings** but not change it until an owner or manager switches it on in **Settings** › **Staff**. See [Insurance settings](/practice/settings/insurance).
+</Update>
+
 <Update label="December 2, 2026" tags={["Billing","Solo & Team","Hospital"]} description="Payments · Memberships">
   ## A saved card is charged once, even when the answer is slow
 

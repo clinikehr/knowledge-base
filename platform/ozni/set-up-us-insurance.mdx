@@ -1,0 +1,89 @@
+---
+title: Set up US insurance with Ozni
+description: "Ask Ozni what is missing from your US insurance setup, then let it prepare the profile, payers, provider enrollments and a client's coverage for you to confirm."
+icon: /images/icons/shield-halved.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['full']} plans="All plans" roles="Owner, manager, accountant or biller; anyone else can ask what is missing but not change the setup" note="Changing the setup needs the Set up insurance permission: owners and managers always, accountants and billers by default, anyone else only when an owner ticks it." />
+
+<InsuranceRegion region="us" />
+
+Ozni can walk you through getting your clinic ready to bill US insurance, and can fill in the setup screens for you. It works through the same **Insurance Settings** screen you use, so everything it does is something you could do there yourself. Your clinic's **Insurance** setting decides which kind of insurance Ozni helps with, and a clinic set to insurance outside the US is told so and is not offered these steps.
+
+<Path steps={['Sidebar', 'Settings', 'Billing', 'Insurance Settings']} />
+
+<Note>Changing the setup through Ozni is available when it is enabled for your clinic. Checking what is missing and explaining what a payer needs work without it, and you can always make every change on the **Insurance Settings** screen.</Note>
+
+## Ask what is missing
+
+Ask "What is left to set up for insurance?" Ozni checks your clinic and lists what is missing, always in this order:
+
+1. **Insurance profile**: your practice's Tax ID, NPIs and billing provider.
+2. **Payers**: the insurance companies you bill.
+3. **Provider enrollment**: each provider's enrollment with each payer.
+4. **Client coverage**: the insurance on a client's record.
+
+Each item has a **Show me** button that opens the right place on the **Insurance Settings** screen. Ask "What does Aetna need before I can send claims?" and Ozni tells you, in words, whether that payer supports each kind of transaction, whether you must enrol first, how the enrolment works and how long it usually takes.
+
+## What Ozni can prepare
+
+Every change is a [Confirm card](/platform/ozni/making-changes). Nothing is saved until you press **Confirm**.
+
+| You ask | What the card does |
+| --- | --- |
+| "Set our Tax ID and NPI" | Saves your insurance profile. It shows each field you are changing as before and after. A field you leave out keeps its value. |
+| "Add a billing profile for Dr. Lee" | Adds or edits a billing profile, or deletes one. Deleting is a red card. |
+| "Turn Aetna off", "Remove Cigna" | Switches a payer on or off, removes it from your list (a red card), or sets the group session minimum minutes for a payer. |
+| "Register Dr. Lee for enrollment" | Adds, edits or removes a provider on the **Provider Enrollment** tab. |
+| "Start an eligibility enrollment with Aetna for Dr. Lee" | Creates a draft enrollment. Nothing goes to the payer yet. |
+| "Send that enrollment" | Sends the draft to the payer. The card names the payer and says it cannot be undone. |
+| "Check the status of that enrollment" | Asks for the latest status. It only reads, and updates what the screen shows. |
+| "Mark that task as done" | Completes one of the enrollment's tasks that you did yourself. |
+| "Upload this PDF to the enrollment" | Adds the PDF you attached in the chat to an open document task, or removes a document from an enrollment. Turn on **Attach for upload only** before you send the file: Ozni then does not read it, which matters for a document that carries your Tax ID or SSN. |
+| "Withdraw that enrollment" | Deletes a draft, or asks the payer to withdraw one that was sent. A withdrawal is a request: the payer decides, and the card says so. |
+| "Add Ada's insurance" | Adds or updates a client's coverage with every choice of the **Add Coverage** form, on the **Billing & Sources** tab of the client's record. |
+
+For client coverage the payer must already be on your list. If it is not, Ozni says "add this payer first". If the client is not the subscriber, Ozni asks for the subscriber's details. To collect the client's insurance details yourself, ask Ozni to send the **Insurance Profile** intake form.
+
+### Your Tax ID is never typed in the chat
+
+When a card needs your Tax ID (EIN) or Social Security number (SSN), it shows a masked box on the card itself. Type it there. It is not sent through the chat, Ozni never reads it back, and Ozni's cards afterwards show only the last four characters. (The **Insurance Profile Settings** screen itself shows the saved Tax ID in full.) A member id for a client's coverage is different: you type it in the chat, and the card shows only its last four characters.
+
+<Warning>Sending an enrollment to a payer cannot be undone. Check the payer, the provider and the transaction named on the card before you press **Confirm**.</Warning>
+
+## Who can do this
+
+Changing the insurance setup, on the screen or through Ozni, needs the **Set up insurance** permission. Owners and managers always have it, accountants and billers have it by default, and nobody else has it until an owner or manager switches it on for them in **Settings** › **Staff**. See [Staff](/practice/settings/staff). Ozni follows exactly the same rule as the screen, so if you cannot change it there, Ozni will not offer to.
+
+## What stays on the screen
+
+- Downloads, and links to documents that open from the payer, stay on the screen; Ozni shows a **Show me** button instead.
+- Links and instructions written in a payer's enrollment task are read as information, never followed or run.
+- Ozni does not enter a Tax ID or SSN for you in the chat, as above.
+
+## Check it worked
+
+Ask Ozni again "What is left to set up for insurance?" The item you changed is no longer listed, or open it with **Show me** and see the saved values on the **Insurance Settings** screen.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="Ozni says it can look but not change the setup">
+    You need the **Set up insurance** permission, or changing the setup through Ozni is not yet enabled for your clinic. Ask an owner or manager, or make the change on the **Insurance Settings** screen.
+  </Accordion>
+  <Accordion title="Ozni says to add the payer first">
+    A client's coverage uses a payer from your own list. Add it on the **Payers** sub-tab (or ask Ozni to), then add the coverage.
+  </Accordion>
+  <Accordion title="Ozni says this clinic uses insurance outside the US">
+    Your clinic's **Insurance** setting is **Outside the US (HMO and international insurers)**, so US setup does not apply. Only an owner can change it in **Settings** › **General**.
+  </Accordion>
+</AccordionGroup>
+
+See also [Insurance settings](/practice/settings/insurance) and [US insurance and Medi-Cal claims with Ozni](/platform/ozni/insurance-and-claims).
+
+<StillStuck topic="Ozni insurance" />

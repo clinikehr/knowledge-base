@@ -37,7 +37,7 @@ The toolbar carries **Receive**, **Dispense**, **Transfer**, **Reports**, **Impo
 | **Recalls** | Batches pulled from use |
 | **Locations** | The rooms, cabinets and fridges stock lives in |
 | **Alerts (\{n\})** | Low stock and approaching expiry, counted in the tab, and a **Ledger reconciliation** card for records whose stock was never taken off the shelf, showing the newest five with **Show all** and a search for the rest — open a row to take it off, or mark it reconciled with a reason |
-| **Reconciliation** | Where the ledger and the shelf disagree |
+| **Stock shortfalls** | Where the ledger and the shelf disagree, and dispenses that went out without enough stock |
 
 Three more appear only when your own stock calls for them, not because of your plan: **Validation** for reagent lots, **Vaccines** once you hold a vaccine-type item, and **Ward MAR** if you run wards. A banner sits above the tabs when something needs attention: "\{n\} open inventory alerts — see the Alerts tab."
 
@@ -186,6 +186,10 @@ Your filters are kept in the page address, so a refresh keeps them, the back but
 
   <Accordion title="An expiring lot never appeared in Alerts">
     Its lot has no expiry date, so nothing can compare it to a horizon. Correct the lot, then turn on **Require expiry date on new lots** in [Inventory settings](/practice/settings/inventory) so it cannot recur.
+  </Accordion>
+
+  <Accordion title="A dispensed medicine did not take stock off the shelf">
+    A dispense takes stock off only when the medicine is linked to a stock item, a quantity was entered, and a location holds enough usable stock (stock that is expired or on hold does not count). When one of these is missing the line is still dispensed, a **Stock did not fully move** message names the medicine and the reason, and the line waits in the **Ledger reconciliation** card on **Alerts** (and under **Reconciliation**): open it to take the stock off, or mark it reconciled with a reason. To check one medicine, find it in the catalogue, confirm it is linked to the stock item you expect, and look at its stock by location and lot for usable quantity.
   </Accordion>
 
   <Accordion title="The shelf and the Stock tab disagree">

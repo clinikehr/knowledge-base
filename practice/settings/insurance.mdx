@@ -10,11 +10,17 @@ import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
 
-<Availability editions={['clinic']} plans="All plans" roles="Owner, manager or accountant" />
+<Availability editions={['clinic']} plans="All plans" roles="Owner, manager, accountant or biller, or anyone given Set up insurance" />
 
 <InsuranceRegion region="us" />
 
 This tab is for practices whose owner has chosen **United States (US insurance claims)** under **Settings → General → Insurance**. A practice set to **Outside the US (HMO and international insurers)** does not see **Insurance Settings**, and a link to it opens General Settings instead.
+
+Changing anything here (the Tax ID and NPIs, billing profiles, payers, providers and enrollments) needs the **Set up insurance** permission. Owners and managers always have it, accountants and billers have it by default, and an owner or manager can switch it on for anyone else in **Settings** › **Staff**. See [Staff](/practice/settings/staff).
+
+A biller, or anyone else who has **Set up insurance** but not the rest of **Settings**, opens **Settings** and sees **Insurance Settings** on its own. The other settings stay with owners, managers and accountants.
+
+You can also ask Ozni what is still missing and have it prepare these changes for you to confirm. See [Set up US insurance with Ozni](/platform/ozni/set-up-us-insurance).
 
 Before you can check a client's coverage or send a claim, the insurance company has to exist in your practice and your providers have to be enrolled with it. That is what this tab is for.
 
@@ -26,7 +32,7 @@ Before you can check a client's coverage or send a claim, the insurance company 
   after="Payers you can select on a client's coverage, and providers cleared to file electronically"
 />
 
-This tab exists **only on Solo and Team**. It is absent on Enterprise, which runs a different insurance system entirely — so an enterprise colleague genuinely cannot see the screen you are describing to them.
+This tab is on every plan, Enterprise included, for clinics that bill US insurance. A clinic that bills HMOs outside the US does not see it.
 
 ## What this tab controls
 
@@ -113,7 +119,7 @@ For each profile you also choose:
     Submit the draft. It moves to **Stedi Processing** and leaves your hands.
   </Step>
   <Step title="Clear anything asked of you">
-    A status of **Action Required** means the payer needs something from you — usually a signed form. Upload it against the task ("Upload PDF"), then use the sync action to refresh the status. Enrolments do not update themselves on a schedule.
+    A status of **Action Required** means the payer needs something from you — usually a signed form. Upload it against the task (**Upload PDF**), then use the sync action to refresh the status. Enrolments do not update themselves on a schedule.
   </Step>
 </Steps>
 
@@ -139,7 +145,7 @@ Open any client's chart and start recording insurance coverage. The payer you ad
 
 <AccordionGroup>
   <Accordion title="I cannot find this tab at all">
-    **Insurance Settings** only exists on Solo and Team plans. If your practice is on Enterprise, insurance is handled elsewhere and this tab is deliberately hidden.
+    **Insurance Settings** shows only for clinics that bill US insurance. If your clinic bills HMOs outside the US, insurance is handled in the Insurance module and this tab is hidden.
   </Accordion>
   <Accordion title="I added the payer but it does not appear when I record coverage">
     It is inactive. Open the row menu on the **Payers** list and select **Activate** — only active payers appear in the coverage and claim pickers.
@@ -147,6 +153,10 @@ Open any client's chart and start recording insurance coverage. The payer you ad
   <Accordion title="My claims to a payer keep failing">
     Check the enrolment for that provider and payer under **Provider Enrollment**. Anything short of **Live** — especially **Action Required** — means you are not yet cleared to file with them. Clear the outstanding task, upload the document it asks for, then sync the status.
   </Accordion>
+  <Accordion title="It says an NPI is not valid, and I cannot edit or enrol a provider I saved earlier">
+    NPIs are now checked for typing mistakes, not only for length. If a provider was saved earlier with an NPI that fails the check, you will see **That is not a valid NPI — one of the digits is wrong. Check it against the NPPES record.** when you try to edit that provider or create an enrolment for them. Look the provider up in the [NPI Registry](https://npiregistry.cms.hhs.gov), correct the NPI on the provider, then try again. Existing enrolments are not changed.
+  </Accordion>
+
   <Accordion title="An enrolment has been stuck on the same status for days">
     Statuses do not refresh on their own. Use the sync action on the enrolment to pull the current state. If it genuinely has not moved, **Action Required** is the status worth re-reading — it usually names a document only you can supply.
   </Accordion>

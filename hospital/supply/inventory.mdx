@@ -48,7 +48,7 @@ Below them, the tabs. A hospital normally sees eleven, with two more appearing w
 | **Recalls** | Vendor and regulator recalls, and who was exposed |
 | **Locations** | Your rooms, stores and devices |
 | **Alerts (n)** | Low stock, expiry and other open alerts, plus a **Ledger reconciliation** card listing completed tests, dispensed prescriptions and the like whose stock was never taken off the shelf. It shows the newest five; **Show all** and the search reach the rest. Open a row to take it off, return it to stock, or mark it reconciled with a reason — the row leaves when it is done |
-| **Reconciliation** | Dispensing enforcement and reconciliation. A dispense that did not draw from stock is listed here, with **Link to stock** for a medicine that is not linked |
+| **Stock shortfalls (n)** | Dispenses and sales that went out without enough stock, or without drawing stock at all. Each row says what was requested and what was drawn. Receive the stock or adjust the count, then mark it reconciled; **Link to stock** is there for a medicine that is not linked. The number in brackets is how many are still open, and a banner at the top of Inventory says so until they are cleared |
 | **Vaccines** | Appears where vaccine stock exists |
 | **Ward MAR** | Appears where you run wards |
 
@@ -64,11 +64,11 @@ Most of Inventory works the same anywhere. Two tabs exist because the hospital h
 
 ## Link medicines to stock
 
-A prescription can only draw stock when its medicine is linked to a stock item. A medicine that is not linked is still dispensed, and shows under **Reconciliation** as **Not linked to inventory**.
+A prescription can only draw stock when its medicine is linked to a stock item. A medicine that is not linked is still dispensed, and shows under **Stock shortfalls** as **Not linked to inventory**.
 
 <Steps>
   <Step title="Open Link medicines">
-    Select **Link medicines** in the header, or **Link to stock** on a **Not linked to inventory** row under **Reconciliation**.
+    Select **Link medicines** in the header, or **Link to stock** on a **Not linked to inventory** row under **Stock shortfalls**.
   </Step>
   <Step title="Choose the matching item">
     Each unlinked medicine shows up to three stock items with similar names. An exact name match is marked **Exact name**. Select the item that is really the same medicine.
@@ -107,7 +107,7 @@ Two medicines on one stock item each keep their own price, and doctors see both 
   </Step>
 </Steps>
 
-The merged medicine is archived and stops drawing from the stock item. It no longer appears when a doctor prescribes in **Orders → Medications** (consultation, triage and ward), in the pharmacy prescription form, or at the till. Its past prescriptions and sales stay readable with its name, and nothing is deleted. Paid and part-paid lines are never moved, and nor are lines already on an invoice or with a reduction waiting. If you turn **Move unpaid prescription lines** off, those lines keep the starter price, and a line not dispensed yet does not draw stock (it shows under **Reconciliation**).
+The merged medicine is archived and stops drawing from the stock item. It no longer appears when a doctor prescribes in **Orders → Medications** (consultation, triage and ward), in the pharmacy prescription form, or at the till. Its past prescriptions and sales stay readable with its name, and nothing is deleted. Paid and part-paid lines are never moved, and nor are lines already on an invoice or with a reduction waiting. If you turn **Move unpaid prescription lines** off, those lines keep the starter price, and a line not dispensed yet does not draw stock (it shows under **Stock shortfalls**).
 
 To keep the starter medicine and archive your own instead, select **Keep** *(starter medicine)* **instead** (for example **Keep Omeprazole instead**). The sheet warns you that your own medicine will be archived, and **Merge and archive** stays off until you tick the box that confirms it.
 
@@ -124,7 +124,7 @@ After you unlink a medicine, an owner or manager is asked what to do with it:
 
 **Keep it** leaves the medicine unlinked and still prescribable. You can come back to it later: on the **Not linked** tab, owners and managers have **Delete or archive** on every row.
 
-**Link to stock** on a **Reconciliation** row links the medicine first and marks the entry reconciled only once the link has been saved. **Mark reconciled** on its own records that you have dealt with the entry; it does not link the medicine.
+**Link to stock** on a **Stock shortfalls** row links the medicine first and marks the entry reconciled only once the link has been saved. **Mark reconciled** on its own records that you have dealt with the entry; it does not link the medicine.
 
 ## Choose what doctors can prescribe
 
@@ -155,6 +155,9 @@ If a medicine shares its stock item with one of your own, [merge it](#merge-a-du
   </Step>
   <Step title="Enter the lot and its expiry">
     Record the lot number and its expiry date. This is the step everything else depends on.
+  </Step>
+  <Step title="Say how you counted it">
+    Stock is kept in single units (one tablet, one capsule). For a medicine that comes in packs, **Count the delivery in** offers **Packs of 28** (or whatever the pack holds) as well as the unit. Choose packs and the sheet adds up the units for you, for example "10 packs of 28 = 280 tablets into stock." If you type a number in units that is smaller than one pack, it asks whether you meant packs. Dispensing always takes units, so a pack count typed as units leaves the shelf nearly empty.
   </Step>
   <Step title="Choose the location and save">
     Say which room, store or device the stock is going to — picking later only offers what that location holds. The on-hand figure rises and a **Ledger** entry records who booked it in.
@@ -310,6 +313,10 @@ Your filters are kept in the page address, so a refresh keeps them, the back but
 
   <Accordion title="Transfer says some of this stock is close to expiry">
     This is a warning, not a refusal — **Transfer** never blocks stock that is merely close to its date, only stock already past it (see above). Once you enter a quantity, the form lists which lot it would come from, how much, and how many days remain, soonest first, right under **Quantity**. If the whole quantity would come from short-dated stock it says so plainly. The **Transfer** button stays enabled and nothing extra needs confirming — moving short-dated stock to a busier location is often the right call. "Close to expiry" is your facility's own expiry-alert horizon under **Settings** › **Inventory** › **Expiry alert horizons**.
+  </Accordion>
+
+  <Accordion title="A dispensed medicine did not take stock off the shelf">
+    A dispense takes stock off only when the medicine is linked to a stock item, a quantity was entered, and a location holds enough usable stock (stock that is expired or on hold does not count). When one of these is missing the line is still dispensed, the dispense sheet asks you to confirm first (**Not enough stock**, "only N in stock"), a **Stock did not fully move** message names the medicine and the reason, and the line waits in the **Ledger reconciliation** card on **Alerts** (and under **Stock shortfalls**): open it to take the stock off, or mark it reconciled with a reason. To check one medicine, find it in the catalogue, confirm it is linked to the stock item you expect, and look at its stock by location and lot for usable quantity.
   </Accordion>
 
   <Accordion title="Stock is right on the shelf but wrong on screen">
