@@ -102,7 +102,7 @@ Once coverage is saved, **Verify** runs an eligibility check and the coverage ca
 Check before the appointment, not after: an **Ineligible** badge on the morning of the visit is a conversation about self-pay, and the same badge a fortnight later is unpaid work.
 
 <Warning>
-  **Create and submit claims** transmits to the payer immediately — there is no review step between the button and the payer, and submission cannot be recalled. Eligibility checks and claim submissions are also charged per use: "Each claim is sent to its payer and uses one claim credit." Use **Create claims** while you are learning. See [Plans](/platform/plans/overview).
+  **Create and submit claims** transmits to the payer immediately — there is no review step between the button and the payer, and submission cannot be recalled. Eligibility checks and claim submissions count against your plan's monthly allowance (Essential includes 35 electronic claims a month, Team 50 and unlimited eligibility checks); on Free, or past your allowance, each one uses credits. Use **Create claims** while you are learning. See [Plans](/platform/plans/overview).
 </Warning>
 
 ## Create the claims
@@ -117,10 +117,10 @@ Check before the appointment, not after: an **Ineligible** badge on the morning 
     The form arrives filled from what you already recorded. **Rendering Provider (Box 31)** takes its name from whoever the visit was actually billed to on the invoice, when that is known and only one clinician is involved — otherwise the field is left for you to choose. Its **NPI and taxonomy** come from that clinician's own **Billing Profile** in [Insurance Profile Settings](/practice/settings/insurance) when one exists for them (preferring one scoped to this claim's payer over a general one), and only fall back to your practice-wide defaults when no such profile exists — never guessed, and never left silently blank when a profile could have supplied it. If a claim bills more than one clinician across its service lines, the claim-level field stays blank for you to review and each line carries its own clinician's NPI where one could be resolved. **Diagnosis Codes (Box 21)** come from the visit the claim bills: codes a clinician chose in the note's own ICD picker land directly, and where only free-text exists the AI suggests ICD-10 codes from the clinical record — marked as suggestions, for you to review. **Service Lines (Box 24)** take their CPT/HCPCS codes and charges from the appointment's services, with the AI proposing codes for uncoded services **and modifiers** (95 for telehealth, 25, 59) for every line. When the visit happened at one of your [Locations](/practice/settings/locations) that has a Facility NPI set, **Box 32** (service facility) and the **Place of Service** are seeded from that site instead of your billing provider's own address. Every field stays editable, and the code fields have a live ICD-10/CPT search that shows codes as soon as it opens and the description of any code that arrived from the visit — nothing goes to a payer without a person confirming it. If the visit has no clinical notes to draw on, the form says so — "No clinical notes found for this visit" — and Box 21 is yours to fill; the suggestions work the same whether you opened the form from **Unbilled appointments** or from the client's **Billing** tab.
   </Step>
   <Step title="Submit from the Claims tab">
-    Open a draft's **Actions** menu and choose **Submit to payer**, or tick several and use **Submit \{n\} to payers**. The confirmation says what it costs: "Each claim is sent to its payer and uses one claim credit."
+    Open a draft's **Actions** menu and choose **Submit to payer**, or tick several and use **Submit \{n\} to payers**. The confirmation says what it costs: it counts against your monthly allowance, or uses credits on Free or once you are over the allowance.
   </Step>
   <Step title="Follow the status">
-    **Check status with payer** asks the payer for the claim's current status. It asks you to confirm first, because each check uses one claim credit, and payers usually need two to three days after submission before they can answer. It is not offered on a claim the payer rejected on acknowledgement — there is nothing to fetch for one of those, so use **Reopen for correction** instead. **Reopen for correction** turns a rejected or denied claim back into a draft — "Claim reopened as draft — correct it and resubmit". Only drafts are editable, and **Edit** reopens the full CMS-1500 form the claim was built in — the same four steps, the same live ICD-10 and CPT search, the same date and modifier fields — filled with what was saved. Correct the diagnoses, the service lines, the payer or the member ID, then submit again. A claim that must be undone after submission is **voided** in ClinikEHR (with a required reason, kept in the audit trail) — voiding here does not void it at the payer, so follow their replacement process too.
+    **Check status with payer** asks the payer for the claim's current status. It asks you to confirm first, because each check counts against your allowance or uses credits (Free, or over the allowance), and payers usually need two to three days after submission before they can answer. It is not offered on a claim the payer rejected on acknowledgement — there is nothing to fetch for one of those, so use **Reopen for correction** instead. **Reopen for correction** turns a rejected or denied claim back into a draft — "Claim reopened as draft — correct it and resubmit". Only drafts are editable, and **Edit** reopens the full CMS-1500 form the claim was built in — the same four steps, the same live ICD-10 and CPT search, the same date and modifier fields — filled with what was saved. Correct the diagnoses, the service lines, the payer or the member ID, then submit again. A claim that must be undone after submission is **voided** in ClinikEHR (with a required reason, kept in the audit trail) — voiding here does not void it at the payer, so follow their replacement process too.
   </Step>
 </Steps>
 
@@ -192,8 +192,8 @@ Plan, not role, is what decides this screen. There is no role→route layer on a
 | --- | --- | --- |
 | Open **Insurance** and read every tab | Any staff member | Any plan |
 | Create claims from unbilled appointments | Any staff member | Plan |
-| Submit or void a claim | Any staff member | Plan — and enough claim credits |
-| Run an eligibility check, single or **Batch verify** | Any staff member | Plan — pay-per-use on Free, included allowances from Essential |
+| Submit or void a claim | Any staff member | Plan — and an allowance or enough credits |
+| Run an eligibility check, single or **Batch verify** | Any staff member | Plan — pay-per-use on Free and Essential, unlimited on Team and Enterprise (credits past any allowance) |
 | Record an insurance payment | Any staff member | Plan |
 | Add, deactivate or remove a payer | Owner, manager, accountant | Role — it lives in Settings |
 
@@ -223,7 +223,7 @@ See [Staff permissions](/platform/team/permissions).
   </Accordion>
 
   <Accordion title="Not enough claim credits">
-    Submission consumes a credit per claim, and the toast names how many you need against how many you hold. The claim is kept as a draft — top up, then submit it from **Claims**. See [Plans](/platform/plans/overview).
+    On **Free**, submission spends credits per claim, and the toast names how many you need against how many you hold. The claim is kept as a draft — top up, then submit it from **Claims**. On a paid plan, a claim uses your monthly allowance first. Once it is used (or if your plan does not include the action), a clinic with credits goes ahead and spends them; a clinic without is told the allowance, the date it resets, and that it can **Upgrade** or **Buy credits**. See [Plans](/platform/plans/overview).
 
     **This message now means what it says.** It used to appear for problems credits could not fix — a plan that does not include electronic claims, or a subscription that did not load — so practices bought credits that changed nothing. Those cases say what is actually wrong instead. If you are told to top up, topping up is genuinely the fix.
 
@@ -272,7 +272,7 @@ See [Staff permissions](/platform/team/permissions).
   </Accordion>
 
   <Accordion title="A claim was refused for credits. Where do I top up?">
-    The message offers **Get credits**, which opens your dashboard on the **Subscription** tab where claim credits are bought. Nothing about the claim is lost — it stays a draft and can be submitted once credits are available.
+    The message offers **Get credits**, which opens your dashboard on the **Subscription** tab where claim credits are bought. Nothing about the claim is lost — it stays a draft and can be submitted once credits are available. On a paid plan you may instead be told your monthly allowance is used and when it resets, with the choice to upgrade or buy credits.
   </Accordion>
 
   <Accordion title="What does Partial mean on a claim?">

@@ -7,6 +7,53 @@ mode: center
 
 New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and ClinikEHR Diagnostics — newest first. Updates reach your workspace automatically; the desktop app updates itself, and installed versions are noted where they matter.
 
+<Update label="December 5, 2026" tags={["Hospital","Platform"]} description="Fix">
+  ## Lab and imaging staff can find an admitted patient when placing an order, and ward lab orders show as soon as they are ordered
+
+  Searching for a patient on the new Laboratory or Radiology request left out anyone currently admitted to a ward, so the desk could not order for them. Admitted patients now appear in that search, by name and patient number, marked **Admitted**. An order placed this way is separate from the ward chart; to add it to the ward chart, order it from the ward. The rest of the patient's chart stays hidden from staff who do not have **See clinical records**. Pharmacy's patient search is unchanged. See [Patient Records](/hospital/records/patient-records).
+
+  - Ward lab orders now appear in the Laboratory list as soon as they are ordered. A ward patient's tests share one row, and that row is now dated by the newest test, so a new order is not hidden inside an old-looking row. The row also says how many tests are still waiting.
+</Update>
+
+<Update label="December 5, 2026" tags={["Pharmacy","Hospital"]} description="Fix">
+  ## Ward prescriptions can be dispensed in Pharmacy again
+
+  Opening **Dispense Ward Prescription** (or **View Ward Prescription**) from the Pharmacy list could stop on a "Something went wrong" page when the ward order had no dose, frequency or duration written. The prescription now opens, and the quantity is entered by hand as before.
+</Update>
+
+<Update label="December 5, 2026" tags={["Hospital","Platform"]} description="Fix">
+  ## A ward lab ordered twice can be given a result for every parameter
+
+  When the same test was ordered on a ward stay once for one parameter and again as **All parameters**, **Conduct Lab Test** listed only the one parameter, so the second order could never be given a result and stayed pending. Every parameter now has a field, and each value is saved against the right order. An order of the same test placed more than once is completed with the same results, so none is left showing Pending. A test whose status was never recorded no longer stops the page.
+</Update>
+
+<Update label="December 5, 2026" tags={["Platform","Billing"]} description="Ozni">
+  ## Ozni can find a patient's insurance, and acts on billing and coverage requests
+
+  - Ask Ozni to **find a patient's insurance** and it runs the same insurance discovery as the client's insurance screen, then tells you which insurers it found and whether each is active. You confirm first. See [Ozni: insurance and claims](/platform/ozni/insurance-and-claims).
+  - Requests such as "create an invoice for…", "is … covered?" or "find …'s insurance" now go straight to the right action, even when you start with "can you" or "I'd like to".
+  - When a check is over your plan's allowance, Ozni tells you the allowance and when it resets, and offers **Upgrade** or **Buy credits**, the same as the screen.
+</Update>
+
+<Update label="December 5, 2026" tags={["Platform","Billing","Solo & Team"]} description="US insurance">
+  ## Included insurance checks and claims no longer ask for credits
+
+  Team clinics were asked for credits to check eligibility, and Essential and Team clinics for credits to send electronic claims, even though the plan includes them. That is fixed: what your plan includes is now counted against your monthly allowance, and credits are only used for what it does not include.
+
+  - **Team:** unlimited eligibility checks and 50 electronic claims a month. **Essential:** 35 electronic claims a month. **Enterprise:** unlimited. **Free:** pay per use, as before. See [Plans and what they include](/platform/plans/overview).
+  - **Over your allowance:** if you have credits the action goes ahead and uses them, and the screen says so. If you have none, you are told your allowance, the date it resets, and offered **Upgrade** or **Buy credits**.
+  - Credits are taken in one step, so two checks run at the same moment can no longer cost one of them nothing. See [Clinical credits](/platform/plans/clinical-credits).
+</Update>
+
+<Update label="December 5, 2026" tags={["Platform","Billing"]} description="US insurance">
+  ## Add your Medicare PTAN, and no more rejected effective dates
+
+  A Medicare enrolment could sit in **Draft** with no place to enter the PTAN the payer asks for. Payers that do not take a requested effective date also rejected enrolments, and the form did not say that the date is optional.
+
+  - **PTAN (Medicare)** can be entered when you create an enrolment and added to an existing draft before you submit it. See [Insurance settings](/practice/settings/insurance).
+  - The effective date is now labelled **optional**. For a payer that does not accept one the field is switched off with a short reason, and if a payer still rejects it the message tells you to remove the date and submit again.
+</Update>
+
 <Update label="December 4, 2026" tags={["Platform","Billing"]} description="US insurance">
   ## Billers can open Insurance Settings
 
