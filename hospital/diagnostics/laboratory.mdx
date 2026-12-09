@@ -9,7 +9,7 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck, AuditNote } from '/snippets/support.mdx';
 
-<Availability editions={['clinic']} plans="Enterprise" roles="Anyone on the team can open it; only lab scientists and the owner can enter results" note="Needs the Diagnostics care area" />
+<Availability editions={['clinic']} plans="Enterprise" roles="Anyone on the team can open it; the owner, managers and the roles your clinic chooses can enter results (lab scientists by default)" note="Needs the Diagnostics care area" />
 
 The **Lab Test List** is the bench's inbox: **Here's a list of all lab requests for today!** From here you pick up a request, run it, and record what the analyser or the microscope said.
 
@@ -87,7 +87,7 @@ Beside **Download results**, **Send** emails the patient a private link instead 
 
 Saving results completes only the tests you entered a result for. A test left blank stays **Pending**, and a cancelled test is left alone. If no test has a result, the sheet asks you to enter one first.
 
-Entering numbers and *releasing* them are two different acts. A test is only a result other clinicians will act on once it moves to **Completed** — that is the clinical authority step, and it is why **Conduct Lab Test** and **Update Lab Test** are restricted to lab scientists while everyone else gets **View Lab Results**.
+Entering numbers and *releasing* them are two different acts. A test is only a result other clinicians will act on once it moves to **Completed** — that is the clinical authority step, and it is why **Conduct Lab Test** and **Update Lab Test** are limited to the people your clinic allows (owners, managers and lab scientists unless you chose other roles) while everyone else gets **View Lab Results**.
 
 <Warning>
   A result that has not been signed out is preliminary. Never hand it to a patient, a ward, an employer or a referring doctor as though it were final — complete it first, or send nothing.
@@ -102,7 +102,7 @@ Your **role** decides whether the **Laboratory** group opens at all, and whether
 | Action | Who by default | How it is governed |
 | --- | --- | --- |
 | Open the list and read results | Anyone on the team | Nothing — this page has no role check of its own |
-| **Conduct Lab Test** / **Update Lab Test** | Owners, managers and lab scientists by default | **Settings → Facility → Clinical access → Enter lab results** — an owner can widen this to other roles; anyone outside the chosen list is told **Only lab scientists can conduct or update lab tests** |
+| **Conduct Lab Test** / **Update Lab Test** | Owners, managers and lab scientists by default | **Settings → Facility → Clinical access → Enter lab results** — an owner can choose other roles, such as Doctor, and the screen and the save follow that one choice; anyone outside it is told **Your role cannot enter lab results at this clinic** |
 | Order a new test | Clinicians and lab staff | Role |
 | See the money on a request | Anyone who can open the list | Nothing — a hospital workspace has no permission that hides money |
 
@@ -118,8 +118,8 @@ Enforcement of the per-person permissions is **opt-in**: someone never saved in 
 ## Common issues
 
 <AccordionGroup>
-  <Accordion title="Only lab scientists can conduct or update lab tests">
-    Result entry defaults to owners, managers and lab scientists — an owner can widen it under **Settings → Facility → Clinical access → Enter lab results**. Ask an owner to set your role correctly, or have a lab scientist enter the values — you can still open the request with **View Lab Results**.
+  <Accordion title="Your role cannot enter lab results at this clinic">
+    Result entry defaults to owners, managers and lab scientists — the choice is per clinic, under **Settings → Facility → Clinical access → Enter lab results**. Ask an owner to set your role correctly, or have a lab scientist enter the values — you can still open the request with **View Lab Results**.
   </Accordion>
 
   <Accordion title="Please select a lab test first.">

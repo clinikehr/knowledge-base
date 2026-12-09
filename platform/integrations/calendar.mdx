@@ -21,7 +21,7 @@ If a provider's real commitments live in Google, Outlook or a therapy network, C
 
 The tab has two sections, and picking the right one saves a lot of confusion.
 
-|  | **Connected Accounts** | **Calendar Subscriptions (read-only)** |
+|  | **Connected Accounts** | **Calendar Subscriptions (one-way)** |
 | --- | --- | --- |
 | How you connect | Sign in to Google or Outlook | Paste a secret `.ics` link |
 | Direction | Two-way | One-way, into ClinikEHR only |
@@ -29,7 +29,7 @@ The tab has two sections, and picking the right one saves a lot of confusion.
 | Who sets it up | Each person connects **their own** account — but this tab is only reachable by an owner, manager or accountant | An owner or manager, for any calendar |
 | Good for | A provider's own working calendar | Apple calendars, and platforms like **Headway, Alma, Rula or Grow Therapy** |
 
-A subscription is read-only in the strictest sense: ClinikEHR reads those calendars and **never writes back to them**. Nothing you do in ClinikEHR appears on the subscribed calendar.
+A subscription is one-way in the strictest sense: ClinikEHR reads those calendars and **never writes back to them**. Nothing you do in ClinikEHR appears on the subscribed calendar.
 
 ## Subscribe to a calendar
 
@@ -58,17 +58,23 @@ A subscription is read-only in the strictest sense: ClinikEHR reads those calend
 
 Under **Connected Accounts**, select **Google** or **Outlook** and sign in. Each person links their own account — you cannot connect a colleague's calendar for them, and trying produces "That calendar can only be connected by its own staff member."
 
+This is two-way: your ClinikEHR appointments are copied to the calendar you choose, and events from your connected calendars come into ClinikEHR. If the same appointment is changed in both places, the latest change wins on both sides and the two calendars end up the same. Copied appointments carry your clinic's time zone, not the time zone of whoever booked them. Connecting a new account needs a paid plan (a paid trial counts); accounts connected earlier keep syncing.
+
+<Warning>
+  Deleting a copied appointment in Google or Outlook cancels that appointment in ClinikEHR.
+</Warning>
+
 <Note>
-  This tab lives inside **Settings**, which only an owner, manager or accountant can open. A provider who is none of those has a second door to the exact same connection: **Profile and Settings → Calendars**, on their own personal account, reachable regardless of what a workspace's navigation shows them. See [Your calendar connections](/platform/account/calendars). Failing that, an owner or manager can add a read-only **subscription** to that provider's `.ics` feed instead and assign it to them.
+  This tab lives inside **Settings**, which only an owner, manager or accountant can open. A provider who is none of those has a second door to the exact same connection: **Profile and Settings → Calendars**, on their own personal account, reachable regardless of what a workspace's navigation shows them. See [Your calendar connections](/platform/account/calendars). Failing that, an owner or manager can add a one-way **subscription** to that provider's `.ics` feed instead and assign it to them.
 </Note>
 
 <Note>
-  **On the Free plan you cannot add a new Google or Outlook connection.** The **Google** and **Outlook** buttons are greyed out, and a line above your connections reads "Two-way Google and Outlook sync is part of paid plans. Calendar feeds (.ics) stay available on every plan.", with a button to upgrade. A connection made before is kept: it keeps syncing, and you can still sign in again from its **Reconnect** badge. **Calendar Subscriptions** work on every plan, Free included.
+  **On the Free plan you cannot add a new Google or Outlook connection.** Paid plans and paid trials can connect; the Free plan, no subscription, and a cancelled or expired one cannot. The **Google** and **Outlook** buttons are greyed out, and a line above your connections reads "Two-way Google and Outlook sync needs a paid plan. Calendar subscriptions (.ics) are one-way (events come into ClinikEHR, nothing is sent out) and stay available on every plan.", with a button to upgrade. A connection made before is kept: it keeps syncing, and you can still sign in again from its **Reconnect** badge. **Calendar Subscriptions** work on every plan, Free included.
 </Note>
 
 Once connected, choose which of that account's calendars to sync. The row shows **Connected** with a count of calendars syncing, and gives you **Sync now** and a way to disconnect. If the badge turns to **Reconnect**, the permission has lapsed at the provider's end — sign in again from that row.
 
-An owner or manager can also set a clinic-wide policy for **how much patient identity appears on synced calendars**, on the same tab. Set that before you connect anyone.
+An owner or manager can also set a clinic-wide policy for **how much patient identity appears on synced calendars**, on the same tab. Set that before you connect anyone. By default every copied appointment is titled **ClinikEHR Appointment**. Even when the policy allows names, a name goes only to a connected account that an owner or manager has switched on as a **Work account covered by our BAA**, and every other account stays on the generic title. When you switch **Also add clinic appointments here** on for a calendar, your existing appointments from today onward are copied across too.
 
 ## What a synced event actually does
 
@@ -107,8 +113,11 @@ If a feed fails repeatedly it is paused automatically, and the tab shows an ambe
 ## If something goes wrong
 
 <AccordionGroup>
+  <Accordion title="My appointments don't show in Google Calendar">
+    A **Calendar Subscriptions (one-way)** feed only brings events in. Events from that calendar appear here, and nothing from ClinikEHR is sent to it. To put your ClinikEHR appointments in Google or Outlook, connect the account under **Connected Accounts** (a paid plan) and choose which calendars to sync.
+  </Accordion>
   <Accordion title="Google and Outlook are greyed out">
-    Your workspace is on the Free plan, which cannot add a two-way connection. Upgrade from the button on the same card, or add the calendar as a read-only **subscription** with its secret `.ics` address, which every plan can do. An account you connected before keeps syncing.
+    Your workspace is on the Free plan (or has no paid subscription, or a cancelled or expired one), which cannot add a two-way connection. A paid trial can. Upgrade from the button on the same card, or add the calendar as a one-way **subscription** with its secret `.ics` address, which every plan can do. An account you connected before keeps syncing.
   </Accordion>
 
   <Accordion title="Test connection fails or the preview is empty">

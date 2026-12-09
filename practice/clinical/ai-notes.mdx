@@ -9,7 +9,7 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck, AuditNote } from '/snippets/support.mdx';
 
-<Availability editions={['clinic']} plans="Essential, Team and Enterprise — every clinician on the plan. Not part of Free" roles="Any clinician with an AI Note Taker seat" />
+<Availability editions={['clinic']} plans="Paid plans and paid trials — every clinician. Not available on Free" roles="Any clinician" />
 
 The **AI Note Taker** listens to a session, or reads a file you upload, and drafts a structured note in the format you choose. You then read it, correct it and sign it. It drafts; you remain the author.
 
@@ -73,13 +73,19 @@ The sheet opens on **AI Note Taker** — "Generate structured clinical notes fro
   **Read every line before you sign.** A generated note is written from audio, and audio mishears drug names, doses and negations. A clinician must review and approve it — your signature says the words are yours, not the model's.
 </Warning>
 
+## Items marked "Clinician to confirm"
+
+Where the note taker could not be sure of something from the recording (a medicine or name that may have been misheard, a number that was unclear, or two statements that disagree), it writes what it heard and puts **[Clinician to confirm: …]** beside it. These markers are for you: check each one against what actually happened, then correct the text and delete the marker.
+
+When you select **Sign & Lock** on a note that still has one, a notice above the signature shows how many items are still marked and where, and a message asks **Some items still need confirming**. Select **Go back and edit** to return to the note, or **Sign anyway** if you have checked and want to sign as it stands. It is a warning only, so the choice is yours, but edit the markers out before you sign. A note saved as a draft is not warned about. A supervising provider who co-signs a note or a consultation, one at a time or from the co-sign queue, sees a notice that the note still has items marked **Clinician to confirm** and can choose **Go back** or **Co-sign anyway**. If the check cannot be completed, they are told so and asked the same way. Co-signers cannot edit the author's note, so the author is the one to resolve the items.
+
 ## When your included minutes run out
 
 Minutes are counted from the length of the audio the note taker actually heard, whether you recorded it or uploaded it, so a long, high-quality file no longer costs more than its length. Each document you upload (PDF, DOCX, TXT, MD) counts as one minute, whatever its size. Minutes are set aside for each recording while it is being processed, so several recordings at once cannot use more than your clinic has. Every recording is measured before the note is written, and is refused at that point if its measured length is more than your clinic can cover; nothing is generated or used then. If an earlier note used more than your credits covered, the meter shows the credits owed, and the next note waits until your balance covers what is owed. Credits owed are collected from your credits even when using credits for extra minutes is switched off. With that switch off, a note only starts if its measured length fits in your remaining included minutes; if the included minutes were used up by the time it finished (for example another note's minutes were counted first), the part beyond them is recorded as credits owed and collected before the next note. A recording that was started while credits were on is charged in credits even if you switch them off before it finishes. If a note cannot be saved, you are still given its text to copy. That is free once per recording and at most three times a day for the clinic; beyond that, or when the save failed because of the data you supplied, the minutes are counted. For a long recording that finishes in the background the text is kept for 7 days, or until you confirm you copied it, and the same rule applies. Your plan includes AI Note Taker minutes each month, shared by the whole clinic: 3,000 on Essential (600 during the 30-day paid trial), 5,000 on Team and 10,000 on Enterprise. The meter in the sheet reads **Included minutes used: X of Y**.
 
 - **Beyond the included minutes, each minute costs 2 agent credits.** The meter then reads "Now using agent credits — 2 credits a minute · balance" followed by your balance, and the owner or a manager sees **Buy credits**.
 - **The clinic can switch this off.** **Settings** → **AI Settings** → **Use agent credits when AI Note Taker minutes run out**. With it off, AI Note Taker stops when the included minutes run out.
-- **You are told before you record.** If the included minutes are used up, or fewer than 15 are left, and the switch is off or the balance cannot cover the rest of a session, the sheet says so before recording starts. You can **Buy credits** (owner and managers), or **Write the note by hand**. If your own place is beyond the plan's included AI Note Taker seats and you have no add-on, the sheet says that too, and the owner or a manager sees **Add the AI Note Taker add-on**. If the sheet cannot check, it says "We could not check whether an AI note can be made for this recording. You can still record." Nothing fails silently.
+- **You are told before you record.** If the included minutes are used up, or fewer than 15 are left, and the switch is off or the balance cannot cover the rest of a session, the sheet says so before recording starts. You can **Buy credits** (owner and managers), or **Write the note by hand**. If the sheet cannot check, it says "We could not check whether an AI note can be made for this recording. You can still record." Nothing fails silently.
 - **Regenerating a note you already generated costs nothing extra.**
 
 See [AI credits](/platform/plans/credits) for rates, packs and automatic top-up.
@@ -116,12 +122,12 @@ An empty panel reads "No AI notes yet — Generate a note with the AI Note Taker
 
 ## Who can do this
 
-Role decides whether **Notes** opens. Your plan decides whether the AI Note Taker runs: it is included for every clinician on Essential, Team and Enterprise, with no per-clinician charge. The clinic's shared monthly minutes are the only limit, and past them each minute uses agent credits. It is not part of Free. A practice that still holds an AI Note Taker add-on from before keeps it working until it ends. It isn't available on Free.
+Role decides whether **Notes** opens. Your plan decides whether the AI Note Taker runs: it is included on paid plans and paid trials, for every clinician, with no add-on to buy and no per-clinician charge. The clinic's shared monthly minutes are the only limit, and past them each minute uses agent credits. It is not available on Free or on an unpaid trial.
 
 | Action | Who can do it by default | Governed by |
 | --- | --- | --- |
-| Open the AI Note Taker | Any clinician on Essential, Team or Enterprise | Every clinician on Essential, Team or Enterprise |
-| Regenerate or stop a session | The clinician who owns it | The same entitlement — "Regenerating requires an active AI Note Taker add-on" appears when it's missing |
+| Open the AI Note Taker | Any clinician on a paid plan or a paid trial | Every clinician on a paid plan or a paid trial |
+| Regenerate or stop a session | The clinician who owns it | The same entitlement — "AI Note Taker is included on paid plans and paid trials. Upgrade to use it." appears when it's missing |
 | Apply the draft to a client's note | Any clinical staff member | The access tier chosen when they were invited |
 | Sign the finished note | The signing clinician | Role, plus the Essential plan for signing |
 
@@ -142,7 +148,7 @@ The session shows **Completed** in the **AI Notes** panel, the drafted text is i
 
 <AccordionGroup>
   <Accordion title="I am asked to Manage Add-ons">
-    "You need an active AI Note Taker add-on to use this feature." You see this on Free: the AI Note Taker is part of Essential, Team and Enterprise. Upgrade the plan — see [Plans and add-ons](/platform/plans/overview).
+    "AI Note Taker is included on paid plans and paid trials. Upgrade to use it." You see this on Free, or on a trial that has no card: the AI Note Taker is for paid plans and paid trials. Select **See plans**, or see [Plans and add-ons](/platform/plans/overview).
   </Accordion>
 
   <Accordion title="AI Note Taker minutes used up">
