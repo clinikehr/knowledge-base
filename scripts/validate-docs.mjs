@@ -173,6 +173,7 @@ const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
  *     runtime, or access-control mechanism named on the page.
  */
 import { ARCHITECTURE_TERMS_BY_PROFILE } from './internal-vocabulary.mjs';
+import { frontmatterYamlError } from './frontmatter-yaml.mjs';
 
 const PROFILE_ARG = process.argv.find((a) => a.startsWith('--profile='));
 const PROFILE = PROFILE_ARG ? PROFILE_ARG.slice('--profile='.length) : 'help';
@@ -188,6 +189,11 @@ for (const [slug, file] of fileSlugs) {
   }
 
   const block = fm[1];
+  const yamlError = frontmatterYamlError(block);
+  if (yamlError) {
+    err(`${slug}.mdx frontmatter is not valid YAML (the cloud build refuses it): ${yamlError}. In a double-quoted value, write $ without a backslash.`);
+    continue;
+  }
   const field = (name) => {
     const m = block.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
     return m ? m[1].trim().replace(/^["']|["']$/g, '') : null;

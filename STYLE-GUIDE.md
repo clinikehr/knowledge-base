@@ -284,8 +284,21 @@ Never phrase gating as a sales pitch. State the fact and move on.
 
 ---
 
+## What a page never says: business, legal, infrastructure (owner, 2026-12-10)
+
+**Every user-facing doc describes what a person can see and do, and nothing about how the company or the platform works behind it.** That covers the Help Center (`knowledge-base/`), every changelog (Help Center, API docs, desktop, portal, app-store notes), the API docs, in-app help text, empty states and tooltips, and what Ozni and support bots quote from them. Owner, 2026-12-10: "don't expose our business details or legals or infra on help docs, changelog or help center."
+
+Never on those surfaces:
+- **Business details:** internal pricing mechanics, costs, margins, plan economics, how credits are metered behind the scenes, upgrade or recommendation logic, payment-processor arrangements, internal processes and runbooks, staff, other customers, usage figures or company metrics.
+  - **Exception — fees a user pays stay (owner, 2026-12-10):** a published price or fee the clinic or its patients are charged, such as the **1.9% platform fee** on card payments, is stated on the Help Center, changelogs and blogs. "Users need to know about that." Say what is charged and when; never how it is split, routed or costed.
+- **Legal details:** contract or agreement terms (BAA, DPA, terms, addenda), vendor and sub-processor names and their agreements, compliance gaps or open legal positions, regulator matters, certifications. Legal text lives only on the published legal pages and in **Settings → Legal**. A help page links there; it never restates, summarises or interprets it. A question that needs a legal or vendor answer goes to a support ticket.
+- **Infrastructure:** hosts, clouds, regions, databases, table, column, function, queue, cron or service names, AI models and model providers, CDN or edge, how a security control works inside, architecture.
+
+Write instead: what the person can do, where (exact UI names, bolded), who may do it, which plan includes it, and what they see when it works or fails. "Your data is encrypted and every access is logged" is fine; naming the store, the key service or the log table is not. If a page needs one of the forbidden facts to make sense, the feature needs an in-product screen (gated to the right role), not a help page. The validator's internal-vocabulary list (`knowledge-base`) is the guard; add a term to it when you find one that slipped through.
+
 ## Checklist before you open a PR
 
+- [ ] No business, legal or infrastructure detail (pricing mechanics, vendor or agreement terms, model providers, hosts, table or function names); legal points link to the legal pages or **Settings → Legal**.
 - [ ] Frontmatter has a sentence-case `title` and a full-sentence `description`
 - [ ] `<Availability>` present if the feature is gated at all
 - [ ] Every UI string is bolded and matches the product exactly

@@ -1,11 +1,760 @@
 ---
 title: Changelog
 description: "What's new in ClinikEHR — new features, improvements and fixes across every edition, newest first."
-icon: /images/icons/sparkles.svg
+icon: /images/icons/ozni.svg
 mode: center
 ---
 
 New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and ClinikEHR Diagnostics — newest first. Updates reach your workspace automatically; the desktop app updates itself, and installed versions are noted where they matter.
+
+<Update label="December 18, 2026" tags={["Billing","Solo & Team","Hospital"]} description="US insurance claims">
+  ## US insurance: a picked diagnosis keeps its code, and a client without insurance no longer borrows someone else's
+
+  This is about the US insurance track. Picking an ICD-10 code in the claim form filled in the description but could leave the **Code** box empty, and a client with no insurance on file could show the previous client's member ID, group and payer.
+
+  - Picking a diagnosis from the search now fills both the code and its description, and the line pointers stay on the right diagnosis.
+  - A new claim always opens empty, even after you edited another claim, and a client without insurance shows no member ID, group or payer on the claim or in their **Billing** tab.
+  - **Member ID (Box 1a)** is now required. When the client has insurance on file it has to be one on that insurance, and a member ID that belongs to a different client's insurance is never saved or sent. For a client with no insurance on file you can still type the member ID from their card.
+  - See [US insurance claims](/practice/money/insurance-claims).
+</Update>
+
+<Update label="December 18, 2026" tags={["Platform","Solo & Team"]} description="US insurance">
+  ## US insurance: billing as a group, with a clear warning when the group has no enrolment
+
+  This is about the US insurance track. Clinics that bill under a group NPI could have their claim and payment enrolments sitting under one person's NPI, with nothing to say so until a claim was sent. US insurance now says it early and says why a save failed.
+
+  - **Provider Enrollment** shows a banner when the NPI your claims bill under has no provider, or no claim or payment-advice enrolment that is live or being set up, with a button that opens the enrolment on that provider with **Submit immediately for enrollment** ticked. See [Insurance settings](/practice/settings/insurance).
+  - The claim form shows a warning, and sending a claim whose billing NPI differs from the NPI of your enrolment asks you to confirm first, naming both NPIs.
+  - Saving a provider or the Insurance Profile names the problem: an EIN that is not 9 digits, an NPI that fails the check digit, an organization name under 5 characters, an NPI already saved as the other type, or a missing permission.
+  - A provider that already has enrolments keeps its type, NPI and Tax ID; add a separate **Organization** provider for the group.
+  - A claim billed under an individual in the Insurance Profile now goes to the payer as a person, not as an organization.
+  - Ozni reads the same check and explains it, and refuses to turn an existing individual provider into an organization.
+</Update>
+
+<Update label="December 18, 2026" tags={["Platform","Solo & Team","Hospital","Billing"]} description="Fee schedule">
+  ## Pick a CPT code and its price fills in
+
+  Coding often happens a day or two after the visit, so invoices are made by hand and every CPT line had to be priced from memory. You can now keep your own price for each code and have it fill in.
+
+  - Add your prices under **Settings**, then **Billing**, then **Fee schedule**, one row per code, with an optional modifier.
+  - On an invoice line, picking a CPT or HCPCS code fills the **Unit Price** and shows **From your fee schedule**. You can change it, and a price you typed is never replaced.
+  - The same happens for the **Procedure Code** on an appointment service whose price is still empty.
+  - A code that none of your prices cover is left blank. If your own services give a code several different prices, you are told to enter one.
+  - A line added from one of your services now keeps that service's CPT code on the invoice.
+  - Ask Ozni what you charge for a code, or to add a coded line to a draft invoice; it fills the price the same way.
+  - See [Fee schedule](/practice/settings/fee-schedule).
+</Update>
+
+<Update label="December 18, 2026" tags={["Platform","Hospital","Solo & Team"]} description="Critical results">
+  ## Every critical-result alert now opens the result itself
+
+  A critical-result alert could open Team chat with nothing to act on, so owners and managers who were reminded could not see which result it was, and reminders kept coming back after they acknowledged the notice.
+
+  - The bell notice, a phone notification, the email and the card in Team chat all open the new **Critical result** page: the patient, the test, the value with its flag and reference range, who ordered it, when it was resulted and who it was sent to.
+  - From the page choose **Acknowledge**, **Forward to clinician** or **Open lab result**. Acknowledging closes it for everyone it was sent to and stops every reminder.
+  - An owner or manager can acknowledge on behalf of the person it was sent to, saying why, or forward it to a clinician.
+  - If that person is away or has left, their cover and the owners and managers are told from the first reminder.
+  - Owners and managers now get one email a day while results wait, with how many, instead of an email with every reminder.
+  - Ozni can list the critical results waiting and prepare a card to acknowledge or forward one for you to confirm.
+  - See [Acknowledging a critical result](/platform/team/team-chat-patients-and-teams#acknowledging-a-critical-result).
+</Update>
+
+<Update label="December 18, 2026" tags={["Platform","Hospital"]} description="Notes">
+  ## Notes show their formatting, not code
+
+  Some older notes showed pieces of code, such as `</li><li>` or `&nbsp;`, in the text instead of the formatting they were written with. Notes now read as they were written.
+
+  - A signed or locked note shows one-line answers with their lists and line breaks, not as code.
+  - The collapsed field previews in the **Note** tab show clean text.
+  - **Follow-up notes** under a previous note show clean text too.
+  - **Previous notes** in the **Note** tab now include the answers of notes written from a template, each under its section name.
+</Update>
+
+<Update label="December 18, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Appointments">
+  ## Book a visit for as long as it really runs
+
+  Booking a 90-minute visit from 4:00 to 5:30 PM used to leave **Duration** at 50, and typing 90 jumped back to 50. A service's duration is now only the starting point.
+
+  - Pick the **End** time and **Duration** follows. Type a **Duration** in minutes and the end follows. Change the start and the length stays the same.
+  - Times apply the moment you pick them, with no **Done** button, in the clinic's time zone.
+  - A length you chose is kept when you add or change a service, and it is the length that is checked against the provider's calendar and saved on the visit. The price still comes from the services.
+  - The edit sheet works the same way, and Ozni can book a visit of a different length when you ask.
+  - See [Book an appointment](/practice/work/appointments#book-an-appointment).
+</Update>
+
+<Update label="December 18, 2026" tags={["Billing"]} description="Payment links">
+  ## Send Link no longer leaves you guessing
+
+  When the connection dropped while you pressed **Send Link**, the button could spin with no message even though the link had gone out.
+
+  - After about 30 seconds you now see "We couldn't confirm the payment link was sent. Check the client's invoice before sending again.", and the button is ready again.
+  - Once a link has been emailed, the **Add Payment** panel shows "Payment link emailed" with the time, so you can check before sending again.
+  - Sending the same payment link again by mistake no longer emails the client twice. The panel tells you when and to whom it was already sent, and shows the same link.
+  - If the client says it never arrived, **Resend anyway** sends another email with the same link after you confirm.
+  - See [Send a payment link instead](/hospital/revenue/payments#send-a-payment-link-instead).
+</Update>
+
+<Update label="December 17, 2026" tags={["Platform"]} description="Website chat">
+  ## The chat bubble on our website now shows Ozni's mark
+
+  The chat button that floats on the website now carries Ozni's own mark, the same one you see in the app, so it is easy to recognise. It sits on a white button, still opens **Chat with Ozni**, still shows the unread count, and keeps its place on right-to-left pages and on phones.
+</Update>
+
+<Update label="December 17, 2026" tags={["Platform"]} description="Team chat">
+  ## Team chat no longer waits forever on a slow connection
+
+  When the conversation list, **People** or **All unreads** was slow to load, Team chat could sit on a loading placeholder with no way out.
+
+  - After about 15 seconds you now see a short message and a **Try again** button.
+  - A list that could not load is never shown as empty.
+  - See [Team chat](/platform/team/team-chat) for what to do if it says it couldn't load.
+</Update>
+
+<Update label="December 17, 2026" tags={["Solo & Team","Hospital"]} description="Telehealth">
+  ## Video visit links that work, at the right time, for every client
+
+  **Share Link** on a video appointment could copy a link that opened **Invalid Link** for the client, and a video visit's session could show a time a few hours off your clinic's time, so the client's link stopped working too early. Both are fixed.
+
+  - **Share Link** now copies the client's own join link, the same one **Telehealth** → **Upcoming** → **⋯** → **Copy Link** gives. For a couple or group visit, it asks whose link to copy, because every client has their own. See [Telehealth](/practice/clinical/telehealth).
+  - A video visit's session is scheduled in your clinic's time zone, so **Upcoming**, the invite email and the client's join page show the time you booked, and each link works until six hours after the scheduled start. Sessions already booked for upcoming visits have been corrected.
+  - Moving a video appointment moves its session and its links with it.
+  - A client who booked online, and the partner on a couple's visit, now get their own join link in their appointment emails. Invites go to the client's primary email address.
+  - **Copy Link** and **Share Link** no longer copy a link that has stopped working. For a visit that was cancelled, finished or missed, or once the link has expired, they say so instead.
+</Update>
+
+<Update label="December 17, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Ozni">
+  ## Ozni helps when a client can't join their video visit
+
+  When a client sees **Invalid Link** or **Link Expired**, or never got their invitation, ask Ozni why. It checks the visit's room, its time on your clinic's own clock, who is invited and who has joined, and whether each person's link is still valid and until when, then names the likely cause and the next step.
+
+  - Ozni can prepare a **Resend invitation** card that emails the client their own **Join video appointment** button again.
+  - Ozni can prepare a **Copy link** card that copies the client's own link to your clipboard. Ozni never sees or shows the link, and the copy is recorded in the audit trail.
+  - The Help Center now explains what to do when [the client sees Invalid Link](/practice/clinical/telehealth).
+
+  See [Making changes with Ozni](/platform/ozni/making-changes).
+</Update>
+
+{/* Replace [Release date] with the release day, written out (for example "November 10, 2026"). */}
+<Update label="December 17, 2026" tags={["Billing","Solo & Team","Hospital"]} description="US insurance claims">
+  ## Correct or void a claim the payer already has
+
+  Fixing a claim the payer had already accepted used to mean sending it again as a new claim, which payers refuse as a duplicate. Voiding a claim in ClinikEHR never told the payer. Both now reach the payer properly.
+
+  - **Correct this claim** on an accepted, paid or denied claim makes a replacement draft linked to the original. You correct it and submit it, and the payer replaces the claim it holds. The claims show **Replaces** and **Replaced by**. See [correcting a claim](/practice/money/insurance-claims).
+  - **Void** now voids a claim the payer holds at the payer, after you confirm it cannot be undone. A draft or rejected claim is still closed in ClinikEHR only.
+  - **Reopen for correction** is for rejected claims. A denied claim is corrected with a replacement.
+  - The claim form has switches for the signatures and assignment in Boxes 12, 13, 27 and 31 (on, as before), a place of service on each service line, and **Tax ID type (Box 25)** in Insurance Settings. See [Boxes 31, 32 and 33](/practice/money/insurance-boxes-31-32-33).
+  - Ozni can prepare a replacement draft for you to confirm, and asks you for the payer's claim control number when none came back.
+  - A void shows **Void pending** until the payer confirms it, and the claim goes back to what it was if the payer rejects the void. A claim whose replacement was sent is not voided; void the replacement instead.
+  - A payer claim control number you type is used instead of the one on file, and you can change it on a replacement draft. The replacement keeps the invoice link. Reversals from the payer are held for you to reconcile instead of changing the claim.
+  - A void is matched to the payer's own answer, so a late answer to the original claim can no longer mark it voided. If no answer came back when you sent a void, you can send it again safely, or **Clear void pending** after checking with the payer.
+  - Payments or reversals the payer sends while a void waits are held, show **Needs reconciliation** on the claim and the list (with a filter and a dashboard count), and you press **Mark reconciled** once checked. Totals no longer count a reversed payment twice when the replacement is paid.
+  - Voiding, clearing a void and marking money reconciled now check your permission to void, appeal and post claims everywhere. A void whose send got no answer can be sent again for 23 hours; if the payer later answers a void you cleared, the claim is flagged for you instead of changing.
+  - Prior authorization numbers can contain hyphens, and place of service 27 is accepted. Box 33 and Box 25 now come from one place, and the claim form shows the tax ID type.
+</Update>
+
+<Update label="December 17, 2026" tags={["Billing","Solo & Team","Hospital"]} description="US insurance claims">
+  ## Name the nursing home or hospital in Box 32, and the clinician in Box 31
+
+  A practice that sees patients at a nursing home or hospital could not tell a claim where the care was given: Box 32 always fell back to the billing provider. You can now save those places once and choose one on each claim.
+
+  - **Settings → Billing → Insurance Settings → Insurance Profile Settings** has **Service facilities (Box 32)**: add the name, address, an optional NPI, the places of service it is used with, and a default. Change or remove one at any time; claims not yet sent pick up the change, and claims already sent keep what was sent.
+  - The **Put a service facility on every claim** switch now does what it says. On, Box 32 starts as the visit's location, then your default facility. Off, it is left out unless the place of service is a facility.
+  - Each claim has a **Service facility (Box 32)** choice and shows what Box 32 will print. When the place of service is 31, 32, 21, 22 or 23 and Box 32 is the billing provider, the form warns you.
+  - A facility with no NPI is now sent with its name and address only.
+  - **Rendering Provider (Box 31)** on a claim has a **Choose the provider who gave the care** list, and each clinician's Box 31 and 24J are shown in settings before anything is sent.
+  - Ozni can add, change or remove a service facility for you to confirm, and explains Boxes 31, 32 and 33. See [Boxes 31, 32 and 33](/practice/money/insurance-boxes-31-32-33).
+</Update>
+
+<Update label="December 17, 2026" tags={["Billing","Solo & Team","Hospital"]} description="US insurance claims">
+  ## Choose which diagnosis each service line points to
+
+  Every service line on a US insurance claim used to point to the first diagnosis, whatever the line was for. Now each line on the claim form has a **Diagnosis pointer** choice that lists the claim's diagnoses by letter and code, so a line for the second diagnosis can point to **B**.
+
+  - A line can point to up to four diagnoses, in the order you choose, and the first is the primary one for that line. New lines still start on **A**.
+  - The form refuses a line with no pointer, a pointer to a diagnosis that is not on the claim, or the same diagnosis twice, and names the line.
+  - Removing or moving a diagnosis moves the pointers with it. If a line loses its only diagnosis it is left with no pointer, a message names it, and the claim cannot be submitted until you choose one. You can still save the draft.
+  - **View CMS-1500** shows the pointers in box 24E, and the claim sent to the payer carries them. See [Insurance claims](/practice/money/insurance-claims#diagnosis-pointers).
+  - Ozni can make draft claims that point to the diagnosis letters you name.
+</Update>
+
+<Update label="December 17, 2026" tags={["Platform"]} description="Online booking">
+  ## An online booking can no longer be confirmed without your clinic's questions
+
+  On your booking page, a visit's details step could be shown as "No additional information required" when the clinic's questions had not loaded, which let a visit be confirmed without them.
+
+  - If the questions cannot be loaded, the page now says nothing has been booked and shows a **Try again** button.
+  - A clinic that really has no questions still goes straight to the confirm button.
+</Update>
+
+<Update label="December 17, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Clinical notes">
+  ## Choose the date of service when you export a note as a PDF
+
+  Insurers ask for the date of service on a note, and a downloaded note showed the day it was written, which could be the next day for an evening note. **Export PDF** and **Download** now open **Export note as PDF**, where you tick the appointments to show as the **Date(s) of service**. The appointments the note is linked to are ticked for you.
+
+  - With none ticked, the PDF says **Date of service: not recorded**.
+  - A note linked to appointments lists them on the PDF under **Linked appointment(s)**, with date, time, provider, service and status.
+  - Dates on the PDF, including created and signed, now follow your clinic's time zone. This also applies to lab, imaging, DOT employer and patient document PDFs.
+  - The appointment cards on a client's note screen no longer show a date one day early.
+  - **Send by fax** on a clinical note offers the same **Appointments to show as Date(s) of service** list, and a fax also lists the note's **Linked appointment(s)**. See [Faxing a document](/practice/settings/communications).
+
+  See [Export a note as a PDF](/practice/work/client-chart).
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Live chat">
+  ## Easier-to-read answers from Ozni in live chat
+
+  Ozni's answers in live chat used to show formatting marks, such as asterisks around words. Answers now show as clean text: steps appear as numbered lists, options as bullet points, and screen and button names in bold. **Ozni is typing…** appears as soon as you send a message, and each new answer appears a few words at a time, the way it does in Ozni's side panel. Answers are also shorter, to suit a chat window.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Welcome page">
+  ## A new welcome page
+
+  The page you see when you open ClinikEHR without being signed in has been redesigned. It has two clear choices, **Log in** and **Create an account**, plus **Continue with Google**, and both fit on the first screen of a phone, tablet or computer. If you are a patient, it tells you to use the link your clinic sent you. After you sign in with Google, the page now shows **Signing you in…** while it opens your workspace.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Appointments report">
+  ## Download the list of appointments, with names, and ask Ozni who came
+
+  The Appointments report used to export only counts. You can now download the appointments themselves: one row per appointment, with the client's name and ID, the date and time in your clinic's time zone, the service, provider, location, outcome, length, how it was booked and the payment status, as a CSV or an Excel file.
+
+  - Under **Reports**, open **Appointments**, choose **Export**, then **Appointment list (names)**. Pick the days and the outcomes you want: **Completed**, **No show**, **Cancelled**, **Rescheduled**, **Not completed** or **Upcoming**, and optionally one provider, service or location. See [Analytics](/practice/insights/analytics).
+  - **Not completed** means the appointment is still Scheduled, Confirmed or In progress after its end time, so nobody marked it Completed, No show or Cancelled.
+  - One file holds up to 10,000 appointments. If more match, the sheet tells you and asks you to choose fewer days.
+  - Client names are for people who can open the Appointments calendar. Everyone else keeps the summary export and sees why the list is not available to them.
+  - **Ask Ozni** "How many clients completed an appointment in the last 7 days?", "Who were the no-shows this week?" or "Which appointments from last month are still not completed?" and get the counts and a list, with a link to the report. See [Reports and charts](/platform/ozni/reports-and-charts).
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="New logo">
+  ## Our new logo
+
+  ClinikEHR has a new logo, a cross with two softly curved corners. You'll see it in the app's header, on the sign-in pages, on the icon of the installed app and in your browser tab, and in the emails and documents we send. Nothing else changes.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Sign in and sign up">
+  ## A new look for signing in and signing up
+
+  Signing in and creating an account now open on a split screen: the form on one side, and a short animation of your workspace on the other. On a phone or tablet the animation sits above the form. Nothing about how you sign in has changed: **Continue with Google**, **Sign in with a passkey** and your email and password work as before. The sign-in button now reads **Log in**.
+
+  - Creating an account shows the steps along the top (**Intent**, **Account**, **Practice**, **Extras**), and the animation follows along: the features you pick, your name on an account card, and your clinic's name on the sign over the door. What you type stays on your screen until you select **Get started**.
+  - If your device is set to reduce motion, the animation stays still.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Ozni">
+  ## Ozni has its own look
+
+  Ozni now has its own mark, a square ring in blue and violet, wherever it appears: the **Ask Ozni** button, the **Help** menu, the chat window and the setup prompt. The ring stays still while Ozni waits and turns while it is writing an answer, so you can see at a glance when it is working. If your device is set to reduce motion, it stays still. See [Meet Ozni](/platform/ozni/meet-ozni).
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Chat with Ozni">
+  ## Abusive chat messages are handled for you
+
+  Chat with Ozni now declines abusive, sexual, harassing or threatening messages with a short fixed reply, tells our support team, and ends the chat if it keeps happening.
+
+  - Questions about health, safety or abuse as a topic are still answered normally.
+  - Our team can stop accepting messages from a visitor who is not signed in, and can undo it at any time. Signed-in customers are never blocked this way.
+
+  See [Chat with Ozni](/platform/help/chat-with-us).
+</Update>
+
+<Update label="December 16, 2026" tags={["Billing"]} description="Insurance claims">
+  ## A client's insurance claims now show on their Billing tab
+
+  The **Billing** tab used to list only invoices, so a client's draft or submitted claim looked unfiled. An **Insurance claims** card now lists the client's claims with their status, amounts, last response and, when a claim was rejected or denied, the reason.
+
+  - Open a claim, edit a draft, submit it, reopen a rejected one or check its status from the card. Which claims appear follows **Settings → General → Insurance** (United States or Outside the US).
+  - The client's **Billing** block and **Overview** tab show how many claims they have and what insurers still owe on them, next to the invoice totals. See [The client chart](/practice/work/client-chart).
+</Update>
+
+<Update label="December 16, 2026" tags={["Billing"]} description="US insurance claims">
+  ## Know why a claim was rejected, see the CMS-1500 for free, and get told when a claim changes
+
+  The reason a payer rejected or denied a claim is now always visible and free, and you hear about claim updates without opening the list. This is for practices using US insurance claims.
+
+  - **Plain reasons.** The red box at the top of a claim and its timeline explain rejection and denial codes in plain words, with what to fix and a link to the client's profile or coverage when that is where it is fixed. See [File insurance claims](/practice/money/insurance-claims).
+  - **Missing details name the field.** A claim stopped before sending, or rejected over the client's address, date of birth or gender, now names the exact field and where to fix it (for example **City** on the client's profile), and says so when the address was typed into **Work address** instead of **Residential address**. Those fields are marked **Used on insurance claims** on the client's profile.
+  - **View CMS-1500.** A new button shows boxes 1 to 33 on screen at no charge. **CMS-1500 PDF** stays a separate download, and now says what it can cost and links to buying credits.
+  - **Claim updates.** Rejected, denied and paid claims are emailed straight away; accepted, in-review, appealed and processed-with-nothing-paid claims come in one daily summary. Your clinic's contact address and the person who submitted the claim each get one. Choose yours under **Notifications** in your account. See [your notification settings](/platform/account/notifications).
+  - **Ozni fixes rejected claims with you.** Ask Ozni why a claim failed and it names the exact field to change (for example **Residential address**, **City**, **State**, **ZIP code**), tells you when an address was typed only in **Work address**, opens the field, and offers to reopen and send the claim again once it is right. It also explains credit refusals with your plan allowance and looks up billing codes.
+  - Claim emails never name the client.
+  - **More codes to pick from.** The procedure code search now lists every current hospital, nursing facility, home visit, telemedicine, psychotherapy, care management, remote monitoring and preventive visit code, and the full HCPCS Level II list including G2211 and G2212. Codes that are no longer valid are retired, and old records keep them.
+</Update>
+
+<Update label="December 16, 2026" tags={["Billing"]} description="Insurance claims">
+  ## When an insurance claim can't be sent, the reason is at the top of the claim
+
+  A claim the payer rejected used to say only that something went wrong. Now the payer's own reason shows in a red box at the top of the claim.
+
+  - A claim missing details the payer always needs is stopped before it is sent, nothing is charged, and the box names what to add: the patient's address, date of birth and gender (Male or Female) when the patient holds the policy. See [Insurance claims](/practice/money/insurance-claims).
+  - **City**, **State** and **ZIP code** saved on the client's profile are now used on the claim.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform","Billing"]} description="Clearer reasons">
+  ## Clearer reasons when a message, payment or claim can't go through
+
+  When a text message, a call, a card payment, a bank account connection or an insurance check was refused, you often saw a general failure with nothing to act on. You now see the reason when it is something you can fix, in plain words.
+
+  - A text that can't be sent says why: the person has opted out, the number can't receive texts, the number isn't registered for texting yet, or the number isn't valid.
+  - A card payment that is declined shows the card's own reason, such as insufficient funds.
+  - An insurance check or enrollment that is turned down lists what to add or correct, such as a missing address.
+  - A fax that did not get through says why, in plain words, and what to try next: the line was busy, the machine did not answer, the number could not be reached, the number is not a fax machine, the fax was too long, or the receiving machine rejected it. The same reason is in the notification. See [Faxing a document](/practice/settings/communications#faxing-a-document).
+  - On the non-US insurance setup, a claim or pre-authorization request the insurer's system refuses says what to fix: a missing detail, a price or tariff, the enrollee, a duplicate, or an authorization code. See [How claims reach HMOs](/hospital/insurance/how-claims-reach-hmos).
+  - When the cause isn't something you can change, the message says to try again in a few minutes or to contact support.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Chat with Ozni">
+  ## Chat with Ozni: an answer straight away, and a person when you want one
+
+  The old **Live Chat** is replaced by **Chat with Ozni**. Ask a question and Ozni answers at any hour, with a link to the Help Center page behind the answer. Choose **Talk to a person** and the chat carries on with our support team, so you never repeat yourself. See [Chat with Ozni](/platform/help/chat-with-us).
+
+  - Open it from the **?** Help button or your profile picture menu. Your conversations are kept under **Messages** and follow you to any device.
+  - Send a photo or a PDF of up to 10 MB. Files are checked before anyone can open them.
+  - When we reply while you are away, you get an email with a link back, and you can answer by replying to it.
+  - Rate a closed conversation from 1 to 5 stars, and choose **Email me a transcript** to keep a copy.
+  - Find answers in the **Help** tab and read our announcements in **News**, without leaving the chat.
+  - Please never put patient details in the chat. Some details may be hidden before a message is sent.
+</Update>
+
+<Update label="December 16, 2026" tags={["Solo & Team","Hospital"]} description="Client portal">
+  ## Patients can message the clinic from the portal, and you answer in Patient messages
+
+  Patients with portal access can write to the clinic from the client portal, and their messages arrive in a new **Patient messages** screen. It is off until the owner turns it on.
+
+  - The owner turns it on in **Settings**, then **Client portal**. See [Patient messages](/portal/setup/patient-messages).
+  - Read a conversation and reply. Replies from the portal's assistant carry an **AI** badge, and anything it cannot help with is passed to your team.
+  - Choose whether the patient is emailed when you reply. Patients can change that choice in the portal too.
+  - Owners and managers can always read and reply; for anyone else you tick **See patient messages** and **Reply to patient messages**.
+  - Patient messages are included in your clinic's data export.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform","Solo & Team"]} description="Patient portal">
+  ## Let Ozni or your own assistant answer your patients' portal chat first
+
+  Patients can message your clinic from the client portal, and you decide who answers first. Until you choose, every message goes to your team.
+
+  - The clinic owner can turn on **Let Ozni answer first** after accepting the policy, and choose Ozni or one of your own assistants.
+  - Assistant replies are marked, and anything personal or clinical is passed to your team.
+  - Passed-on chats appear in **Patient messages** and on the **Patient portal** tab of **Assistant Inbox**, and you are notified.
+
+  See [Portal chat and Ozni](/practice/settings/portal-chat).
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="My-EHR">
+  ## Chat with support from the My-EHR app
+
+  You can now ask a question from inside My-EHR. Open **Profile**, select **Contact us**, and chat with Ozni or ask for a person from our team. Turn on **Tell me when support replies** to get a notification that says **You have a new reply** when our team or Ozni answers after you have left the chat. See [Chat with support in My-EHR](/platform/apps/my-ehr-support-chat).
+
+  - Chat needs an internet connection. Offline, My-EHR says so and nothing waits to be sent later.
+  - The notification never shows what we wrote. Turn it off in the chat at any time.
+  - This needs the latest version of My-EHR from the app store.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Support">
+  ## Our support phone line is answered by Ozni
+
+  When you call our support number, Ozni, our AI assistant, now picks up. It tells you the call may be recorded and transcribed, answers how-to questions from the Help Center, and opens a request so our team can follow up. See [Contact support](/platform/help/contact-support).
+
+  - Say "person" at any time to reach a member of our team.
+  - Ozni never changes an account by phone. Those requests, and urgent calls about being locked out, go to a person.
+  - Recordings are kept for 90 days.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Support requests">
+  ## An email when your support request is closed
+
+  You now get an email when Support closes a request you sent, as well as when it is received, moves forward or gets a reply. The email that confirms we received your request says we usually reply within one working day. Requests you send from an account that is not in a clinic get these emails too. See [Support requests](/platform/help/support-requests#emails-we-send-about-a-request).
+
+  - These emails are about your own request, so they can no longer be turned off. They go only to the person who sent the request; the clinic owner is not copied.
+  - They never contain what anyone wrote in the request. You read the reply in ClinikEHR.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Email preferences">
+  ## A clearer switch for tips and offers emails
+
+  The switch that was called **Marketing Emails** is now **Get tips and offers by email**, in [Account](/platform/account/profile). It covers product tips, offers, and onboarding and re-engagement emails. It is off unless you turn it on, and the unsubscribe link in each of these emails switches it off. The switch never affects account, security, billing or support emails. The **Notifications** tab points you to it. See [Notifications](/platform/account/notifications).
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform","Billing"]} description="Plan suggestions">
+  ## Hide plan suggestions now also hides the yearly suggestion
+
+  If you switched on **Hide plan suggestions** in your account settings, the **Switch to yearly** suggestion on the **Dashboard** no longer appears for you. It already hid the other plan suggestions. See [Choose a plan](/practice/get-started/choose-plan#switch-to-yearly).
+
+  - The starter bundle is now offered to every new Free clinic that is eligible, on days 2 to 14 of its life, in place of **Try Essential**. Before, only some clinics saw it.
+</Update>
+
+<Update label="December 16, 2026" tags={["Platform"]} description="Privacy">
+  ## Stopping marketing email is now one step, and it sticks
+
+  We tightened how "no" is handled so you never have to say it twice.
+
+  - **Stop achievement emails in one click.** Every badge and tier email now ends with a **Stop achievement emails** link. It turns those emails, and the achievement notices inside ClinikEHR, off for the one clinic the email was about, and changes nothing else. Turn them back on any time in [Notifications](/platform/settings/notifications).
+  - **One unsubscribe covers your address.** If you unsubscribe from the ClinikEHR newsletter, marketing email to your account stops too, and the other way round.
+  - **Marking an email as spam is respected.** If you report one of our emails as spam, we stop marketing email to that address.
+  - **Win-back and marketing emails follow your choices.** A clinic with **Tips and offers** off, or one that asked us to stop plan suggestions, no longer gets win-back or marketing emails.
+  - **Only you can turn marketing back on.** Nobody else, including our own team, can switch marketing email on for you. The owner or a manager of a clinic can turn **Tips and offers** back on for it. If our team had stopped plan suggestions for a clinic at its request, the **Tips and offers** card says so, and only the clinic owner gets a **Resume plan suggestions** button there.
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform"]} description="Privacy">
+  ## Plan suggestions now use simple usage counts, and you can turn them off
+
+  ClinikEHR now works out plan suggestions only from simple counts of how your clinic uses the product (such as notes signed or appointments booked) and from your account, plan and billing details. It no longer reads your patient records to do this, and the counts never hold a patient name or any record content. Our Terms of Service describe this as "Usage Data", and the updated Terms take effect with this release. Account owners get an email and a notice in the app, and **Settings** then **Legal** asks owners to review the new version.
+
+  - **Turn suggestions off for the whole clinic.** Turning off **Tips and offers** in [Settings](/practice/settings/general#tips-and-offers) now also stops plan suggestions being worked out for your clinic, and stops the onboarding tips, re-engagement and achievement emails we send about it. Any earlier suggestion is cleared, and badge emails that were waiting are cancelled (your badges stay on your **Achievements** page).
+  - **Turn them off for yourself.** Each person can switch on **Hide plan suggestions** in their own account settings.
+  - **Marketing email is now off unless you turn it on.** Onboarding tips, re-engagement and other marketing emails go only to people who switch on marketing email in [Account](/platform/account/profile). If you never chose, it now shows as off and those emails stop.
+  - **Ask us.** Email privacy@clinikehr.com and we will turn plan suggestions off for your clinic.
+  - **What does not change.** Your billing and your plan's limits do not use these counts. Turning **Tips and offers** off stops the suggestions, offers and emails, and we may still keep the counts for our own internal figures about how the service is used.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Settings">
+  ## Clinical access, pickups and vaccine charges for solo and team clinics
+
+  Three settings that only an Enterprise clinic had are now in Settings for solo and team clinics.
+
+  - **Clinical Access** is a new tab under **Team**: choose which roles may write consultation notes, prescribe, dispense, order and enter lab results, and order and report radiology studies. Everyone can read it; an owner or manager can change it. See [Clinical access](/practice/settings/clinical-access).
+  - **Pickups** (signature, pickup codes, privacy notice and your own questions) is on every team clinic, and a solo clinic gets it once it turns **Pharmacy** on in [Navigation](/practice/settings/navigation). See [Pickups and vaccine charges](/practice/settings/pickups).
+  - **Charge patients for vaccines given from stock** sits beside the pickup settings while Pharmacy is on. If you turn Pharmacy off while the charge is still on, the switch stays on the **Pickups** tab and Navigation warns you that patients are still being charged, so nothing changes silently.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Billing"]} description="Start for free">
+  ## Clear next steps after you pay, or cancel, in Start for free
+
+  Paying for credits or a plan from Start for free now tells you what happened and keeps you in the flow, whether you pay in dollars or in naira.
+
+  - After paying for credits you see **Payment received**, then your credits and new balance, once they are really added. If that takes a little longer you are told so calmly and can carry on. See [Choose a plan](/practice/get-started/choose-plan).
+  - After a plan payment the screen names what you bought, for example **\$29.90 today, 30 days, then \$99.90/month from the date it starts**, then takes you to Get Started.
+  - **Cancel** brings you back to the plan step with **Payment not completed** and **Try again** or **Skip to start for free**. A payment you backed out of is no longer left open.
+  - In naira, you are asked to confirm before going to Paystack, and your payment is checked when you return.
+  - A payment that is still clearing, such as a bank transfer, says **Your payment is being confirmed** instead of looking cancelled, so you are not tempted to pay twice. Buying credits from **Settings** or the Agent credits card also checks your payment when you return, and tells you what really happened.
+  - Your practice goes on Free once your payment is confirmed or you skip, not before you pay.
+  - If you start a checkout and leave, your next sign-in shows a quiet **pick up where you left off** reminder (no email) that you can dismiss.
+  - New in [Account](/platform/account/profile): **Hide plan suggestions**, off by default, for people who would rather not see plan offers.
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform"]} description="Legal">
+  ## An updated Privacy Policy to review in Settings → Legal
+
+  The Privacy Policy you read in **Settings → Legal** now matches the one published on our website. The new version adds a short section explaining how we use the access you give us to your Google Business Profile and to a staff member's Google Calendar, and that we do not use it for advertising, sell it or use it to train general AI models.
+
+  - It is a **Minor update**: a one-time notice, nothing is required of you and nothing is blocked.
+  - Select **Review** to read it and **Compare with the version you accepted** to see exactly what was added. See [Legal](/platform/settings/legal).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Role navigation">
+  ## Choose what each role sees, on the Team plan
+
+  Role Navigation was only for hospital clinics. Clinics on the Team plan can now decide which parts of the clinic each role sees in the menu, and which pages each role can open.
+
+  - It starts off. Nothing changes for your team until the owner turns on **Scope navigation by role** in [Settings, Role Navigation](/hospital/settings/role-navigation).
+  - The list follows your own menu, and each role begins from a sensible default: a receptionist lands on Appointment, a biller on Billing, a pharmacist on Pharmacy and a lab scientist on Laboratory.
+  - Laboratory, Radiology and Pharmacy appear in the list once you have added them in [Settings, Navigation](/practice/settings/navigation).
+  - Owners and managers always see everything. If your plan drops below Team, everyone sees the full menu again and your choices are kept.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Navigation">
+  ## Add Laboratory, Radiology and Pharmacy to your menu
+
+  Clinics on the Free, Starter, Essential and Team plans can now add **Laboratory**, **Radiology** and **Pharmacy** to the sidebar and the phone menu. They start off, so nothing changes in your menu until you choose.
+
+  - Turn each one on in [Settings, Navigation](/practice/settings/navigation); they sit after **My Patients**.
+  - Each comes with its own pages, such as the test list, the station and reports, and you can hide single pages you do not use.
+  - Once on, everyone on your team sees them. What each person can do there still follows their own permissions.
+</Update>
+
+<Update label="December 12, 2026" tags={["Hospital","Billing"]} description="Lab and imaging">
+  ## One price for a lab or imaging order, and managers can edit the test list
+
+  An order now costs the same wherever it is paid. Taking payment while you enter results or release a report adds the clinic's tax and any additional charge from **Settings → Billing**, just as Payments and the order screen do. See [Lab reports](/hospital/diagnostics/lab-reports) and [Radiology reports](/hospital/diagnostics/radiology-reports).
+
+  - Managers can now add and edit lab tests and imaging studies, alongside the owner and lab scientists or radiologists. Ozni follows the same rule.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Hospital"]} description="Telehealth">
+  ## Video visit notes use the writer your clinic chose
+
+  If your clinic writes notes with EvidenceMD, the recording sheet now starts on EvidenceMD instead of ClinikEHR AI, and you can still change it for each recording.
+
+  - EvidenceMD writes template notes only, so the sheet picks a note template for you; with **Standard (SOAP + DAP only)** it shows **EvidenceMD** greyed out and says why. See [Telehealth](/practice/clinical/telehealth).
+</Update>
+
+<Update label="December 12, 2026" tags={["Hospital","Platform"]} description="Laboratory">
+  ## Lab results keep the range they were entered under
+
+  Changing a reference range, limit or unit on the test catalogue used to change the range printed on results that were already reported. Now each result keeps the unit and range that applied when it was entered, on screen, in downloaded reports and in the client portal. A change applies to results entered from then on.
+
+  - Existing results keep today's ranges, so nothing you have already issued looks different.
+  - Ozni can now change an existing parameter's range, limits or unit; its card shows the old and new values and says that reported results never change. See [Laboratory](/hospital/diagnostics/laboratory).
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Ozni and Forms">
+  ## Ozni can make, change, publish and share a form
+
+  Ask Ozni to start a form from a template, change its questions, publish it, and share it, one confirm at a time and within your plan's limits.
+
+  - **Make and change.** Ozni copies a template as your own draft, then reword, add, remove or reorder questions, with before and after on the card.
+  - **Published forms.** Changes to a published form go live when you publish them, and responses you already have are kept. Removing a question from a form with responses needs your separate yes.
+  - **Publish and share.** The card shows how many published forms you use and are allowed. Ozni hands you a form's link, or emails a form to people who are not clients, using an address you typed.
+  - Sending a document for signature now shows how many signature requests are left this month first.
+  - Ozni can email a one-part document to sign to someone who is not a client, at an address you type in the chat, with your confirm.
+
+  See [Forms with Ozni](/platform/ozni/forms).
+</Update>
+
+<Update label="December 12, 2026" tags={["Hospital","Platform"]} description="Ozni orders">
+  ## Ozni can set up a lab test or imaging study, order it, and send the requisition
+
+  Ask Ozni to add a test your catalogue lacks, order it for a client, and fax or securely send the requisition, one confirm at a time.
+
+  - **Set up a test.** Ozni checks your catalogue first and never adds a second test with the same name. Prices are the ones you give. A reference range is only one you typed, or a common adult range Ozni suggested and you agreed to for that parameter; with none, it says the report will print none.
+  - **Place the order.** Ozni places the lab or imaging order after you confirm the card. Payment stays pending, and you are the ordering clinician.
+  - **Send it.** Ozni then offers to fax or securely send the requisition or imaging request.
+  - This follows your clinic layout (the hospital layout has the Laboratory and Radiology screens), not your plan.
+
+  See [Making changes with Ozni](/platform/ozni/making-changes).
+</Update>
+
+<Update label="December 12, 2026" tags={["Hospital","Platform"]} description="Outside orders">
+  ## Clearer send buttons on lab and imaging orders, and the same buttons in history
+
+  Each send button now names the document it sends, so the requisition and the results no longer look alike.
+
+  - On a lab request: **Fax requisition**, **Send requisition securely**, **Fax results** and **Send results securely**. On a radiology order: **Fax imaging request**, **Send imaging request securely**, **Fax report** and **Send report securely**.
+  - The fax screen is titled for the document, for example **Fax requisition**.
+  - The fax screen and the secure-send dialog always show **Saved outside recipients**; with none saved they say **No saved recipients yet** and let you save the number or address you typed.
+  - A lab request or imaging order opened from **History** with **View Details** now has the requisition (or imaging request) fax and secure-send buttons too.
+  - After a secure send the dialog closes, instead of reopening with the client's email ticked again.
+
+  See [Send an order or referral](/practice/clinical/send-an-order-or-referral).
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Ozni sends documents">
+  ## Ask Ozni to send a signed note, referral or order, or to text and email a client
+
+  Ozni can now carry a document from signed to sent. Each send is its own card, and nothing goes until you press **Confirm**.
+
+  - Fax or securely send a signed referral letter, order note, requisition or imaging request to a saved outside recipient or a number or address you type. Ozni offers **Save recipient** afterwards.
+  - Send a signed note, or a reported lab or imaging report, to the client by a private link with a one-time code.
+  - Download a note as a PDF from the chat.
+  - Ozni drafts the **Lab / imaging order** note for plans without the Laboratory and Radiology modules, and adds orders to your draft on Enterprise. You always sign and place them.
+  - Texts and emails keep every guard: texting must be approved and the client not opted out, texts go only between 08:00 and 20:00, and results go as a private link, never in the message. An email can be saved as a draft in Mail to edit first.
+
+  See [Sending a signed note, order or referral](/platform/ozni/making-changes#sending-a-signed-note-order-or-referral).
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Outside orders and referrals">
+  ## Send a referral, a lab order or an imaging request to an outside lab, centre or specialist
+
+  Sending a client elsewhere no longer means downloading a file and finding another way to send it. Every plan gets two new note templates, and Enterprise practices can send the orders they already raised.
+
+  - **Referral letter** and **Lab / imaging order** are new note templates on every plan. Fill one in, sign it, then use the note's **Send by fax** or **Send** as usual. See [Send an order or referral](/practice/clinical/send-an-order-or-referral).
+  - On Enterprise, **Send by fax** and **Send securely** now sit beside **Download requisition** on a lab request, and you can send it as soon as the order is saved.
+  - On Enterprise, a radiology order has an **imaging request** PDF (**Request**) with the same **Send by fax** and **Send securely**, stamped **IMAGING REQUEST — NOT A REPORT**.
+  - Save a lab, imaging centre or specialist once, in your clinic's **Contacts**, and pick it under **Saved outside recipients** in **Send by fax** and **Send securely** for any client. After a typed number or email goes out you are offered **Save recipient**. A number you have not faxed before still shows **New number — check it carefully before sending.**
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Forms and notes">
+  ## See every ready-made form and note template, and ask Ozni about them
+
+  The Help Center now lists every default form and every pre-built note template, and Ozni can explain any of them in plain words from the template's own text.
+
+  - [Default form templates](/practice/forms/default-form-templates) lists each ready-made form by what it is for, how many questions it asks and whether it has a signature.
+  - [Default note templates](/practice/clinical/default-note-templates) lists each pre-built note template with its sections.
+  - [Customize a form](/practice/forms/customize-a-form) shows how to copy a ready-made form, change its questions, mark questions required, preview it and send yourself a test.
+  - [Share a template](/practice/forms/share-a-template) explains who in your clinic can see and edit a form, and how to offer one to other clinics. Client information is never shared.
+  - Ask Ozni "what is the consent form?" or "which note templates do you have?". If your clinic has changed its copy of a form, Ozni says your clinic's wording is what counts.
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Pharmacy","Hospital"]} description="AI and your data">
+  ## A plain page on AI, and where to find the legal details
+
+  A new help page explains what AI does in ClinikEHR, that a clinician reviews everything it drafts, and how to switch each AI feature off.
+
+  - See [AI in ClinikEHR](/platform/ai/ai-in-clinikehr).
+  - Owners and managers can read the legal list under **Settings**, **Legal**, **Sub-processors**.
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform","Solo & Team","Pharmacy","Hospital"]} description="Getting started">
+  ## Set up your clinic by chatting with Ozni
+
+  The first screens after sign-up are now a conversation with Ozni. Ozni explains each step, shows the same button the plain screen had, and can do the step with you: type a name and Ozni prepares the card, you check it and confirm.
+
+  - Pharmacies start with a first stock item and a first customer; laboratories with a first test and a first patient. Then comes your trial screen.
+  - Three suggested questions on every step, and a microphone to dictate your message (dictation is part of Essential and up).
+  - You get free setup messages with Ozni; the number left shows when it is low. The buttons always keep working, and Ozni keeps answering questions from the Help Center, and does more with your plan's credits.
+  - When a step is done in the chat, you see **Continue**. It never jumps on its own.
+  - Come back later and Ozni welcomes you back where you left off, in the same **Getting started** chat.
+  - On the plan screen, **Ask Ozni about plans** opens that chat beside the cards.
+  - If Ozni is not available, the plain screens show and every step still works. See [Set up your practice](/practice/get-started) and [Ozni and credits](/platform/ozni/credits).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Getting started">
+  ## Your first client, forms and visit before you choose a plan
+
+  New practices now start with a few quick wins instead of a plan page. After you sign up, one screen at a time asks you to add your first client, choose your forms and send yourself a test, and book a visit. Then you see the plans.
+
+  - Every screen has **Skip for now** and **Back**, and you can refresh the page and stay on the same step.
+  - What you do here, and any forms or visit step you skip, shows on **Get Started** too, so nothing is asked twice. See [Set up your practice](/practice/get-started).
+  - The **Continue** buttons on Get Started, the Dashboard and the **Setup** pill now open the forms panel, and every place shows the same percentage.
+  - The test-send result no longer says a test was not sent twice.
+  - On the plan screen, owners and managers can **Add credits** for an amount they choose (from \$5), or **Try Essential**. See [Set up your practice](/practice/get-started).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Calendars">
+  ## Working in several clinics: no double bookings, and Out of Office for all of them
+
+  If you work in more than one clinic, you can no longer be booked at the same moment in two of them, even when the clinics are in different time zones. You can also set your own Out of Office once for all your clinics.
+
+  - A visit in one clinic makes that time unavailable in your others, and so does an imported calendar event unless its calendar is set to **Info only**. Other clinics see only that you are busy.
+  - Your own **Out of Office** blocks your other clinics only when **Applies to** is **All my clinics**, and so can an approved time-off request. Both now offer **Applies to**: **All my clinics** (the default) or **This clinic only**. See [Add Out of Office](/practice/work/out-of-office).
+  - A provider's daily maximum of bookings now counts only the visits in that clinic. Events imported from an outside calendar no longer use it up.
+  - Ozni sets your Out of Office for all your clinics unless you say this clinic only.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Calendars">
+  ## Connect your Google or Outlook calendar once and use it in all your clinics
+
+  If you work in more than one clinic, you no longer sign in to Google or Outlook once for each of them. Sign in once, then tick the clinics that should use that calendar.
+
+  - After you sign in, **Use this calendar in** lists your clinics. Add more later with **Use in other clinics**. See [Your calendar connections](/platform/account/calendars).
+  - Your personal **Calendars** tab lists every clinic you work in, with its connection status, whether its plan allows a two-way connection, **Blocks booking** or **Info only**, and the work-account mark.
+  - Each clinic keeps its own settings, and a clinic you add starts with the work-account mark off, so one clinic's choice never lets another clinic send a patient name.
+  - **Disconnect** asks **This clinic only** or **All my clinics**. Disconnecting one clinic no longer ends the sign-in for your other clinics; the sign-in is ended only when no clinic uses it.
+  - If Google or Outlook ends the sign-in, every clinic that uses it shows **Reconnect needed** together, and one new sign-in fixes all of them. See [Connect an external calendar](/platform/integrations/calendar).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="EvidenceMD">
+  ## EvidenceMD fills every kind of field, and can write your video visit note
+
+  Clinics that use EvidenceMD for notes can now get a draft for every kind of field in a template, not only text, and can choose EvidenceMD to write the note for a recorded video visit.
+
+  - Choice lists, numbers, dates, times, date ranges and lists of entries are filled in their own form, from your template's own answer choices. A value that does not fit is kept as an **AI note:** line, never dropped, and a field you already filled in is never replaced. See [Note assistant](/practice/clinical/note-assistant).
+  - When there is nothing to suggest, the draft panel says **No suggestions this time.**
+  - On the **Start Recording?** sheet, **Write the note with** lets you pick **ClinikEHR AI** or **EvidenceMD**. People in the call are told when an outside AI service will help write the note. See [Telehealth](/practice/clinical/telehealth).
+  - The note drafted automatically when a recording finishes now uses the writer you chose, and the AI notes header says when EvidenceMD wrote it.
+  - The EvidenceMD consent wording was updated, so the owner confirms it once more before EvidenceMD drafts again.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Get Started">
+  ## A Get Started that gets you to your first booked, paid visit
+
+  Get Started now walks you through the quickest path to a working practice: add a client, choose the forms they receive, book their visit, write the note in that visit, then set up your booking page and online payments.
+
+  - **Choose your forms and send a test** picks a recommended set of forms and sets them to go out whenever a visit is booked. Send a test to yourself or, when they have a real email address, to your client.
+  - After your first booking from Get Started, **Here's what just happened** shows the appointment, invoice, video room and reminder it made, each with **Open**.
+  - **Skip for now** on any step between **Choose your forms and send a test** and **Publish your booking page**. Skipped steps wait in their own group, with **Bring back**.
+  - **Accept online payments** is a new step. Your percentage is driven by adding a client, accepting online payments and choosing a plan.
+  - Practices that had already finished Get Started stay finished.
+  - See [Set up your practice](/practice/get-started).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Hospital","Billing","Platform"]} description="Credits">
+  ## Buy credits from $5
+
+  You can now try credits before you commit to a bigger pack. There is a new $5 clinical credit pack (500 credits, no bonus), next to the $10, $25, $50, $100 and $250 packs. Agent credits already had a $5 pack.
+
+  - **Add credits** is a new optional card on **Get Started** for owners and managers. It offers three packs for clinical credits ($5 **Try it**, $25 **Recommended**, $50) and three for agent credits ($5 **Try it**, $20 **Recommended**, $45). The recommended pack is already selected, and nothing is charged until you pay.
+  - The $5 pack appears wherever clinical credits are bought, including the **Buy clinical credits** panel on a Medi-Cal file.
+  - See [Clinical credits](/platform/plans/clinical-credits), [Credits](/platform/plans/credits) and [Get started](/practice/get-started).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Hospital","Platform"]} description="Notes">
+  ## EvidenceMD drafts now fill each section of your template, keep sources separate, and put suggestions in their own panel
+
+  If your clinic uses EvidenceMD as its note assistant, a draft sometimes arrived as one block of code-like text in the first section of your template. Each draft now fills the sections of your template, whatever the template, with clean text.
+
+  - The numbers EvidenceMD puts after a sentence to point at a source are no longer left in your text. The sources are listed beside the draft and kept on the note, under the AI-draft banner.
+  - Sections record the visit only. Anything an assistant suggests beyond what was said is in a separate **AI suggestions** card, labelled as not part of the visit record. Add a line to your plan with **Add to Plan**, or to another section, and it is marked as an AI suggestion. Nothing is added unless you add it.
+  - If a section still reads like advice, you see **This field may include AI suggestions, please check.** Your text is never moved or removed for you.
+  - See [Choose a note assistant](/practice/clinical/note-assistant) and [AI Notes](/practice/clinical/ai-notes).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Hospital","Platform"]} description="Calendar">
+  ## Private events show as Busy to everyone else
+
+  Meetings you add to the calendar no longer show their title to every colleague. A **Private** event now appears to everyone but you, and the staff it is assigned to, as a block of time labelled **Busy**, with no title, notes or other details.
+
+  - A new switch, **Show as busy to others**, is on every event type. It is off by default, and always on for **Private**. Events already marked **Private** are shown as busy from now on.
+  - Colleagues cannot open or change a busy event, owners and managers included; ask the person it belongs to. An owner or manager can delete one after a confirmation, without ever seeing its details.
+  - The same applies on the clinic calendar, the schedule lists, **My Schedule** on your home page and in an export of calendar events.
+  - See [Events and tasks](/practice/work/appointments#events-and-tasks).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Plans">
+  ## See how you compare with similar clinics
+
+  Owners and managers now get a monthly card on the **Dashboard**, **How you compare with similar clinics**: your visits per week, no-show rate, time to get paid and notes finished the same day for last month, beside the middle figure of similar clinics.
+
+  - Your figures are compared with similar clinics, and no clinic is ever named.
+  - Each line links to the feature that helps: your booking page, appointment reminders, online payments or AI notes.
+  - A dash means there is too little activity to show, never zero.
+  - The weekly **Your clinic this week** recap adds one line from the same comparison, and you can ask Ozni "How do we compare with similar clinics?"
+  - **Dismiss for this month** hides the card; it is one of the **Tips and offers**. See [How you compare with similar clinics](/practice/get-started/choose-plan#how-you-compare-with-similar-clinics).
+</Update>
+
+<Update label="December 12, 2026" tags={["Platform"]} description="Account security">
+  ## Sign out of all other devices, and a Change Password fix
+
+  - **Sign out of all other devices** is a new card on your account's **Security** screen. It ends your sign-in on every other browser and device without changing your password. See [Secure your account](/platform/account/security#sign-out-of-all-other-devices).
+  - **Other devices are signed out within 10 minutes** of a password change or **Sign out of all other devices**.
+  - **Change Password works.** Update Password no longer fails with "Incorrect current credential" for a correct password. The confirmation after a password change now reads "Password updated. Your other devices will be signed out within 10 minutes."
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform","Billing"]} description="Plans">
+  ## Refer a clinic: you both get a month free
+
+  Share your personal sign-up link. When the clinic you refer pays for its first full month, you each get one month free.
+
+  - The top-bar button is now **Refer a clinic**. It opens a short box with your link and **Copy link**, and there is a full page in **Settings** with your referrals and the months you earned this year, out of 12. See [Refer a clinic](/practice/settings/refer-a-clinic).
+  - The month is earned when the clinic pays its first full month. The paid trial fee does not count.
+  - If you are on the Free plan, your month is saved and added when you move to a paid plan.
+  - You get a notice and an email when a month is added. Referrals must be a different practice.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Plans">
+  ## A starter bundle for new clinics, and an optional team leaderboard
+
+  - **Starter bundle** gives a new Free clinic its first month of Essential for \$49, ePrescribe setup included and 100 agent credits. See [Choose a plan](/practice/get-started/choose-plan#starter-bundle-for-a-new-clinic).
+  - **Team leaderboard** is a new switch in [General settings](/practice/settings/general#team-leaderboard), off by default. When an owner or manager turns it on, the team sees each person's signed notes and completed visits this week on the **Dashboard**.
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Plans">
+  ## Try SMS reminders free, see your clinic's week, and switch to yearly
+
+  Three short cards on the **Dashboard**, for owners and managers, each hidden when **Tips and offers** is off.
+
+  - **Try SMS reminders** appears once your clinic reaches Bronze and has an approved texting number: 7 days or 50 texts, paid by us, only to patients who agreed to texts. One trial per clinic. See [Choose a plan](/practice/get-started/choose-plan#try-sms-reminders-after-your-10th-appointment).
+  - **Your clinic this week** shows the last 7 days of visits, signed notes and money collected, once a week. See [Choose a plan](/practice/get-started/choose-plan#your-clinic-this-week).
+  - **Switch to yearly** shows what a monthly Essential or Team plan saves when paid yearly, and opens the plans page with **Yearly** chosen. See [Choose a plan](/practice/get-started/choose-plan#switch-to-yearly).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Plans">
+  ## A gentle Try Essential suggestion when you sign in, and Ozni can mention it too
+
+  Owners and managers of a clinic that fits Essential now see a short card on the first **Dashboard** visit of a day: the price, the days left in the 30-day window, your clinic's own counts, what Essential adds and **Why am I seeing this?**. Ozni can bring up the same suggestion, once, on a day the card has not appeared.
+
+  - **Try Essential for \$29.90** opens the plans page and the same trial checkout as before; nothing is charged by the card.
+  - **Not now** hides it for now.
+  - Turn both off with **Tips and offers** in [General settings](/practice/settings/general#tips-and-offers). Details in [Choose a plan](/practice/get-started/choose-plan#a-suggestion-when-you-sign-in).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Plans">
+  ## Top up or try Essential when a Free limit runs out, and see your trial in numbers
+
+  When AI Note Taker minutes or Drive storage run out on Free, the limit message keeps its top-up and now offers **Try Essential** beside it for an owner or manager who is eligible. In the last days of the paid Essential trial, the Dashboard shows what you used during it, with the price you keep it for.
+
+  - **Try Essential** at a limit uses the same plans page and checkout as before; it is one of the **Tips and offers**, so switching them off hides it (the limit message and the top-up always stay).
+  - The trial card appears on days 25 to 29 of the trial for owners and managers, with your own counts and a **Dismiss** button.
+  - Both are described in [Choose a plan](/practice/get-started/choose-plan#when-you-reach-a-free-limit).
+</Update>
+
+<Update label="December 12, 2026" tags={["Solo & Team","Platform"]} description="Get Started">
+  ## See how set up your clinic is, and earn free agent credits for coming back
+
+  New practices now see **Your clinic is N% set up** on the Dashboard with a **Continue** button for the next step, and a streak of working days in a row, with free agent credits on day 2 and day 5.
+
+  - **Tips and offers** is a new switch in **Settings, General** (owner or manager, on by default). Turning it off hides the progress card, the streak reward and other suggestions for everyone in the clinic. Limit messages still appear. See [General settings](/practice/settings/general#tips-and-offers).
+  - The progress card and the streak are described in [Get Started](/practice/get-started).
+</Update>
 
 <Update label="December 9, 2026" tags={["Solo & Team","Platform"]} description="Plans">
   ## Try Essential is offered where you choose a plan, and Free is one click away
@@ -1271,13 +2020,13 @@ New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and Cl
 {/* P1a-WS1a: end */}
 
 <Update label="December 2, 2026" tags={["Platform","Solo & Team","Hospital"]} description="Agent Studio">
-  ## Public assistants now answer only with Claude models covered by our BAA
+  ## Public assistants now answer only with approved AI models
 
-  A public assistant talks to people outside your practice, so every reply on a public UI now comes from Claude models from Anthropic, under our business associate agreement: Claude Haiku 5.5 for standard steps and Claude Sonnet 5.5 for advanced ones.
+  A public assistant talks to people outside your practice, so every reply on a public UI now comes from an AI model approved for public use.
 
-  - An assistant built on another model keeps working: on the public page each step runs on the nearest of the two, at the same or a lower credit price (GPT-5 moves to Claude Sonnet 5.5, GPT-5 mini to Claude Haiku 5.5). A chat you open on your own public page moves too; the builder's **Preview** and staff runs keep the model you chose.
-  - For an agent with a public UI, the builder's model list shows only these two models.
-  - Phone calls follow the same rule: an agent that answers your phone or places calls is answered by Claude Haiku 5.5 or Claude Sonnet 5.5, at the same or a lower credit price.
+  - An assistant built on another model keeps working: on the public page each step runs on the closest approved model, at the same or a lower credit price. A chat you open on your own public page moves too; the builder's **Preview** and staff runs keep the model you chose.
+  - For an agent with a public UI, the builder's model list shows only the approved models.
+  - Phone calls follow the same rule: an agent that answers your phone or places calls is answered by an approved model, at the same or a lower credit price.
   - A public UI or a phone call never reaches an MCP server; your agent's own tools keep working.
   - Only an owner or manager can now publish an agent on a public page (create its public UI or switch **Live** on); other team members see those controls greyed out.
   - See [Which AI models answer visitors](/platform/ai/publishing-agents#which-ai-models-answer-visitors).
@@ -3161,7 +3910,6 @@ New features, improvements and fixes across ClinikEHR, ClinikEHR Pharmacy and Cl
   - **Booking page and intake forms.** Two new switches under **Settings → Legal** (both on by default) add a **Notice of Privacy Practices** link under your public booking page and beneath your public intake forms. [Legal](/platform/settings/legal#your-notice-of-privacy-practices)
   - **PDF on your letterhead.** Download your current notice, or any earlier version, from the same card.
   - **Data Processing Agreement.** It is asked for as soon as you save your clinic's country outside the United States under **Settings → General**. Until then it is only listed.
-  - **Security and Privacy Policy corrected.** Both previously said our security controls were already audited under SOC 2 Type II. A SOC 2 Type II audit is in progress and we do not yet hold a report. This arrives as a minor update: a quiet notice, nothing to accept by a deadline.
   - **Legal for technical roles.** Developer, IT admin and CTO roles can read the agreements.
   - **Fixed.** Agreements you accept now record your name; before, the record could show a generic label.
 </Update>

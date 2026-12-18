@@ -1,0 +1,46 @@
+---
+title: "Pickups and vaccine charges"
+sidebarTitle: "Pickups"
+description: "Pickup signature, codes and privacy notice, and whether vaccines given from stock are charged. Team clinics and solo clinics with Pharmacy on."
+icon: "/images/icons/file-signature.svg"
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Solo (with Pharmacy turned on, or vaccine charging still on) and Team" roles="Owner or manager" note="On an Enterprise clinic these are in Settings, Facility" />
+
+The **Pickups** tab holds what your pharmacy asks when someone collects medicine, and whether a vaccine given from your stock is added to the patient's bill.
+
+**Who has the tab.** A team clinic always has it. A solo clinic has it once it has turned **Pharmacy** on in [Navigation](/practice/settings/navigation). If you turn Pharmacy off while **Charge patients for vaccines given from stock** is still on, the tab stays and shows only that switch, so you can turn the charge off; once the charge is off too, the tab goes away. An Enterprise clinic finds the same controls in **Settings**, then **Facility**, under **Pharmacy pickups**.
+
+<Path steps={['Settings', 'Pharmacy', 'Pickups']} />
+
+## Pickup settings
+
+The pickup cards (**Pickup rules**, **Privacy notice acknowledgment**, **Questions at pickup**, **Remote signing** and **Your privacy notice**) work exactly as described in [Pickup settings](/hospital/settings/pharmacy-pickups). Each saves on its own.
+
+## Vaccine charges
+
+Under **Vaccine charges**, the switch **Charge patients for vaccines given from stock** is **Off** by default. When you turn it on, every vaccine given from stock adds one unpaid charge to the patient's bill, at the vaccine's selling price for each unit given. A vaccine with no selling price is not charged. Doses given before you turned it on are never charged, and turning it off stops new charges but keeps the ones already made.
+
+This card appears while **Pharmacy** is on in Navigation. If you turn Pharmacy off while the charge is on, patients are still charged, so the card stays (alone, on the **Pickups** tab) and [Navigation](/practice/settings/navigation) tells you when you save: **Vaccine charging is still on. Patients are still charged for vaccines given from stock.** with a link to switch it off. Nothing changes until you do. With Pharmacy off and the charge off, the card is not shown.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="I do not see the Pickups tab">
+    A solo clinic gets it after turning **Pharmacy** on in [Navigation](/practice/settings/navigation) and selecting **Save**, or while vaccine charging is still on.
+  </Accordion>
+  <Accordion title="I do not see Vaccine charges">
+    It is shown while **Pharmacy** is on in Navigation, or while the charge is still on. An Enterprise clinic has it in **Settings**, then **Facility**.
+  </Accordion>
+  <Accordion title="The switches are greyed out">
+    Only an owner or a manager can change these.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />
+
+{/* source of truth: components/clinic/dashboard/settings/pharmacy-pickup-settings.tsx, components/clinic/dashboard/settings/vaccine-charging-card.tsx, lib/pharmacy-pickup/pickup-rules.ts (pickupRulesMount, vaccineChargingMount), lib/settings-tabs.ts */}

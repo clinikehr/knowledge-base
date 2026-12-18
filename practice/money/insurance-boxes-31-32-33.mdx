@@ -1,0 +1,107 @@
+---
+title: "Boxes 31, 32 and 33: who renders, where, and who bills"
+description: "Set the rendering provider (Box 31), service facility (Box 32) and billing provider (Box 33) on a US claim, including nursing home visits."
+icon: /images/icons/shield-halved.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Setting up: owner, manager, accountant or biller, or anyone given Set up insurance. Using it on a claim: any staff member who can make claims" />
+
+<InsuranceRegion region="us" />
+
+Three boxes on a claim name three different parties, and payers check that they make sense together.
+
+| Box | Who it names | Where you set it |
+| --- | --- | --- |
+| **Box 33, billing provider** | Who bills the payer and is paid: your practice, or you as an individual | **Insurance Profile Settings**, and billing profiles for a clinician or a payer |
+| **Box 32, service facility** | The place the care was given, when that is not the billing provider's own place: a nursing home, a hospital, another site | **Service facilities (Box 32)** in **Insurance Profile Settings**, then **Service facility (Box 32)** on each claim |
+| **Box 31, rendering provider** (with the NPI in **24J**) | The person who gave the care | Each clinician's own NPI, a billing profile for that clinician, then **Rendering Provider (Box 31)** on each claim |
+
+<Path steps={['Sidebar', 'Settings', 'Billing', 'Insurance Settings', 'Insurance Profile Settings']} />
+
+<TaskHeader
+  before="Your billing provider filled in, and each clinician's NPI"
+  time="5 minutes"
+  after="Claims for care given at a facility name the facility in Box 32, and name the clinician in Box 31"
+/>
+
+## Save a service facility
+
+<Steps>
+  <Step title="Open the list">
+    In **Insurance Profile Settings**, find **Service facilities (Box 32)** and select **Add facility**.
+  </Step>
+  <Step title="Fill in the place">
+    Enter the **Facility name**, **Street address**, **City**, **State** and **ZIP**. Enter the **Facility NPI** if the facility has one, and leave it blank if it does not. A blank NPI is accepted; a wrong one is refused with the reason.
+  </Step>
+  <Step title="Say when it is used">
+    Under **Typically used with place of service**, choose the codes, for example **31 Skilled nursing facility**. Turn on **Use as my default facility** if most of your facility visits are there.
+  </Step>
+  <Step title="Save it">
+    Select **Save facility**. It now appears on every claim's **Service facility (Box 32)** choice.
+  </Step>
+</Steps>
+
+Your own sites in **Settings → Locations** count as facilities when they have a **Facility NPI**, so you do not enter them again here.
+
+## Choose the facility on a claim
+
+On the claim form's first step, **Service facility (Box 32)** lists **Automatic**, **Same as the billing provider (Box 33)** and every facility you saved. The line under it says what Box 32 will print.
+
+- **Automatic** uses the visit's location when it has a Facility NPI, then your default facility. With the **Put a service facility on every claim** switch off, a default facility is only used when the place of service is a facility (21, 22, 23, 31 or 32).
+- **Same as the billing provider** sends no separate facility. That is right for care given at your own address.
+- Pick a facility from the list to name it on this claim only.
+
+The claim keeps its own copy. If you change a saved facility, claims that are still drafts take the change; a claim that was already sent keeps what was sent.
+
+<Warning>
+  When the place of service is **31** (skilled nursing facility), **32** (nursing facility), **21**, **22** or **23** and Box 32 is the same as the billing provider, the claim form shows a warning and a message when you save. Payers can return the claim for it. Choose the facility, or save it first.
+</Warning>
+
+## Set the rendering provider
+
+Each clinician's own NPI, from their profile, fills in **Box 24J** and the NPI on the claim. Under **Rendering provider (Box 31 and 24J)** in **Insurance Profile Settings**, each clinician shows what Box 31 will print and which NPI is used, and where it came from. To use a different NPI or taxonomy for one clinician or payer, select **Add a billing profile for a clinician**.
+
+On a claim, **Rendering Provider (Box 31)** has **Choose the provider who gave the care**: pick a clinician and the name, NPI and taxonomy fill in, and you can still edit them. The line under the fields shows **Box 31 prints** and **Box 24J**. When the rendering provider is the billing provider, no separate rendering provider is sent.
+
+## Check it worked
+
+1. Open the claim and select **View CMS-1500**.
+2. **Box 32** shows the facility's name, address and NPI, or says it is the same as the billing provider.
+3. **Box 31** shows the clinician and **Box 33** shows the billing provider.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="The payer says Box 32 is wrong on a nursing home visit. What do I do?">
+    Save the nursing home under **Service facilities (Box 32)**, then on the claim choose it in **Service facility (Box 32)**. If the claim was already accepted by the payer, it cannot be changed in place. It needs a corrected claim, so contact support to arrange one.
+  </Accordion>
+  <Accordion title="Does the facility need an NPI?">
+    No. Leave **Facility NPI** blank for a facility with none. Enter it when the facility has its own.
+  </Accordion>
+  <Accordion title="What is the difference between a Location and a service facility?">
+    A Location is one of your own sites. A service facility is a place you bill for but do not run, such as a nursing home. A Location with a **Facility NPI** is offered as a facility automatically.
+  </Accordion>
+  <Accordion title="Box 31 shows the practice name, not the doctor.">
+    No clinician was chosen on the claim, so Box 31 falls back to the billing provider. Choose the provider under **Rendering Provider (Box 31)**.
+  </Accordion>
+  <Accordion title="Can Ozni do this?">
+    Ozni explains these boxes and can add, change or remove a service facility for you to confirm. Ask it "how do I set box 32".
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />
+
+
+## Signatures, assignment and the tax ID
+
+The last step of a claim shows **Signatures and assignment (Boxes 12, 13, 27, 31)** with four switches. They start **on**, which is what every claim has said until now: the patient's signature on file (Box 12), the insured's signature on file with benefits assigned to your practice (Box 13), your practice accepts assignment (Box 27) and the provider's signature on file (Box 31). Turn one off only when it is not true for that claim, for example when benefits are not assigned and the payer should pay the patient. The CMS-1500 view shows what will be sent.
+
+In **Settings → Insurance Settings**, **Tax ID type (Box 25)** says whether your number is an **EIN** or an **SSN**. Box 25 is sent as that kind, digits only. A claim is stopped with a message naming the field if the tax ID is missing.
+
+Each service line has its own **Place of service (Box 24B)**. A line left on **Same as the claim** follows the claim's place of service, so a telehealth line and an office line can share a claim.

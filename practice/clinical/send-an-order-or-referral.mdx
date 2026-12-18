@@ -1,0 +1,89 @@
+---
+title: "Send an order or referral to an outside lab, imaging centre or specialist"
+description: "Fax or securely send a signed referral letter, a lab or imaging order note, a lab requisition or an imaging request, and keep the lab, centre or specialist as a saved recipient."
+icon: /images/icons/clipboard-list.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck, AuditNote } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Notes on every plan; requisition and imaging request buttons on Enterprise" roles="Anyone who can sign the note or open the order; faxing needs the Send and triage fax permission" />
+
+When you send a client to a lab, an imaging centre or a specialist, the other side needs something on paper: who the client is, what you want done, why, and who is asking. Which document you use depends on your plan.
+
+| Your plan | Use | What it is |
+|---|---|---|
+| **Solo, Team and every other plan** | The **Referral letter** note, or the **Lab / imaging order** note | A signed clinical note you fill in and send. This is the path for a practice without the Laboratory and Radiology modules. |
+| **Enterprise** (with Laboratory and Radiology) | **Fax requisition** and **Send requisition securely** beside **Download requisition** on a lab request (and in its history), and **Fax imaging request** and **Send imaging request securely** beside the imaging request on a radiology order | The order you already raised, sent as it is. |
+
+<TaskHeader
+  before="A client, and the lab, centre or specialist's fax number or email"
+  time="A few minutes"
+  after="The document sent, and a row on the Sent tab that shows Delivered or Failed"
+/>
+
+## Send a referral letter or an order from a note
+
+<Path steps={['Sidebar', 'Notes', 'Templates']} />
+
+<Steps>
+  <Step title="Pick the template">
+    On **Notes**, **Templates**, choose **Referral letter** for a specialist or another service, or **Lab / imaging order** for an outside laboratory or imaging centre. See [Default note templates](/practice/clinical/default-note-templates) for the sections each one gives you.
+  </Step>
+  <Step title="Fill it in and sign it">
+    The **Referral letter** asks who it is to, why you are referring, the relevant history, current medications, allergies and what you are asking for. The **Lab / imaging order** asks for the tests or the study and region, the clinical indication, the urgency, the client's ID and who is ordering, with their licence number. Sign the note: only a signed note can be sent, and your signature and licence are printed on it.
+  </Step>
+  <Step title="Send it">
+    Choose **Send by fax** to fax the note, or **Send** to send a private link by email. Both work exactly as for any signed note, see [Faxing a document](/practice/settings/communications#faxing-a-document) and [Send a report securely](/platform/security/send-a-report).
+  </Step>
+</Steps>
+
+## Send a requisition or an imaging request (Enterprise)
+
+**Lab request.** On a lab request, beside **Download requisition**, choose **Fax requisition** or **Send requisition securely**. An older request opened from **History** with **View Details** has the same two buttons. The requisition covers every test ordered together for the visit, ward stay or direct order. You can send it as soon as the order is saved, before any result exists. Every page still reads **REQUISITION — NOT A RESULT**.
+
+**Imaging order.** Open the order on the radiology list. **Request** (or **Download imaging request** on the order's report page) saves the imaging request as a PDF: the study, the modality and body part, the urgency, the clinical indication, special instructions and the ordering clinician with their licence. Beside it are **Fax imaging request** and **Send imaging request securely**, also on the study opened from history. You can send it from a saved order, before the study is reported. Every page reads **IMAGING REQUEST — NOT A REPORT**, so the centre never takes it for a finished study. An order that has been cancelled is stamped as cancelled and cannot be faxed.
+
+A walk-in client has no client record, so the requisition or imaging request of a walk-in can be downloaded or faxed, but **Send requisition securely** (or **Send imaging request securely**) asks you to link the client to a patient first.
+
+## Ask Ozni to send it
+
+Ozni can fax or securely send a signed note, requisition or imaging request for you, and draft the **Referral letter** or **Lab / imaging order** note. You still sign the note, and nothing goes until you press **Confirm**. See [Sending a signed note, order or referral](/platform/ozni/making-changes#sending-a-signed-note-order-or-referral).
+
+## Choose who it goes to
+
+Save a lab, imaging centre or specialist **once** and pick it for any client. Saved recipients live in your clinic's **Contacts**, so everyone on the team sees the same list, on every plan. The fax sheet (named for the document, for example **Fax requisition**) and the secure-send dialog both show **Saved outside recipients** first, or **No saved recipients yet** with a button to save the number or address you typed. Choose one to fill in its fax number or email address. **Send by fax** also offers the fax numbers on this client's own **Outside care team**. You can also type a number in international format, for example +14155551234, or an email address.
+
+- The cost in credits is shown before you can send, and a last check shows the number and pages.
+- A number your practice has never faxed shows **New number — check it carefully before sending.** A saved recipient you have never faxed still shows it, so check the number once.
+- After a typed number or email goes out you are offered **Save recipient**. Give it a name, such as the lab's, choose **Laboratory**, **Imaging centre**, **Specialist** or **Other**, and it appears under **Saved outside recipients** next time, for every client. Choose **Not now** to skip it. A number or email already saved is not added twice.
+- A saved recipient is never added to marketing campaigns. Edit or remove it in **Contacts**.
+
+Sending securely sends a private link, not the file. After a send the dialog closes, so the next one starts fresh. The person opening it needs a one-time code sent to the same address, the link lasts 7 days, and you can **Revoke** it from the same screen. Sending it to anyone other than the client asks for a reason and records it in the client's disclosure log.
+
+## What is recorded
+
+Every send writes one export row to the audit log, without the number or any health detail. A fax shows on **Communications**, **Fax**, **Sent** as **Delivered** or **Failed**; a failed fax refunds its credits automatically. A secure link to someone other than the client is also written to the client's disclosure log.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="Send by fax is greyed out on a note">
+    Only a signed note can be faxed, because a fax cannot be recalled. Sign the note first. Without the **Send and triage fax** permission the button is not shown.
+  </Accordion>
+  <Accordion title="Saved outside recipients is empty">
+    The list shows the recipients saved in **Contacts** with a fax number, plus the providers on this client's **Outside care team** that carry one. Type the number and choose **Save recipient** after the fax goes out, and it appears next time. For the secure-send dialog the list shows saved recipients that have an email address.
+  </Accordion>
+  <Accordion title="A saved number shows a warning that it is not in international format">
+    The number was saved as typed. Correct it in the field before you send: it needs the country code, for example +14155551234.
+  </Accordion>
+  <Accordion title="Send requisition securely refuses a walk-in client's order">
+    A walk-in client has no patient record to send to. Download or fax it, or link the client to a patient first.
+  </Accordion>
+</AccordionGroup>
+
+<AuditNote action="Sending a fax or a secure link" />
+
+<StillStuck />

@@ -1,6 +1,6 @@
 ---
 title: Your calendar connections
-description: "Connect your own Google or Outlook calendar from your personal Settings — reachable however your role's navigation is set up in a clinic."
+description: "Connect your own Google or Outlook calendar once from your personal Settings and use it in all your clinics — reachable however your role's navigation is set up."
 icon: /images/icons/calendar-check.svg
 ---
 
@@ -16,6 +16,9 @@ Connecting a calendar is something you do for yourself, so it has a home on your
 <Path steps={['Your avatar', 'Profile and Settings', 'Calendars']} />
 
 <TaskHeader before="A Google or Outlook account, and staff membership in at least one workspace" time="5 minutes" after="Your own calendar connected, in the workspace you meant" />
+
+
+A person cannot be booked at the same time in two clinics, even when the clinics are in different time zones: 10:00 in New York and 08:00 in Phoenix are the same moment, so a visit in one clinic makes that time unavailable in the other. The other clinic sees only that you are busy, never the visit or the client.
 
 ## Why this tab exists here, not only in Settings
 
@@ -33,11 +36,17 @@ This tab exists **in addition**, for one specific reason: Clinic Settings is a p
   <Step title="Open the Calendars tab">
     On **Profile and Settings**, it's the last item in the sidebar.
   </Step>
-  <Step title="Choose which workspace, if you belong to more than one">
-    A picker reads "Choose a clinic…" — an external calendar account is tied to your staff record in **one** workspace at a time, so the same person working in two workspaces connects each separately. With only one workspace, it's chosen for you.
+  <Step title="See all your clinics in one list">
+    Every clinic you work in is listed, each with its connection status, whether its plan allows a two-way connection (**Needs a paid plan**), **Blocks booking** or **Info only**, and whether the account is marked as a work account covered by your clinic's BAA. Nothing is hidden behind a picker.
   </Step>
-  <Step title="Connect your account">
-    The rest of the screen is the same **Connected Accounts** / **Calendar Subscriptions** section a workspace's own Calendar Integrations tab uses — sign in to Google or Outlook, choose which of that account's calendars to sync, and set whether each one **Blocks booking** or is **Info only**. See [Connect an external calendar](/platform/integrations/calendar) for every step and what a synced event actually does.
+  <Step title="Sign in once">
+    On any clinic, select **Connect Google** or **Connect Outlook** and sign in.
+  </Step>
+  <Step title="Tick the clinics that should use it">
+    After you sign in, **Use this calendar in** lists your clinics. Tick the ones that should use this calendar. You do not sign in again. You can add more clinics later with **Use in other clinics**. A clinic on the Free plan says it needs a paid plan and is not added.
+  </Step>
+  <Step title="Set up each clinic">
+    Select **Manage** on a clinic to choose which of the account's calendars to sync, and whether each one **Blocks booking** or is **Info only**. These settings, and the work-account mark, belong to that clinic: changing them in one clinic never changes another. A clinic you add starts with the work-account mark off. See [Connect an external calendar](/platform/integrations/calendar) for every step and what a synced event actually does.
   </Step>
 </Steps>
 
@@ -46,8 +55,17 @@ This tab exists **in addition**, for one specific reason: Clinic Settings is a p
 </Note>
 
 <Warning>
-  Choose the right workspace before you connect. An account connected under the wrong clinic protects the wrong diary and puts your calendar's events on a schedule you didn't mean to affect.
+  Each clinic only sends its own appointments to your calendar, and a patient's name is only ever sent by a clinic where that account is marked as a work account covered by its BAA. Tick only the clinics you mean to use this calendar in.
 </Warning>
+
+## Disconnect
+
+Select **Manage** on a clinic, then the disconnect button. If more than one of your clinics uses the calendar, you choose:
+
+- **This clinic only.** The calendar stops syncing in this clinic. Your other clinics keep using it, and your sign-in with Google or Outlook is kept for them.
+- **All my clinics.** The calendar is removed from every clinic you work in, and your sign-in is ended with Google (Outlook can be removed in your Microsoft account).
+
+When this is the last clinic using the calendar, disconnecting also ends the sign-in. Imported events from the calendar are removed from the clinic you disconnect; events you linked to a patient stay as normal appointments.
 
 ## Who can do this
 
@@ -55,12 +73,12 @@ This tab exists **in addition**, for one specific reason: Clinic Settings is a p
 | --- | --- | --- |
 | Open this tab | Any staff member of any workspace | Nothing — it is reachable regardless of role-based navigation |
 | Connect or disconnect a calendar | The signed-in person, for their own staff record only | Nothing else — you can never connect a colleague's account from here |
-| Choose which workspace to act on | Any staff member with more than one workspace | Nothing |
+| Use one calendar in several of your clinics | The signed-in person, for their own staff records only | Nothing else |
 
 ## Check it worked
 
-- The workspace picker (if shown) lists every workspace you're staff in.
-- After connecting, the row shows **Connected** with a count of calendars syncing.
+- The list shows every clinic you're staff in.
+- After connecting, each clinic that uses the calendar shows **Connected**.
 - An event from that calendar appears on the workspace's clinic calendar at the right time.
 
 ## Common issues
@@ -74,8 +92,8 @@ This tab exists **in addition**, for one specific reason: Clinic Settings is a p
     Exactly what it says — this tab needs an active staff membership somewhere. Join or create a workspace first.
   </Accordion>
 
-  <Accordion title="I don't see a workspace picker at all">
-    You belong to exactly one workspace, so it's selected automatically — there's nothing to choose between.
+  <Accordion title="A clinic shows Reconnect needed">
+    Google or Outlook ended the sign-in. Every clinic that uses that calendar shows **Reconnect needed** together. Sign in again once from any of them and all of them work again.
   </Accordion>
 
   <Accordion title="I connected here but a colleague still can't see it inside Clinic Settings">

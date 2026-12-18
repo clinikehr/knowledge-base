@@ -1,0 +1,68 @@
+---
+title: "Clinical access"
+sidebarTitle: "Clinical access"
+description: "Choose which roles may write consultation notes, prescribe, dispense, and order or report lab tests and imaging. Solo and team clinics."
+icon: /images/icons/settings.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Solo and Team" roles="Everyone can read it; only an owner or manager can change it" note="On an Enterprise clinic the same choices are in Settings, Facility, under Clinical access" />
+
+This tab decides which roles may do each clinical act in your practice. Owners and managers can always do every one. Staff also need the matching permission, which is on unless you have turned it off for them in [Staff permissions](/platform/team/permissions).
+
+<Path steps={['Settings', 'Team', 'Clinical Access']} />
+
+## What this tab controls
+
+Seven rows, each with its own role picker, **Save** and **Reset to default**.
+
+| Row | Default |
+| --- | --- |
+| **Write or sign a consultation note** | Everyone on the team |
+| **Prescribe medications** | Everyone on the team |
+| **Dispense a prescription** | Pharmacist |
+| **Order a lab test** | Everyone on the team |
+| **Enter lab results** | Lab scientist |
+| **Order a radiology study** | Everyone on the team |
+| **Report a radiology study** | Radiologist, Doctor |
+
+Leave a picker empty to keep every role able to do an act that defaults to **Everyone on the team**, or choose roles to narrow it. A row that has its own default (**Dispense a prescription**, **Enter lab results**, **Report a radiology study**) needs at least one role chosen. The two ward rows, **Admit a patient to a ward** and **Discharge a ward patient**, are not shown: ward care is part of the Enterprise plan.
+
+## Change who can do an act
+
+<Steps>
+  <Step title="Open the tab">
+    Select **Settings**, then **Clinical Access**.
+  </Step>
+  <Step title="Choose the roles">
+    On the row you want, use **Roles that may do this** to pick the roles.
+  </Step>
+  <Step title="Save the row">
+    Select **Save**. You see **Saved**. **Reset to default** puts that row back to its own default.
+  </Step>
+</Steps>
+
+## What changes once you save
+
+The next time someone tries the act, the rule is checked again. A role you remove sees a clear refusal naming the act instead of a saved record; a role you add can do it from then on. Nobody needs to sign out and back in.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The role pickers are greyed out">
+    Only an owner or a manager can change this. Everyone else can read the current choices.
+  </Accordion>
+  <Accordion title="I do not see the tab">
+    It is part of solo and team clinics. An Enterprise clinic has the same choices in **Settings**, then **Facility**.
+  </Accordion>
+  <Accordion title="A person in an allowed role is still refused">
+    Check their permissions in [Staff permissions](/platform/team/permissions): the act needs both the role here and the matching permission there.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />
+
+{/* source of truth: components/clinic/dashboard/settings/clinical-access-card.tsx, lib/clinical-access.ts, lib/settings-tabs.ts, db/actions/facility-settings.ts (updateClinicalAccess) */}

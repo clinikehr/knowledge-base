@@ -160,6 +160,24 @@ Open any client's chart and start recording insurance coverage. The payer you ad
     NPIs are now checked for typing mistakes, not only for length. If a provider was saved earlier with an NPI that fails the check, you will see **That is not a valid NPI — one of the digits is wrong. Check it against the NPPES record.** when you try to edit that provider or create an enrolment for them. Look the provider up in the [NPI Registry](https://npiregistry.cms.hhs.gov), correct the NPI on the provider, then try again. Existing enrolments are not changed.
   </Accordion>
 
+  <Accordion title="A banner says my claims bill under an NPI that is not enrolled">
+    **Provider Enrollment** shows an amber banner when the NPI your claims bill under has no provider of its own, or its provider has no claim enrolment (or no payment-advice enrolment) that is **Live** or **Being set up**. It names the provider, never the number. Select **Enroll … for claims and payments**: the enrolment opens on that provider with **Submit immediately for enrollment** already ticked. Claims and payment advice are two separate enrolments for each payer, so make both.
+
+    - **Group or individual:** if you bill as a group, add the group as its own provider (**Add Provider**, type **Organization**, the group's NPI and EIN) and enrol that provider. An enrolment under a person's NPI does not cover the group. A group NPI is a different number from a person's.
+    - **A draft is not sent.** An enrolment saved as a draft is only saved. The sheet says so under the **Submit immediately for enrollment** box.
+    - **An existing provider that already has enrolments** keeps its type, NPI and Tax ID: the **Edit** sheet locks them and tells you to add a separate provider instead, so an enrolment in progress is not disturbed.
+    - The claim form shows a smaller warning with a link to this screen, and sending a claim whose billing NPI differs from the NPI your enrolment is under asks you to confirm first (**Send anyway**), naming both NPIs.
+    - Eligibility checks go out under the **Organization NPI** in your Insurance Profile; claims sent from the Insurance Profile use it too when it is filled in. If it differs from the **Billing provider NPI**, the banner says so.
+  </Accordion>
+  <Accordion title="I cannot save a provider, and it names a field">
+    The message says what to fix instead of a general failure:
+    - **The EIN must be exactly 9 digits** (or **The SSN must be exactly 9 digits**). Dashes are fine.
+    - **That NPI does not pass the NPI check-digit test.** One digit is wrong.
+    - **An organization provider needs an organization name of at least 5 characters.**
+    - **A provider with this NPI is already saved as an individual (or an organization).** Check the NPI. To change a provider's type, add a new provider with the right NPI.
+    - **You need to be the clinic owner or a manager, or have the Set up insurance permission.** Ask an owner or manager.
+    The Insurance Profile gives the same wording for the Tax ID, the provider type and the organization name.
+  </Accordion>
   <Accordion title="An enrolment has been stuck on the same status for days">
     Statuses do not refresh on their own. Use the sync action on the enrolment to pull the current state. If it genuinely has not moved, **Action Required** is the status worth re-reading — it usually names a document only you can supply.
   </Accordion>
