@@ -1,0 +1,110 @@
+---
+title: "Read a remittance (ERA)"
+description: "Understand what a US payer's electronic remittance says, where it appears in ClinikEHR, and what to do when a payment arrives without one."
+sidebarTitle: "5. Remittances (ERA)"
+icon: /images/icons/file-text.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Any staff member can read them" />
+
+<InsuranceRegion region="us" />
+
+A remittance explains a payment. It says what the payer paid on each claim, what it reduced and why, and what it leaves to the client. The electronic version is called an **ERA**, or **835**. On paper, or on a payer's website, it is often called an EOP or EOB.
+
+<Path steps={['Sidebar', 'Insurance', 'Payments']} />
+
+<TaskHeader
+  before="An ERA / Claim Payment (835) enrollment that is Live"
+  time="2 minutes per payment"
+  after="You know what was paid, what was reduced, and why"
+/>
+
+## The remittance and the money travel separately
+
+The payer sends the money to your bank, by transfer, check or card. It sends the remittance as a separate message. You can receive either one without the other, so a deposit in your bank does not mean a remittance has arrived.
+
+| You received | What to do |
+| --- | --- |
+| Both | Compare the amounts |
+| The money only | Find the remittance on the payer's provider portal, then [record the payment](/practice/insurance/payments-and-adjustments) |
+| The remittance only | Check your bank. Do not treat the claim as settled until the money is there |
+
+## Read it
+
+<Steps>
+  <Step title="Open Payments">
+    Each row shows the **Patient**, **Payer**, **Claim**, **Paid**, **Adjusted**, **Patient resp.** and **Date**. A dash means that amount was not reported.
+  </Step>
+  <Step title="Open the claim">
+    Go to **Claims** and open the claim with that number. The top shows **Charged**, **Approved**, **Paid** and **Patient Resp.** Do not use **Approved** as the agreed price. Take that from the payer's remittance.
+  </Step>
+  <Step title="Read the reasons">
+    Under **Response Timeline**, up to four adjustments show their code and the reason in plain words. The two letters say [who carries the amount](/practice/insurance/payments-and-adjustments#what-the-group-codes-mean). For every adjustment and its amount, use the payer's own remittance.
+  </Step>
+  <Step title="Do the sum">
+    On the payer's remittance, the amount paid, the write-off (**CO**), the client's share (**PR**) and any other adjustment should add up to your charge. Do not do this sum from the **Payments** list. **Adjusted** there already includes the client's share, and it can leave some adjustments out.
+  </Step>
+</Steps>
+
+## A worked example
+
+You charged $200 for a visit. The payer's agreed price is $120.
+
+| Line | Amount | What it means |
+| --- | --- | --- |
+| Charged | $200 | Your price |
+| Contractual adjustment (CO-45) | $80 | Above the agreed price. You write it off |
+| Coinsurance (PR-2) | $24 | The client pays this |
+| Paid | $96 | The payer pays this |
+
+$96 + $80 + $24 = $200, so the claim is fully explained. The payer owes nothing more, even though it paid less than half of what you charged.
+
+## Check it worked
+
+The amount on **Payments** matches the deposit in your bank, after you add up every claim the payer covered with that one payment.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The payer paid us, but nothing is on Payments">
+    Check **ERA / Claim Payment (835)** for that payer under [Enrollments](/practice/insurance/enrollments). Until it is **Live** under the NPI you bill with, remittances do not arrive electronically. Download this one from the payer's portal.
+  </Accordion>
+  <Accordion title="The deposit is bigger than the claim">
+    Payers often pay several claims together. Add the claims on that remittance before you look for a mistake.
+  </Accordion>
+  <Accordion title="The deposit is smaller than the claims add up to">
+    The payer may have taken back an earlier overpayment. The remittance says so. Look for a correction or reversal.
+  </Accordion>
+  <Accordion title="A claim says Needs reconciliation">
+    Something from the payer needs a person to check it, such as money taken back, a payment on a voided claim, or a payment that repeats an earlier one. Open the claim and read the notice. Compare it with the payer's remittance, make any correction, then select **Mark reconciled**. If your permissions have been limited, you need **Void, appeal and post insurance payments** to do this.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Will old remittances arrive after my enrollment goes Live?">
+    Most likely not. An enrollment works from the day it goes live. Use the payer's portal for earlier payments.
+  </Accordion>
+  <Accordion title="Is an EOB the same as an ERA?">
+    They carry similar information. An EOB is written for the person who is insured. An ERA is the electronic version sent to the practice.
+  </Accordion>
+  <Accordion title="Does a status check bring the remittance?">
+    No. **Check status with payer** only reports where the claim is. It does not bring the remittance or record a payment.
+  </Accordion>
+  <Accordion title="Does each remittance cost anything?">
+    See the payment report line on [Plans](/platform/plans/overview) for your plan.
+  </Accordion>
+</AccordionGroup>
+
+Next: [record payments and understand adjustments](/practice/insurance/payments-and-adjustments).
+
+<StillStuck topic="a remittance" />
+
+{/* source of truth: components/clinic/insurance-management/payments-tab.tsx, claim-detail-sheet.tsx, lib/insurance/claim-reasons.ts, carc.ts. Re-check with the insurance payment posting release. */}

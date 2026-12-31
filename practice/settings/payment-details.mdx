@@ -33,7 +33,7 @@ The card's own description says it: "How patients can pay you — bank transfer,
 | **Fields** | Repeatable **Label** and **Value** pairs — the label names the thing ("Routing number"), the value is what the client copies. Up to **12** per entry. At least one must have a value | Suggested labels for the chosen type |
 | **Add field** | Adds another empty Label/Value row | — |
 | Bank suggestion chips | On **Bank Transfer** only: one-tap adds for **Routing number**, **SWIFT / BIC**, **IBAN**, **Sort code**, **Branch** and **Reference**. None are pre-filled — which of them a bank uses depends on the country | — |
-| **Show on invoices** | Per entry. "Printed on the invoice PDF and invoice emails while a balance is due" | On |
+| **Show on invoices** | Per entry. Makes it a default: new invoices start with it ticked, and each invoice can choose differently. "Printed on the invoice PDF and invoice emails while a balance is due" | On |
 | Edit / Delete | The pencil and bin on each entry. Deleting asks to confirm and warns "It will no longer appear on any invoice you send or download" | — |
 
 ## Set it up
@@ -58,6 +58,20 @@ The card's own description says it: "How patients can pay you — bank transfer,
     Select **Add payment details** at the bottom of the sheet. A "Payment details added" toast confirms it and the entry appears in the list.
   </Step>
 </Steps>
+
+## Choose which one an invoice shows
+
+Every entry with **Show on invoices** turned on is a *default*: a new invoice starts with those ticked in its **Payment details** field. When one account should receive the money for a particular invoice, such as a package or a service that goes into its own account, open the invoice and tick the entry you want instead.
+
+- The **Payment details** field sits under **Notes (Optional)** on **Create Invoice** and **Edit Invoice**. The defaults carry a **Default** badge.
+- Tick as many as you like, or none to show no payment details on that invoice.
+- When you save the invoice, it keeps exactly the entries ticked, even if you later change which entries are defaults. An invoice saved before this existed follows your defaults.
+- An entry with nothing filled in is not listed. An older entry that has not been saved since this was added shows a note, **Save this entry in Settings → Payment Details to choose it**: open it there and save it again.
+- The choice is saved with the invoice, so it is the same on the PDF, in the email and on the secure link the client opens.
+- You can change it on an invoice you have already sent. Send it again so the client gets the new details.
+- The entry prints with whatever it says in **Payment Details** today, so editing an account here updates the invoices that chose it.
+- If every entry an invoice chose has since been deleted, it shows your default payment details instead.
+- Details still print only while a balance is due.
 
 ## What changes once you save
 

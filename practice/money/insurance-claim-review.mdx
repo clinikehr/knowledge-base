@@ -1,0 +1,163 @@
+---
+title: Review a claim before you send it
+description: "Check a US insurance claim for problems a payer would reject, fix them, and send it with confidence."
+icon: /images/icons/shield-halved.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck, AuditNote } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="Starter and above" roles="Owners, managers, billers and front desk" />
+
+<InsuranceRegion region="us" />
+
+Most rejected claims are rejected for something small: a missing city, a provider number in the wrong box, a service with no charge. **Claim review** looks for those before the claim leaves, and tells you which box to fix.
+
+<Path steps={['Sidebar', 'Insurance', 'Claims', 'a draft claim', 'Claim review']} />
+
+<TaskHeader
+  before="A draft claim"
+  time="Under a minute"
+  after="You know what to fix, or that the claim looks ready"
+/>
+
+## Review a claim
+
+<Steps>
+  <Step title="Open the claim">
+    Open a draft, ready, approved or rejected claim. **Claim review** sits above the buttons.
+  </Step>
+  <Step title="Select Review this claim">
+    The checks run in a moment. Each finding names the box or line, says what is wrong in plain words, and says how to fix it. **Fix before sending** means the payer is likely to reject the claim. **Check** and **Note** are worth a look.
+  </Step>
+  <Step title="Fix, then review again">
+    Select **Open to fix** where there is a link, correct the claim or the client's record, and select **Review again**. A review is out of date as soon as the claim or the client's details change, and it says so.
+  </Step>
+</Steps>
+
+## When you select Submit to Payer
+
+Submit runs the review first. If it finds nothing, the claim is sent. If it finds something, **Before you send** lists it.
+
+- **Fix first** closes the card so you can correct the claim.
+- **Send anyway** sends the claim as it is. It is always your choice, it asks for no reason, and the choice is recorded.
+- **Mark as checked** sets aside a **Check** or **Note** you have looked at. It cannot be used on **Fix before sending**.
+
+## See each finding beside its box
+
+Select **View CMS-1500** on a claim you have reviewed. Each finding sits next to the box it is about: a member ID problem beside Box 1a, a provider problem beside Boxes 31 and 33, a problem with one service line under that line. A strip at the top counts what was found, says when the claim was reviewed, and says so when the claim has changed since. A finding that is about no single box, or a box this form does not show, is listed in the strip, so nothing is hidden. A claim that has not been reviewed shows no strip.
+
+## See every claim's review at a glance
+
+<Path steps={['Sidebar', 'Insurance', 'Claims']} />
+
+Each claim that has not gone to the payer has a review badge. Select the badge to read its findings, **Review again**, or **Open the claim**; on a phone it opens as a sheet.
+
+| Badge | What it means |
+| --- | --- |
+| **Checked** | The review is complete, current, and nothing is open. This is the only green badge. |
+| **2 to fix** | The payer is likely to reject the claim as it stands. |
+| **1 to check** | A warning you have not marked as checked. |
+| **Review out of date** | The claim or the client's details changed since the review. |
+| **Review incomplete** | Part of the review could not run. Review again. |
+| **Not reviewed** | No review yet. A claim is never shown as checked until it has been reviewed. |
+
+Use the review filter beside the status filter to show **Needs attention** (anything to fix or check, an out-of-date review, or one that did not finish), **Checked** (the green badge only) or **Not reviewed**. Every claim that has not been sent is in exactly one of the three. If the review status cannot be loaded, the list says so and every claim shows as **Not reviewed**; nothing is ever shown as checked by mistake.
+
+## Check a visit before you bill it
+
+<Path steps={['Sidebar', 'Insurance', 'Unbilled appointments']} />
+
+Each row (a client and the payer, with their unbilled visits) has the same badge, and the same review filter. A visit is checked for what can be known before there is a claim: the client's details and address, the insurance on file and its dates, and your billing set-up and the payer's enrollment. Select the badge, then **Review now** for a visit. A row is **Checked** only when every visit in it is; otherwise it shows the most urgent thing in it.
+
+When you create the claim from a reviewed visit, the claim's review starts from the visit's: a warning you marked as checked stays checked while nothing it was about has changed, and the claim then runs its own checks too. This happens only when the claim is for the same client and the same payer the visit was reviewed against, and only for the first visit when several visits are billed as one claim. Errors are never carried as checked.
+
+## Add Ozni's judgement with a full review
+
+The rule checks above are free. A **full review** adds Ozni's judgement of the codes on top of them: whether the diagnosis a line points to supports the service, whether a modifier is probably needed, and whether a code fits the client's age or sex.
+
+<Steps>
+  <Step title="Select Full review">
+    The button sits beside **Review again**. It asks first: **Run full review: 5 credits**. Select **Cancel** and nothing is used.
+  </Step>
+  <Step title="Read what it adds">
+    Anything Ozni adds is marked **AI · Ozni's judgement**. These are suggestions to look at, never **Fix before sending**, and you can ignore them. Ozni reads the codes on the claim, the place of service, the payer's type, and the client's age and sex. It never reads the client's name, member ID, address or visit notes.
+  </Step>
+</Steps>
+
+- A full review uses **5 agent credits**, once. If you review again and nothing on the claim or the client has changed, it is not run again and nothing more is used.
+- If it cannot finish, the credits are returned, the rule checks still show, and the review reads **Review incomplete** until you review again. It never stops you sending a claim. If the claim has no service lines with a procedure code, or part of it could not be read, the full review is not run and nothing is charged.
+- Selecting **Review again**, running an eligibility check or adding coverage keeps the judgement you paid for for as long as the codes on the claim are unchanged. Changing a code, modifier, diagnosis or the client's age or sex asks for a new full review.
+- With too few credits, the full review does not run and says how many you have. The rule checks still run.
+- A full review is on paid plans. On the Free plan the card explains this and nothing is charged.
+
+## Check eligibility and look for coverage from a finding
+
+Some findings carry a button.
+
+- **Run eligibility check** runs the client's eligibility check and then reviews the claim again. It uses one of your plan's included eligibility checks, or credits once those are used.
+- **Search for coverage** looks across payers for active coverage for the client. It asks first, and uses your plan's allowance, then credits. It is never run on its own. When it finds coverage, each result shows the payer and the last four characters of the member ID. **Add to client** saves it on the client, as if you had added it on the client's insurance sheet. It never changes the claim; update **Box 1a** yourself if the member ID changed. A result for a payer your clinic has not set up cannot be added until you set the payer up.
+
+## Choose how Ozni reviews for your clinic
+
+<Path steps={['Sidebar', 'Settings', 'Insurance Settings', 'Insurance Profile Settings', 'Ozni claim review']} />
+
+- **Review claims automatically** turns automatic reviews on or off.
+- **Check eligibility when a claim is created** runs one eligibility check for a new claim when the client's last check is out of date. It runs only inside your plan's included checks.
+- **Let automatic checks use credits** is off by default. When it is off and a check would use credits, the claim shows a **Run eligibility check** button with the cost instead.
+- **Monthly credits for automatic reviews** is the most agent credits automatic reviews may use in a month.
+- **Eligibility is out of date after (days)** sets how old a check can be, 30 by default. A check for a different date of service is also checked again.
+- **Daily e-mail of claims with findings** sends one e-mail a morning, only when there is something to check.
+
+Changing these needs the **Set up insurance** permission.
+
+## Automatic checks and the morning email
+
+You do not have to remember to review. Ozni checks on its own when:
+
+- a claim is marked ready or approved;
+- a claim that is already ready or approved is changed in something the review looks at (a code, a date, a provider, the member ID);
+- a visit is completed for a client who has insurance on file;
+- every morning at 6:00 in your clinic's time zone, for draft, ready and approved claims and unbilled visits that have not been reviewed, or whose review is out of date or did not finish.
+
+A claim or visit is checked again only when something it depends on has changed. While a claim is still a draft, nothing runs until you mark it ready, or until the next morning check.
+
+When a check of a claim or visit that was reviewed before finds something new to fix or check, a notice appears in your notifications, for example "Ozni found 2 issues on claim SCL2612180002". It names the claim number or the visit date, never the client. The morning check does not send notices, because the morning email covers it, and a claim for a client whose record is restricted never raises a notice for the whole clinic.
+
+Each morning, when there is something to check, one email goes to your clinic's contact address and to your owners and managers. It says how many claims and unbilled visits were reviewed, how many still need attention, and lists them with an **Open** link. A claim you have fixed since is not listed. If a large clinic has more to check than fits in the morning, the email says how many are still being checked, and they are in the next day's email. The email never contains a client's name, date of birth or member ID.
+
+<Path steps={['Sidebar', 'Settings', 'Insurance Settings', 'Insurance Profile Settings', 'Ozni claim review']} />
+
+To turn the automatic checks or the morning email off, use the **Ozni claim review** card under **Settings** > **Insurance Settings** > **Insurance Profile Settings**. The email also follows your notification settings: the clinic's **Insurance** notifications for the contact address, and your own account email and **Claim updates once a day** switches for each person. A review you ask for yourself always works.
+
+
+## What it checks
+
+- **Coverage:** that the client has active insurance on file and a member ID that matches it.
+- **Client details:** date of birth, sex, and the full address, with city, state and ZIP.
+- **Providers:** the billing and rendering provider numbers, the tax ID, and the payer enrollment for the number you bill under.
+- **Codes and lines:** that diagnoses and procedure codes are valid, each line points to a diagnosis, charges are filled in, and modifiers make sense.
+- **Dates and place of service:** dates that are in the future or past a payer's filing limit, and a place of service that does not fit the service.
+- **Duplicates:** another claim for the same client, date and service.
+
+## When a payer has rejected something before
+
+Claim review remembers what each payer has rejected or denied on your own claims over the last 180 days. If a payer has turned down a claim like this one, a **Check** for that payer can become **Fix before sending**, and a **Note** reads "This payer rejected 2 of your claims for this in the last 180 days." Ozni may also flag a few rejections that payers are known for; the note then reads "This payer is known to reject claims like this."
+
+This only ever makes a finding stricter. It never turns a **Fix before sending** into a **Check**, and a payer with no rejection history is reviewed by the checks alone. The note names the box or field to fix and nothing else about the earlier claims.
+
+A tick is shown only when the review is complete and current. A claim that has not been reviewed, or has changed since, is never shown as checked.
+
+<Note>
+  Claim review is a safety net, not a guarantee. A payer can still reject a claim for its own reasons; the payer's report on the claim says what it found.
+</Note>
+
+## Plans
+
+Claim review is part of Starter and above. On the Free plan the card explains this and Submit works as before. A full review uses 5 agent credits on a paid plan.
+
+<AuditNote />
+<StillStuck />

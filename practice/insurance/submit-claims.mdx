@@ -1,0 +1,132 @@
+---
+title: "Send a claim and follow it"
+description: "Check a US insurance claim before it goes, send it to the payer, understand each status, and fix a claim that was rejected or denied."
+sidebarTitle: "4. Claims"
+icon: /images/icons/file-invoice-dollar.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans. Free is pay-per-use" roles="Any staff member. An owner can limit who corrects, voids and appeals" />
+
+<InsuranceRegion region="us" />
+
+This page covers one claim from a finished visit to the payer's answer. For every field and option, see [File insurance claims](/practice/money/insurance-claims).
+
+<Path steps={['Sidebar', 'Insurance']} />
+
+<TaskHeader
+  before="A completed visit, verified coverage, and a Live enrollment if the payer needs one"
+  time="5 minutes per claim"
+  after="A claim the payer has accepted for processing"
+/>
+
+## Create and send the claim
+
+<Steps>
+  <Step title="Start from the visit">
+    On **Unbilled appointments**, select **Create claim** beside the client. The form opens with a service line for every visit listed for that client and payer. Remove any visit you do not want on this claim.
+  </Step>
+  <Step title="Check who is on the claim">
+    On the first step, confirm the payer, the **Member ID**, the relationship to the subscriber, and the **Billing Provider (Box 33)**. The billing NPI must be the one you enrolled.
+  </Step>
+  <Step title="Check the diagnoses">
+    Review **Diagnosis Codes (Box 21)**. Suggested codes are only suggestions. A clinician decides.
+  </Step>
+  <Step title="Check the services">
+    On **Service Lines (Box 24)**, check the date, **CPT Code**, **Units**, **Charge ($)** and modifiers, and give every line a **Diagnosis pointer (Box 24E)**.
+  </Step>
+  <Step title="Save the draft">
+    Read the **Review & Submit** step, then select **Create Draft Claim**. Nothing has been sent yet.
+  </Step>
+  <Step title="Send it">
+    On **Claims**, open the draft's **Actions** menu and select **Submit to payer**.
+  </Step>
+</Steps>
+
+<Warning>
+  A submitted claim cannot be recalled, and each one counts against your plan's allowance or uses credits. While you are learning, avoid **Create and submit claims**, which sends without leaving you a draft to read.
+</Warning>
+
+## Before you send: a one-minute check
+
+- The billing NPI on the claim is the NPI on the **Live** enrollment.
+- The clinician who gave the care has their own NPI on the claim.
+- The member ID matches the card.
+- The client's residential address, date of birth and gender are filled in.
+- The payer was active for this client on the date of the visit.
+- An approval number is on the claim if the payer asked for prior authorization.
+
+## Follow the claim
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| **Draft** | Not sent | Finish it and submit |
+| **Submitted** | Sent, with no answer yet | Wait two to three days |
+| **Accepted** | Taken in for processing. This is not a promise to pay | Wait |
+| **In Review** | The payer is deciding | Wait |
+| **Rejected** | Refused before it was processed, usually over missing or mismatched details | Select **Reopen for correction**, fix it and submit again |
+| **Denied** | Processed, and not paid | Read the reason, then correct or appeal it |
+| **Adjudicated** | The payer has decided, but the claim is not marked paid | Read the remittance |
+| **Partial** | The payer paid less than you charged | [Find out why](/practice/insurance/payments-and-adjustments) |
+| **Paid** | The payer paid | Check it against the remittance |
+
+**Check status with payer** asks the payer for an update. It counts as a paid action and does not record any payment, even when the payer's answer mentions one.
+
+## Fix a claim
+
+- **Rejected:** the payer never processed it. Use **Reopen for correction**.
+- **Accepted, In Review, Adjudicated, Denied, Partial or Paid:** the payer holds it. Open it and select **Correct this claim** to make a replacement. Sending a fresh claim instead can be refused as a duplicate.
+- **Sent by mistake:** use **Void**. It cannot be undone. While a claim is **Submitted**, wait for the payer's first answer before you void it. The claim shows **Void pending** until the payer answers. A **Paid** claim cannot be voided, so correct it instead.
+
+If your permissions have been limited, you need **Void, appeal and post insurance payments** to correct, appeal or void a claim. Reopening a rejected claim does not need it.
+
+Original Medicare often does not accept replacement claims. Ask your Medicare contractor before you correct one.
+
+## Check it worked
+
+The claim moves from **Submitted** to **Accepted**. Every visit date on the claim leaves **Unbilled appointments**.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The payer says the provider is not recognized">
+    The billing NPI on the claim is probably not the one that was enrolled. Compare the two under [Enrollments](/practice/insurance/enrollments), and wait for **Live** before you resubmit.
+  </Accordion>
+  <Accordion title="The payer says the member was not found">
+    Compare the member ID, name and date of birth with the card. If the client is not the policyholder, check the **Policyholder Information** on their [coverage](/practice/insurance/client-coverage).
+  </Accordion>
+  <Accordion title="The claim stopped because an address is missing">
+    Fill in **Residential address**, **City**, **State** and **ZIP code** on the client's **Client Info** tab. **Work address** is not used.
+  </Accordion>
+  <Accordion title="The visit is not under Unbilled appointments">
+    The list shows visits up to today for clients with insurance on file. Cancelled and no-show visits are not listed. A visit also leaves the list once a claim covers its date, even if that claim was rejected or denied, because you correct that claim instead. Two visits on the same day leave together. Voiding the claim brings them back.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long until I am paid?">
+    The payer decides. If you have heard nothing after two to three weeks, check the status, then call the payer with the claim number.
+  </Accordion>
+  <Accordion title="How long do I have to file?">
+    Each payer sets its own deadline, counted from the date of the visit. It is in your contract or the payer's provider manual. A late claim is usually not paid.
+  </Accordion>
+  <Accordion title="What is the difference between Rejected and Denied?">
+    A rejected claim was never processed, so you fix it and send it again. A denied claim was processed and refused, so you correct it with a replacement or appeal.
+  </Accordion>
+  <Accordion title="Can I hold claims while an enrollment is pending?">
+    Yes. Keep them as drafts. Watch the payer's filing deadline.
+  </Accordion>
+</AccordionGroup>
+
+Next: [read the payer's answer](/practice/insurance/remittances).
+
+<StillStuck topic="a claim" />
+
+{/* source of truth: components/clinic/insurance-management/create-claim-sheet.tsx, claims-tab.tsx, claim-detail-sheet.tsx, lib/insurance/claim-status.ts */}

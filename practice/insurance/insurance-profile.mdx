@@ -1,0 +1,110 @@
+---
+title: "Set up your insurance profile"
+description: "Enter the practice name, NPI, Tax ID and address your US insurance claims are billed under, and give each clinician their own NPI."
+sidebarTitle: "1. Insurance profile"
+icon: /images/icons/id-badge.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Owner, manager, accountant or biller, or anyone given Set up insurance" />
+
+<InsuranceRegion region="us" />
+
+Your insurance profile says who is billing. Every claim, eligibility check and enrollment starts from it, so a wrong digit here affects all of them.
+
+<Path steps={['Sidebar', 'Settings', 'Billing', 'Insurance Settings', 'Insurance Profile Settings']} />
+
+<TaskHeader
+  before="Your NPI record, your Tax ID letter, and your billing address"
+  time="10 minutes"
+  after="Claims that carry the right name, NPI and Tax ID"
+/>
+
+## Individual or organization?
+
+Choose this first, because it decides which NPI belongs in the profile.
+
+| | Individual | Organization |
+| --- | --- | --- |
+| Who bills | One clinician, in their own name | The practice or group |
+| NPI to use | The clinician's own NPI (Type 1) | The practice's NPI (Type 2) |
+| Tax ID | The clinician's EIN or SSN | The practice's EIN |
+
+A group NPI and a clinician's NPI are two different numbers. If the practice has no NPI of its own and needs to bill as a group, get one before you go further.
+
+## Fill in the profile
+
+<Steps>
+  <Step title="Set the provider type">
+    Under **Practice information**, set **Provider type (practice default)** to **Individual** or **Organization**. The NPI field changes its label to match.
+  </Step>
+  <Step title="Enter the NPI">
+    Enter the **Organization NPI** or the **Individual NPI**. An NPI with a mistyped digit is refused.
+  </Step>
+  <Step title="Enter the Tax ID">
+    Enter **Tax ID or SSN**, then choose **EIN** or **SSN** under **Tax ID type (Box 25)**.
+  </Step>
+  <Step title="Set the default billing provider">
+    Under **Default billing provider (Box 33)**, select **Add Default Billing Profile**, or **Edit Default** to change one. Enter the **Billing provider name**, **Provider NPI (Box 33a)**, **Taxonomy code (Box 33b)** and address. If you bill as a group, use the same NPI here as in **Organization NPI**. Then select **Apply Changes**.
+  </Step>
+  <Step title="Save">
+    Select **Save Changes**. **Apply Changes** alone does not save the page. "Insurance settings saved" confirms it.
+  </Step>
+</Steps>
+
+## Give each clinician their own NPI
+
+When a practice bills as a group, the claim still names the clinician who gave the care. Ask each clinician to add their own **National Provider Identifier** and **Provider taxonomy code** in [their account settings](/platform/account/profile).
+
+If a clinician needs different billing details for one payer, set the default billing provider first, then select **Add Billing Profile** and choose the **Target clinician** and **Target payer**. See [Insurance settings](/practice/settings/insurance) for how a claim chooses between profiles, and [Boxes 31, 32 and 33](/practice/money/insurance-boxes-31-32-33) for what each box means.
+
+## Check it worked
+
+- The name, NPI and address match the [NPI Registry](https://npiregistry.cms.hhs.gov).
+- If you bill as a group, **Provider type (practice default)** is **Organization**, and **Organization NPI** and **Provider NPI (Box 33a)** hold the same number.
+- Read the whole ZIP code once more. A missing digit is easy to overlook, and your enrollments start from this address.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="A banner says the Organization NPI and the Billing provider NPI are different">
+    Claims sent from the profile, and eligibility checks, use the **Organization NPI**. Decide which number bills, then make the two match.
+  </Accordion>
+  <Accordion title="An eligibility check says the provider NPI is missing">
+    Fill in the **Organization NPI** (or **Individual NPI**) under **Practice information**. The number under **Default billing provider (Box 33)** is a separate field.
+  </Accordion>
+  <Accordion title="The claim has no NPI for the clinician who saw the client">
+    The practice's NPI is never used in its place. Add the clinician's own NPI to their account settings, or add a billing profile for them.
+  </Accordion>
+  <Accordion title="I cannot see Insurance Settings">
+    You need the **Set up insurance** permission, and the workspace has to be set to **United States (US insurance claims)** under **Settings → General → Insurance**.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I am a solo clinician with a company. Which NPI do I use?">
+    Use the one your payer contracts are under. If the payer contracted with your company, bill with the company's NPI and EIN. If it contracted with you personally, use your own. Ask the payer if you are not sure.
+  </Accordion>
+  <Accordion title="Does changing the profile change claims I already sent?">
+    No. A claim keeps the details it was sent with. Open your drafts and check them before you send them.
+  </Accordion>
+  <Accordion title="Does changing the profile change my enrollments?">
+    No. An enrollment keeps the NPI it was made with. If your billing NPI changes, you need new enrollments under the new number.
+  </Accordion>
+  <Accordion title="What is a taxonomy code?">
+    A code for your specialty. It is on your NPI record. Copy it from there so it matches what payers see.
+  </Accordion>
+</AccordionGroup>
+
+Next: [record a client's coverage](/practice/insurance/client-coverage).
+
+<StillStuck topic="your insurance profile" />
+
+{/* source of truth: components/clinic/dashboard/settings/insurance-settings-view.tsx, lib/insurance/billing-npi-readiness.ts */}

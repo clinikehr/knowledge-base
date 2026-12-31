@@ -1,0 +1,115 @@
+---
+title: "Record and verify a client's insurance"
+description: "Add a client's US insurance from their card, enter the policyholder correctly, and check that the coverage is active before the visit."
+sidebarTitle: "2. Client coverage"
+icon: /images/icons/id-card.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans. Free is pay-per-use" roles="Any staff member" />
+
+<InsuranceRegion region="us" />
+
+A claim is matched to a person by a few details: the payer, the member ID, the name, the date of birth and the relationship to the policyholder. Get these right once and every later claim starts from them.
+
+<Path steps={['Sidebar', 'Clients', 'Open a client', 'Edit', 'Billing & Sources', 'Insurance Coverage']} />
+
+<TaskHeader
+  before="The payer added under Settings, and both sides of the client's card"
+  time="3 minutes"
+  after="Coverage you can bill, checked with the payer"
+/>
+
+The **Insurance Coverage** card shows when the client's billing type is **Insurance**, or when they already have coverage on file.
+
+## Add the coverage
+
+<Steps>
+  <Step title="Open the form">
+    On the **Insurance Coverage** card, select **Add Coverage**, then **Add Insurance Coverage**. If you would rather have the client type it themselves, [send them the Insurance Profile intake](/practice/money/insurance-claims#record-coverage-and-check-eligibility).
+  </Step>
+  <Step title="Choose the payer">
+    Pick the **Insurance Payer**. If it is not in the list, add it first in [Insurance settings](/practice/settings/insurance).
+  </Step>
+  <Step title="Copy the card">
+    Enter the **Member ID** exactly as printed, including any letters. Add the **Group Number** and **Group / Plan Name** if the card shows them.
+  </Step>
+  <Step title="Say who holds the policy">
+    Under **Relationship to Subscriber**, choose **Self (client is the subscriber)** if the policy is in the client's name. Otherwise choose the relationship and fill in **Policyholder Information**: name, date of birth, gender and address.
+  </Step>
+  <Step title="Add the benefits">
+    Enter the **Copay ($)**, **Coinsurance (%)** and **Deductible ($)** if you know them. They are used to estimate what to collect from the client.
+  </Step>
+  <Step title="Set the dates and priority">
+    Enter the **Effective Date**, leave **Coverage Active** on, and switch on **Primary Insurance** for the plan that pays first. Then select **Save Coverage**.
+  </Step>
+</Steps>
+
+## Complete the client's own details
+
+Claims also need details from the client's profile. On the **Client Info** tab, check:
+
+- **Residential address**, **City**, **State** (two letters) and **ZIP code**. An address typed only in **Work address** is not used on claims.
+- **Date of birth**.
+- **Gender**, as Male or Female, because payers do not accept Other on a claim.
+
+## Verify before the visit
+
+Select **Verify** on the coverage. The card then shows whether the payer reports it as active. To check many clients at once, use **Batch verify** on the **Insurance** page.
+
+Verify again at the start of a new year, when a client changes jobs, and when a payer rejects a claim over coverage. An active result means the plan was active when you checked. It does not promise that the payer will pay for a service.
+
+## When the insurance changes
+
+Do not type the new plan over the old one. Add the new coverage, then open the old one, enter its **Termination Date** and switch off **Coverage Active**.
+
+Create the claims for visits the old plan covered before you switch it off, because a new claim offers only coverage that is switched on. A claim you already made still goes out under the old plan when its **Member ID** matches and the coverage dates include every visit on the claim. If the claim cannot be sent, the message says what to fix.
+
+## Check it worked
+
+The coverage shows on the client's card with the payer, the member ID and an active result.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The coverage comes back inactive, but the client says they are insured">
+    Check the member ID, the date of birth and the payer first. One wrong character looks the same as no coverage. Then ask whether the plan changed recently.
+  </Accordion>
+  <Accordion title="The payer is not in the list">
+    Only active payers you have added appear. Add it, or activate it, in [Insurance settings](/practice/settings/insurance).
+  </Accordion>
+  <Accordion title="The coverage says it is not active until confirmed">
+    A connected app added it. Compare it with the card, then select **Confirm**. Until then you cannot bill it.
+  </Accordion>
+  <Accordion title="Verify or Discover cannot be selected">
+    Look at your plan and at whether the coverage still needs confirming. See [Plans](/platform/plans/overview).
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="The client does not have their card. What can I do?">
+    Select **Discover** to search payers for active coverage in the client's name. It can take up to two minutes, and it may find nothing even when the client is insured.
+  </Accordion>
+  <Accordion title="The client is a child on a parent's plan. Who is the subscriber?">
+    The parent. Choose **Child** as the relationship and enter the parent's details under **Policyholder Information**. The client's own details stay on their profile.
+  </Accordion>
+  <Accordion title="Several payers have almost the same name. Which one do I pick?">
+    One insurance company can run many plans, and each can have its own payer ID. Match the payer ID on the back of the card, not only the company's name.
+  </Accordion>
+  <Accordion title="Does adding insurance bill the insurer automatically?">
+    No. Nothing goes to a payer until someone creates a claim and submits it.
+  </Accordion>
+</AccordionGroup>
+
+Next: [enroll with the payer](/practice/insurance/enrollments).
+
+<StillStuck topic="a client's insurance" />
+
+{/* source of truth: components/clinic/clients-management/edit-client-sheet.tsx, insurance-details-sheet.tsx */}

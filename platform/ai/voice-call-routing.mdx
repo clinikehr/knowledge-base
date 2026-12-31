@@ -1,0 +1,53 @@
+---
+title: Route phone calls by kind
+description: "Your phone agent sorts each call into a kind, and the call routing table says which department or person handles that kind."
+icon: /images/icons/toolbox.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+
+<Availability editions={['clinic']} plans="Essential and above, like the builder itself" />
+
+A phone agent now follows the blocks you build for it. A **Classify** block sorts the call into a kind, such as business, patient care or other, and an **If / else** block can send each kind to a different **Agent** block with its own instructions. The **Call routing** table records which department and person handles each kind, so you can change that without rewriting the agent's instructions.
+
+<Path steps={['Sidebar', 'AI Agents', 'Your agent', 'Call routing']} />
+
+<TaskHeader before="A phone agent, and an owner or manager account" time="10 minutes" after="Each kind of call has a department or person named for it" />
+
+## What happens on a call
+
+- The call starts on an **Agent** block, which says the greeting. If your agent has no **Classify** block ahead of it, that is the first **Agent** block, as before.
+- If a **Classify** block comes first, the greeting comes from the **Agent** block your **If / else** "false" (other) branch leads to, because nothing has been sorted yet. With no "false" branch, the first **Agent** block you added to the agent answers.
+- The **Classify** block listens to what the caller says first, then picks one of the kinds you wrote. Only your own kinds can be picked. If the answer matches none of them, the call has no kind and follows your **If / else** "false" branch.
+- If an **If / else** block has no "false" branch, a call with no kind stays on the **Agent** block it is already on. It never takes the "true" branch instead.
+- If sorting cannot be done (the caller waits only a moment for it), the call stays where it is and tries again on the caller's next words. After a second failure it stops trying and carries on without a kind.
+- The call then continues with the **Agent** block your branches lead to.
+- The routing table is checked for that kind. If there is no route for it, or the route is off, the route for **Any other call** is used.
+- A phone agent only ever has the tools that are safe for someone who has not proved who they are, whichever branch the call takes.
+- A call only moves between your **Agent** blocks. A block that waits for a person or looks outside the call (such as **User approval**, **While**, **File search** or an **MCP** block) stops the call from moving any further: it stays on the **Agent** block it is on.
+- For now the table records which department or person a kind of call belongs to. It does not transfer the call or send anyone a notice.
+
+## Set up the routing table
+
+<Steps>
+  <Step title="Add your departments">
+    In **Call routing**, under **Departments**, select **Add department** and name each team that takes calls.
+  </Step>
+  <Step title="Add people">
+    Under **People**, select **Add person**. Choose their **Department** and, if they are on your team, their **Team member**. Someone outside your clinic can still be listed.
+  </Step>
+  <Step title="Choose who handles each kind of call">
+    Under **Who handles each kind of call**, select **Add route**, pick the **Kind of call**, then a **Department**, a **Person**, or both. The kinds you can pick are the categories in the agent's **Classify** block.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The next call uses the new routes.
+  </Step>
+</Steps>
+
+Turn **Takes calls** or **Route is on** off to pause a department, person or route without deleting it. A route can apply to every phone agent or to one agent only; one for a single agent wins over one for every agent.
+
+## Who can change it
+
+Owners and managers. Every change is recorded in your audit log, and you can include the routing table in a data export.

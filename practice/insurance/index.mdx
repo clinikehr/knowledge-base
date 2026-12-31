@@ -1,0 +1,83 @@
+---
+title: "US insurance, start to finish"
+description: "The seven stages of billing US insurance, in order: your profile, client coverage, enrollments, claims, remittances, adjustments and the client's share."
+sidebarTitle: "Start here"
+icon: /images/icons/list-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans. What is included differs by plan" roles="Setting up: owner, manager, accountant or biller, or anyone given Set up insurance. Claims: any staff member" />
+
+<InsuranceRegion region="us" />
+
+Billing insurance works when each stage is finished before the next one starts. Follow the stages in order the first time. After that, use this page to find the stage where something stopped.
+
+## The seven stages
+
+| Stage | What you do | It is finished when |
+| --- | --- | --- |
+| 1. [Insurance profile](/practice/insurance/insurance-profile) | Enter who bills: the name, NPI, Tax ID and address on every claim | The details match the payer's records exactly |
+| 2. [Client coverage](/practice/insurance/client-coverage) | Record the client's payer and member ID, then verify them | The coverage shows as active for the visit date |
+| 3. [Enrollments](/practice/insurance/enrollments) | Ask each payer to accept your claims and send your remittances | Each enrollment you need shows **Live** |
+| 4. [Claims](/practice/insurance/submit-claims) | Turn a completed visit into a claim and send it | The claim shows **Accepted** |
+| 5. [Remittances (ERA)](/practice/insurance/remittances) | Read what the payer decided | You know what was paid, reduced and left to the client |
+| 6. [Payments and adjustments](/practice/insurance/payments-and-adjustments) | Record payments that did not arrive electronically, and explain the rest | Every dollar you charged has a reason |
+| 7. [The client's share](/practice/insurance/patient-responsibility) | Collect the deductible, coinsurance or copay | The client has paid what the payer says they owe |
+
+## Decide this first: who bills?
+
+Most setup problems come from one question answered two different ways: does the **practice** bill, or does an **individual clinician** bill?
+
+- **You bill as an individual.** Use your own NPI (Type 1) everywhere.
+- **You bill as a group or practice.** Use the practice's own NPI (Type 2) and its EIN everywhere. Each clinician's own NPI appears only as the person who gave the care.
+
+The billing NPI has to be the same in three places: your insurance profile, your enrollments and your claims. If you enroll under a clinician's NPI and bill under the practice's NPI, the payer has not approved the number on your claims.
+
+<Tip>
+  Look up both numbers in the [NPI Registry](https://npiregistry.cms.hhs.gov) before you start. It shows whether an NPI belongs to a person or an organization, and the exact name and address on record.
+</Tip>
+
+## How long it takes
+
+Your profile and a client's coverage take minutes. Enrollments are decided by the payer and take days to weeks, so start them before you need to send claims. Some payers need no enrollment for claims. Many still need one before they send remittances electronically.
+
+You can see clients while you wait. Keep the claims as drafts, and ask each payer how long you have to file so you do not miss the deadline.
+
+## Where did it stop?
+
+| What you see | Go to |
+| --- | --- |
+| A banner says your claims bill under an NPI that is not enrolled | [Enrollments](/practice/insurance/enrollments) |
+| An enrollment shows **Action Required** | [Enrollments](/practice/insurance/enrollments#finish-an-enrollment-task) |
+| Coverage shows **Inactive** or **Ineligible** | [Client coverage](/practice/insurance/client-coverage) |
+| A claim shows **Rejected** or **Denied** | [Claims](/practice/insurance/submit-claims#follow-the-claim) |
+| The payer paid you, but nothing is on **Payments** | [Remittances](/practice/insurance/remittances) |
+| A claim still shows **Partial** | [Payments and adjustments](/practice/insurance/payments-and-adjustments) |
+| You do not know what to charge the client | [The client's share](/practice/insurance/patient-responsibility) |
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I send a claim before my enrollment is Live?">
+    Only if the payer does not need enrollment for claims. **View Stedi Details** on the payer tells you. When the payer does need it, wait for **Live**, or the claim is likely to be rejected.
+  </Accordion>
+  <Accordion title="Do I need an enrollment for every payer?">
+    No. It depends on the payer and on what you want to exchange with it. Claims and remittances are separate, so one payer can need neither, one or both.
+  </Accordion>
+  <Accordion title="We already bill these payers through another system. Do we start again?">
+    Your agreement with the payer does not change, but you still need the enrollments here. Before you enroll for remittances, check where they go today. Most payers send a practice's remittances to one place, so they can stop arriving in your old system once the new enrollment is live.
+  </Accordion>
+  <Accordion title="Can Ozni do the setup for me?">
+    Ozni can list what is missing and prepare changes for you to confirm. See [Set up US insurance with Ozni](/platform/ozni/set-up-us-insurance).
+  </Accordion>
+  <Accordion title="What does it cost?">
+    Your plan sets which actions are included and what each one costs after that. See [Plans](/platform/plans/overview).
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck topic="US insurance" />
+
+{/* source of truth: components/clinic/insurance-management/insurance-content.tsx, components/clinic/dashboard/settings/insurance-settings.tsx, lib/insurance/billing-npi-readiness.ts */}

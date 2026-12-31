@@ -1,0 +1,130 @@
+---
+title: "Collect the client's share"
+description: "Work out what a client owes after US insurance: deductible, coinsurance and copay, when to collect it, and what you may not bill."
+sidebarTitle: "7. The client's share"
+icon: /images/icons/wallet.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Any staff member who can record payments" />
+
+<InsuranceRegion region="us" />
+
+The client's share, or patient responsibility, is the part of the agreed price that the plan leaves to them. The payer decides the final amount, not the practice. This page shows what to collect at the visit and what to wait for.
+
+<Path steps={['Sidebar', 'Clients', 'Open a client', 'Billing']} />
+
+<TaskHeader
+  before="Verified coverage, and the remittance for the final amount"
+  time="3 minutes"
+  after="The client has paid what the payer says they owe, and no more"
+/>
+
+## The three parts
+
+| Part | What it is | Code on the remittance |
+| --- | --- | --- |
+| **Deductible** | What the client pays each year before the plan starts paying | PR-1 |
+| **Coinsurance** | A percentage of the agreed price, after the deductible | PR-2 |
+| **Copay** | A fixed amount for a visit | PR-3 |
+
+All three come out of the payer's agreed price, not your full charge.
+
+## What to collect, and when
+
+| When | Collect | Why |
+| --- | --- | --- |
+| At the visit | The copay | It is a fixed amount, usually printed on the card |
+| After the remittance | The deductible and coinsurance | Only the payer knows what is left of the deductible |
+
+You can ask for an estimate at the visit. Tell the client it is an estimate, and settle the difference once the payer answers.
+
+<Steps>
+  <Step title="Collect at the visit">
+    On the client's **Billing** tab, open the invoice's **Manage** menu. **Collect copay / deductible** shows an estimate beside its name. Select it. The amount starts at that estimate, and you can change it. If it starts at 0, for example because no copay, deductible or coinsurance is saved on the client's coverage, enter the amount yourself.
+
+    The estimate uses your full charge, not the payer's agreed price, so it can be too high. If you are not sure, collect only the copay.
+  </Step>
+  <Step title="Wait for the payer">
+    Do not charge the rest of the invoice yet. See [Remittances](/practice/insurance/remittances).
+  </Step>
+  <Step title="Find the final amount">
+    Add up the **PR** amounts on the payer's remittance. If the client has both Medicare and Medicaid, read the FAQ below before you bill them.
+  </Step>
+  <Step title="Take off what they already paid">
+    Subtract any copay or estimate you collected for that visit.
+  </Step>
+  <Step title="Collect what is left">
+    Tell the client the amount and why. When they pay, open the invoice's **Manage** menu, select **Record payment**, and change the amount beside the invoice to what they are paying.
+  </Step>
+</Steps>
+
+## A worked example
+
+You charged $200. The agreed price is $120. The client has $50 of deductible left, then pays 20% coinsurance.
+
+| Step | Sum | Client pays |
+| --- | --- | --- |
+| Deductible | The first $50 of $120 | $50 |
+| Coinsurance | 20% of the remaining $70 | $14 |
+| **Client's share** | | **$64** |
+| Payer pays | $120 − $64 | $56 |
+| You write off | $200 − $120 | $80 |
+
+If the client paid $30 at the visit, bill them $34.
+
+## Auto Pay and insured visits
+
+Auto Pay does not charge a client who has active insurance on file, or a visit that has a claim. Collect their share yourself after the payer answers. See [Auto Pay](/practice/settings/auto-pay).
+
+## Check it worked
+
+The client's payments for the visit equal the **PR** total on the remittance, and they were not billed for any **CO** amount.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The invoice still shows the full charge">
+    An invoice starts at your full charge, and an insurance payment you record by hand does not lower it. An electronic payment lowers it only when the claim was started from that invoice, and what is left still includes your write-off. Do not send it to the client as it is, and do not send a payment link for the full balance. Work out their share from the remittance and collect only that amount.
+  </Accordion>
+  <Accordion title="The estimate was different from the final amount">
+    That is common. Another practice's claim may have used up the deductible first, or the saved benefits may be out of date. The remittance is the figure to use.
+  </Accordion>
+  <Accordion title="We collected too much at the visit">
+    Refund the difference.
+  </Accordion>
+  <Accordion title="Patient Resp. shows a dash">
+    No amount was reported for that claim in ClinikEHR. Read it from the payer's own remittance.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I charge the client the difference between my price and the agreed price?">
+    Not when you are contracted with the payer. That difference is your write-off. Rules for out-of-network care depend on the plan and on federal and state law, so check before you bill it.
+  </Accordion>
+  <Accordion title="Can I waive the copay or the deductible?">
+    Not as a routine. Payer contracts usually require you to collect it, and there are laws about it, especially for Medicare. Get advice before you set a policy.
+  </Accordion>
+  <Accordion title="The client has Medicare and Medicaid. Can I bill what Medicare leaves?">
+    Often not. Some people with both may not be billed Medicare's deductible, coinsurance or copay, even when the remittance marks it **PR**. Check their Medicaid status first.
+  </Accordion>
+  <Accordion title="The claim was denied. Does the client owe the full amount?">
+    Not automatically. Look at the group code. A denial marked **CO** cannot be billed to the client. If the claim can be corrected or appealed, do that first.
+  </Accordion>
+  <Accordion title="The client has a second plan. Who pays first?">
+    The primary plan. Wait for its remittance before you work out what the client owes, because the second plan may cover part of it.
+  </Accordion>
+</AccordionGroup>
+
+Back to [US insurance, start to finish](/practice/insurance/index).
+
+<StillStuck topic="what a client owes" />
+
+{/* source of truth: components/clinic/clients-management/client-billing-tab.tsx (Collect copay / deductible), lib/insurance/carc.ts, practice/settings/auto-pay. Re-check with the insurance payment posting release. */}

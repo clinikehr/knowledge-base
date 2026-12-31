@@ -1,0 +1,79 @@
+---
+title: Phone assistant notices, CRM leads and referrals
+description: "Choose who your phone assistant tells about a lead, a facility referral or an insurance request, and which CRM tags it may use."
+icon: /images/icons/bot.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Essential and above, like the builder itself" />
+
+When your phone assistant takes a call about someone who is not a patient, such as a business inquiry, a care facility with a referral, or a caller who wants their insurance checked, it can save the caller as a contact, open one follow-up task and tell the right person on your team. This is off for every assistant until you turn it on (see below). You decide who the person is, and which tags the assistant may use.
+
+<Path steps={['Sidebar', 'AI Agents', 'Phone assistant notices and tags']} />
+
+<TaskHeader before="An owner or manager account" time="5 minutes" after="Each kind of notice goes to a person you chose, and the assistant tags contacts only with your list" />
+
+## Choose who is told
+
+1. Select **Add a recipient**.
+2. Choose **What the notice is about**, for example **Executive callback**, **Technology or partnership**, **Facility referral**, **Insurance check**, **Urgent** or **Priority lead**.
+3. Choose the **Team member** from your team. You pick a person from the list; you never type an address or number.
+4. Give the recipient the **Name the assistant uses** (for example "Technology"), and optionally a **Department**.
+5. Tick **How to reach them**: **In the app**, **Email**, **Text message**, or any mix.
+6. Select **Save recipient**.
+
+- A notice never contains a caller's name, number or question. Email and text messages only say the assistant has something for that person and link to the CRM. The person's own details stay in the contact.
+- A text message uses your clinic's texting credits. It goes only to a team member who has confirmed their own mobile number for texts, so a person without a confirmed mobile gets no text. Email follows each person's own email settings and your clinic's notification settings. If your clinic has switched off notices from AI agents, nothing is sent and the assistant says it did not notify anyone.
+- The assistant can only choose among the recipients you list. If none is set for a kind of notice, it is shown to the whole team in the app, as before.
+- Use **Remove** on a recipient to stop their notices.
+
+## Approved CRM tags
+
+Under **Approved CRM tags**, type a tag and select **Add tag**. The assistant tags a new contact only with tags on this list, plus the two it adds itself to every inbound phone call: **AI-Receptionist** and **Inbound-Phone**. Any other tag is refused and the assistant is told which ones, so it never says it added a tag it did not.
+
+The list holds up to 200 tags. Tags can sit under group headings, which only help you read a long list; the assistant ignores them.
+
+### Import a list of tags
+
+1. Select **Import tags**.
+2. Paste your list, or upload a text or CSV file. Write a group heading on its own line, then each tag on a line starting with a dash. Or use one line per tag as `group, tag`, with an optional third column of `yes` to mark it priority. Add **(priority)** after a tag to mark it priority.
+3. Select **Preview**. Each line shows whether it will be added or why it is left out: a tag already on your list, a name with characters that are not allowed, or a list that is full.
+4. Select **Add** to confirm. Nothing is saved before this step.
+
+Importing uses the same checks as adding one tag. Tags can contain letters, numbers, spaces and - _ / &, up to 40 characters.
+
+### Priority tags
+
+Select **Priority** beside a tag to mark it as a priority tag (select **Unmark** to undo it). When your phone assistant puts a priority tag on a caller during a phone call, it does two things at once:
+
+- It sends an immediate notice to the people you list for **Priority lead** under **Choose who is told** (or shows it to the whole team in the app if you list nobody). The notice is a fixed sentence: it does not name the tag.
+- It creates a high-priority task in the CRM for the person you list for **Priority lead**, to call back before other follow-ups. The task names the tag you chose.
+
+Neither carries what the caller said. It happens only for your phone assistant's calls, not for a tag a team member adds, and not for website chat. For a new caller, a tag their contact already has does not send it again. If the caller is already one of your contacts, their record is not changed; your team gets the notice and a separate task once per call.
+
+## Turn the phone tools on for an assistant
+
+The assistant can file a call in your CRM only after you turn this on for that assistant. It is off for every assistant until you do.
+
+1. Go to **AI Agents** and open the phone assistant in the builder. It is the agent whose start block uses the trigger **Inbound phone call (voice)**. It does not need a public chat page.
+2. In the top bar, select **Phone settings**.
+3. Find **Let this phone assistant file calls in the CRM** and switch it on.
+4. Read the warning and select **Turn on**.
+
+Anyone can phone your number and the assistant cannot tell who they are, so turn this on only for an assistant you have tested. Only an owner or manager can change it, and you can switch it off again at any time.
+
+## What the assistant does on a call
+
+- **A new caller** is saved as a contact with the source **AI Receptionist - Inbound Telephone**. The contact can also hold a job title, organisation type, state or market, and a best time to call back. See [Contacts](/practice/work/contacts).
+- **A caller who is already a contact** is not changed, and the assistant says the same thing to every caller, so it never tells anyone whether the clinic knows them. Their request still reaches your team as a separate task that says it was left by the assistant and is not verified.
+- **One follow-up task** is opened for each request, assigned to the recipient you set for that kind of notice.
+- **A facility referral** records the facility, the caller's role and a general reason for the referral. The assistant does not ask for, and has nowhere to keep, a resident's name, date of birth or details. It tells the caller a coordinator will contact them and never promises the referral is accepted.
+- **An insurance check request** records the plan name only and asks your team to call back. The assistant never says a plan is covered, accepted or eligible.
+- **"Do you take my insurance?"** The assistant says you are in network only for a payer you marked **In network** under **Settings → Insurance → Payers → Network status** (US insurance). For any other payer it says your team will confirm, and it files the insurance check request when the phone tools are on. See [Insurance settings](/practice/settings/insurance#network-status--what-your-phone-assistant-may-say).
+- **Closed days.** On a holiday or other closed day you set under **Settings → General → Holidays and closed days**, the assistant offers no live transfer and takes a call-back request instead. See [General settings](/practice/settings/general#holidays-and-closed-days).
+
+<StillStuck />

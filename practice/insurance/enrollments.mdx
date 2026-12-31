@@ -1,0 +1,136 @@
+---
+title: "Enroll with a payer"
+description: "Enroll your practice with US payers for claims and remittances, finish the tasks a payer asks for, and know when you can start sending claims."
+sidebarTitle: "3. Enrollments"
+icon: /images/icons/clipboard-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Owner, manager, accountant or biller, or anyone given Set up insurance" />
+
+<InsuranceRegion region="us" />
+
+An enrollment is a payer's permission for one NPI to do one thing electronically, such as send claims or receive remittances. This page takes you from a new enrollment to **Live**.
+
+<Path steps={['Sidebar', 'Settings', 'Billing', 'Insurance Settings', 'Provider Enrollment']} />
+
+<TaskHeader
+  before="A finished insurance profile, and the payer added under Payers"
+  time="5 minutes to send, then days to weeks for the payer"
+  after="A payer that accepts your claims and sends your remittances"
+/>
+
+## Three rules that save weeks
+
+1. **Enroll the NPI you bill under.** If the practice bills, enroll the practice, not one of its clinicians.
+2. **Claims and remittances are separate.** For one payer you often need two enrollments: **Professional Claims (837P)** and **ERA / Claim Payment (835)**.
+3. **The NPI cannot be changed after you submit.** If it is wrong, make a new enrollment under the right NPI.
+
+## Send the enrollment
+
+<Steps>
+  <Step title="Check what the payer needs">
+    On **Payers**, open the payer's menu and select **View Stedi Details**. It shows which transactions need an enrollment.
+  </Step>
+  <Step title="Register who bills">
+    On **Provider Enrollment**, select **Add Provider**. For a group, choose the organization type and enter the group's name, NPI and EIN. Add a contact email and phone number the payer can use.
+  </Step>
+  <Step title="Start an enrollment">
+    Select **New Enrollment**, then choose the provider, the payer and the **Transaction Type**. Read the NPI beside the provider's name before you go on.
+  </Step>
+  <Step title="Add the PTAN for Medicare">
+    If **PTAN (Medicare)** appears, enter the Medicare number that belongs to the NPI you are enrolling. A group and each of its clinicians have different PTANs. The number is on the Medicare approval letter.
+  </Step>
+  <Step title="Send it">
+    Tick **Submit immediately for enrollment**, then select **Submit Enrollment**. Without the tick it is saved as a draft and nothing is sent.
+  </Step>
+  <Step title="Repeat for the second transaction">
+    Make the other enrollment for the same payer and provider, for example **ERA / Claim Payment (835)**.
+  </Step>
+</Steps>
+
+## What each status means
+
+| Status | What it means | Who acts |
+| --- | --- | --- |
+| **Draft** | Saved, not sent | You |
+| **Stedi Processing** | Sent, and being checked | Nobody yet. Look again in a few days |
+| **Action Required** | The payer needs something from you | You, under **Enrollment Tasks** |
+| **Provisioning** | The payer is setting it up. It is not approved yet | The payer |
+| **Live** | Ready to use | Nobody |
+| **Rejected** | Refused | You. Read the reason in **Status History** |
+| **Canceled** | Withdrawn | Nobody |
+
+Open an enrollment and select **Sync with Stedi** to get its latest status.
+
+## Finish an enrollment task
+
+Some payers, Medicare among them, make you complete steps on their own website.
+
+<Steps>
+  <Step title="Open the task">
+    Open the enrollment that shows **Action Required** and read **Enrollment Tasks**. It holds the payer's instructions and any links.
+  </Step>
+  <Step title="Do the step on the payer's website">
+    Use the same NPI and Tax ID as the enrollment. The website can be different for claims and for remittances, and you may need to register for a login first.
+  </Step>
+  <Step title="Mark it as completed">
+    Return to the enrollment and select **Mark as Completed**. If the task asks for a form, use **Upload PDF** instead.
+  </Step>
+  <Step title="Repeat for the other enrollment">
+    Two enrollments mean two tasks, even when both open the same instructions. The payer is not told until each one is marked.
+  </Step>
+</Steps>
+
+<Note>
+  Select **Mark as Completed** only after you finish the step on the payer's website. The button does not do the step for you.
+</Note>
+
+## Check it worked
+
+Each enrollment you need shows **Live** under the NPI your claims use. Check them payer by payer. Do not rely on the banner about an NPI that is not enrolled. It can clear while an enrollment is still being set up, or when only one payer is done, and it can stay when your payers need no enrollment for claims.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="I enrolled under a clinician's NPI, but the practice bills">
+    Add the practice as its own provider and make new enrollments under its NPI. The old ones can stay as they are. Hold claims to that payer until the new claims enrollment is **Live**, even if the old one goes live first.
+  </Accordion>
+  <Accordion title="I finished the payer's steps and nothing changed">
+    Check that you selected **Mark as Completed** on each enrollment, then select **Sync with Stedi**. The payer still has to process it, which takes time.
+  </Accordion>
+  <Accordion title="A detail on a submitted enrollment is wrong">
+    An NPI needs a new enrollment. For something smaller, such as a digit missing from the ZIP code, contact support with the payer's name and the correct detail.
+  </Accordion>
+  <Accordion title="I only have the clinician's PTAN">
+    Do not use it for the practice. Look for the practice's own Medicare approval letter, or ask your Medicare contractor. If the practice has never enrolled with Medicare, that comes first.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long does it take?">
+    The payer decides. Some finish in days and others take several weeks. **View Stedi Details** shows a typical timeframe when the payer publishes one.
+  </Accordion>
+  <Accordion title="Is an enrollment the same as being in network?">
+    No. Being in network is your contract with the payer. An enrollment only lets you exchange claims and remittances electronically.
+  </Accordion>
+  <Accordion title="Will the remittances for claims I was already paid on arrive once I am Live?">
+    Most likely not. Look for them on the payer's provider portal and [record those payments yourself](/practice/insurance/payments-and-adjustments).
+  </Accordion>
+  <Accordion title="Will this stop remittances going to my old billing system?">
+    It usually does. Most payers send remittances for an NPI to one place. If you still need them in the old system, wait before you submit the **ERA / Claim Payment (835)** enrollment.
+  </Accordion>
+</AccordionGroup>
+
+Next: [send your first claim](/practice/insurance/submit-claims).
+
+<StillStuck topic="an enrollment" />
+
+{/* source of truth: components/clinic/dashboard/settings/provider-enrollment-settings.tsx, lib/insurance/enrollment-task.ts, lib/insurance/billing-npi-readiness.ts */}

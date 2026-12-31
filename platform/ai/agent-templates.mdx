@@ -1,6 +1,6 @@
 ---
 title: Agent template gallery
-description: "Every one-select agent template — what it does, what starts it, and which ones run your billing follow-up on their own."
+description: "Every agent template in the Templates tab, grouped by job: what starts it, what it does, who it suits and what it needs, with the premium template sets."
 icon: /images/icons/bot.svg
 ---
 
@@ -8,15 +8,64 @@ import { Availability } from '/snippets/availability.mdx';
 import { Path } from '/snippets/path.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 
-<Availability editions={['clinic']} plans="Essential and above" />
+<Availability editions={['clinic']} plans="Every plan can install a template · premium sets need an add-on" />
 
-Every template lands on the canvas fully wired — trigger, steps, safety playbooks and, for many, a starter test suite — and you edit from there. Nothing runs until you [deploy it](/platform/ai/agents), and anything that charges pauses for **human approval** unless you deliberately remove that step. A text, email, WhatsApp, message or call to a client waits for a person's approval, whatever the agent's steps are. The one exception is a reply, soon after they write in, to the person who just texted or WhatsApped the agent: see [Approve a message to a client](/platform/team/team-chat-ai-agents#approve-a-message-to-a-client).
+The **Templates** tab lists every ready-made agent, and this page lists the same templates by job, so you can find the one that fits before you open the app. Every template lands on the canvas fully wired (trigger, steps, safety playbooks and, for many, a starter test suite) and you edit it from there. Nothing runs until you [deploy it](/platform/ai/agents), and anything that charges pauses for **human approval** unless you deliberately remove that step. A text, email, WhatsApp, message or call to a client waits for a person's approval, whatever the agent's steps are. The one exception is a reply, soon after they write in, to the person who just texted or WhatsApped the agent: see [Approve a message to a client](/platform/team/team-chat-ai-agents#approve-a-message-to-a-client).
 
 <Path steps={['Sidebar', 'AI Agents', 'Templates']} />
 
-**Templates** is the tab next to **Agents** at the top of the AI Agents page. Use the search box, or narrow the list by **What starts it** (**Chat**, **Scheduled**, **Event**, **Webhook** or **Voice**), by **Category**, or by **Plan** (included in your plan, or a premium add-on). Select a template to see what it does, what starts it and, for a premium one, what you fill in, then press **Install** (or **Create draft** for a premium template). The Agents page keeps a short **Start from a template** strip that takes you to the same tab.
+## How to use a template
 
-A template's **trigger** tells you how it lives: **Chat** agents answer when someone talks to them, **Scheduled** ones run on their own clock, **Event** ones fire the moment something happens in your workspace, **Webhook** ones accept signed calls from outside, and **Voice** answers the phone.
+<Steps>
+  <Step title="Find it">
+    Open **Templates**, the tab next to **Agents** at the top of the AI Agents page. Use the search box, or narrow the list by **What starts it** (**Chat**, **Scheduled**, **Event**, **Webhook** or **Voice**), by **Category** or by **Plan** (**Included in plans** or **Premium add-ons**). Each card shows its trigger and category under the description.
+  </Step>
+  <Step title="Read the panel">
+    Select a card to see **What it does**, **What starts it** and, for a premium template, **What you fill in**. A card marked **Add-on** belongs to a premium set.
+  </Step>
+  <Step title="Install it">
+    Select **Install**. A premium template says **Create draft** instead. You land on the canvas with the template wired up, as a draft. Nothing is live and nothing is sent.
+  </Step>
+  <Step title="Make it yours">
+    Read the steps and the instructions each **Agent** step carries, and change the wording, the services and the rules to fit your clinic. Add your own material under [knowledge and tools](/platform/ai/agent-tools) where the template reads from it.
+  </Step>
+  <Step title="Test it with Preview">
+    Select **Preview** in the top bar and talk to the agent in a sandbox before anyone else can. Preview runs are real runs and spend [agent credits](/platform/ai/credits). Use **Evals** to check it still answers well after a change.
+  </Step>
+  <Step title="Publish it">
+    Select **Deploy**. A template that talks to the public, such as the **Front desk assistant (public)**, is also [published as a public page](/platform/ai/publishing-agents). Your plan limits how many agents can be live at once (Free 1, Starter 5, Essential and Team unlimited); drafts are always unlimited.
+  </Step>
+</Steps>
+
+The **Agents** page keeps a short **Start from a template** strip that takes you to the same tab.
+
+A template's **trigger** tells you how it lives: **Chat** agents answer when someone talks to them, **Scheduled** ones run on their own clock, **Event** ones fire the moment something happens in your workspace, **Webhook** ones accept signed calls from outside, and **Voice** answers the phone. A template that starts from a text message shows under **Chat** in the tab, and is called a text-message template on this page.
+
+<Note>
+  **Text and phone agents never treat the person as a patient they know.** Someone who texts or calls your clinic is not identified, so a text or phone agent books new visits, answers questions about your clinic and takes a message for your team. It never lists visits, reads out a balance or looks up a contact for the person. It changes, cancels or confirms a visit only in the conversation where it booked that visit, with the booking reference it gave, and a phone line that has checked who is calling can read only that caller's own details. This holds whatever steps you add. See [Build an AI agent](/platform/ai/agents#choose-what-starts-it).
+</Note>
+
+## Which template should I start with?
+
+| If you want to... | Start with |
+| --- | --- |
+| Answer the questions people ask your front desk, on your website | **Front desk assistant (public)** |
+| Take bookings by text message | **Inbound SMS booking** |
+| Answer the phone and book new visits | **Voice receptionist** |
+| Sort every incoming text into scheduling, billing or clinical and pass it on safely | **Inbound triage & routing** |
+| Cut no-shows and fill the gaps they leave | **Appointment reminder**, then **No-show recovery** and **Cancellation slot recovery** |
+| Bring lapsed patients back | **Recare: invite patients who are due back** |
+| See the money sitting still, without touching it | **Unpaid balances digest** (it changes nothing), then the two payment recovery agents |
+| Chase unfiled or denied insurance claims (US) | **Unbilled insurance worklist**, **Claim status follow-up** and **Claim denial handler** |
+| Get intake paperwork signed before the visit | **Service-based intake documents**, then **Outstanding-document chaser** |
+| Capture leads from your website | **Web form to CRM lead (webhook)** or **CRM lead capture**, then **CRM new-lead auto-response** |
+| Keep the inbox under control | **Inbox triage** |
+| Get feedback after visits and act on a low score | **Post-visit survey**, then **Post-visit survey: follow up a low score** |
+| Support people in recovery or peer support | The three [Recovery templates](/platform/ai/recovery-templates) |
+| Run a specialised practice (weight loss, dental, concierge, behavioral health, IV wellness, home visits, chronic care) | The matching [premium template set](#premium-vertical-templates-an-add-on-for-each) |
+| Something not listed | **AI Virtual Assistant**, or build your own on the canvas: [Build an AI agent](/platform/ai/agents) |
+
+**A sensible order for your first month:** deploy the agents that only read and report first (the digest, the worklists), then the ones that only react to an event, and bring in the ones that talk to clients or move money last, once your team is used to approving what they draft.
 
 ## How templates tell your team
 
@@ -29,92 +78,117 @@ If somebody who is not yet a patient texts, calls or writes in, the task has no 
 
 Agents you installed before this change keep the instructions they were installed with. To pick up the new wording, install the template again, or edit the agent's steps to match.
 
-## Billing & payments
 
-The set most practices deploy first: money follow-up that happens every day whether anyone remembers or not.
+## The complete list
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **Billing assistant** | Chat | Looks up what a patient owes across invoices and appointment balances, presents it for staff approval, then collects — recording a payment or charging a saved card. It summarises balances; it never collects without a human's yes. |
-| **Unpaid balances digest** | Scheduled | Compiles the clinic's outstanding balances daily — unpaid invoices and balances collectible on a saved card — flags which are auto-collectible, tells staff how many need attention, and opens a follow-up task on the record of each of the biggest or oldest. |
-| **Membership payment recovery** | Event | The moment a membership charge fails, emails the member a clear heads-up with the retry date and flags staff — before the plan lapses. |
-| **Payment failure recovery (any source)** | Event | One agent for every failed payment — auto-pay, membership dues, storefront or booking checkout. Drafts the email to the patient where there is one, for a person to approve before it goes, and flags staff where there is not. |
+Forty included templates, grouped the way the **Category** filter groups them, then the three Recovery templates and the premium sets. "Needs" names only what the template requires beyond your plan. Every template can be installed on any plan; what you can run is limited by the number of live agents your plan allows, and a template that uses a feature (texting, a phone line, insurance, the webhook) needs that feature switched on.
 
-**How to use them well:** deploy the **digest** first — it changes nothing and shows you the money sitting still. Add the two **recovery** agents next; they only ever react to failures. Bring in the **assistant** last, once your team is used to approving its drafts — it is the only one of the four that can move money, and it always asks first.
+### Front desk and booking
 
-## US insurance & claims
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **Front desk assistant (public)** | Chat | Answers visitor questions (hours, location, insurance, providers, services, plans, prices) and helps them book or join the waitlist. It holds no patient data, so it can be [published as a public page](/platform/ai/publishing-agents). | Any clinic with a website or a booking link | Public pages need Essential and above |
+| **Appointment reminder** | Chat | Finds upcoming appointments and drafts friendly, consent-aware reminders for a person to approve. | Clinics cutting no-shows | Nothing extra |
+| **Customer service** | Chat | Classifies each request, routes scheduling questions to the scheduling steps and answers the rest. Billing questions are explained in general terms and passed to your team; it never promises a refund. | A small team answering mixed questions | Nothing extra |
+| **Inbound triage & routing** | Text message | Classifies an inbound text (scheduling, billing, clinical or other) and routes each safely. A text is not identified, so it books new visits and answers questions about your clinic, and passes everything else about a visit, a bill or a clinical question to your team as a message. Clinical messages escalate to a person and get no advice. | Clinics that receive many texts | A text number for your clinic |
+| **Inbound SMS booking** | Text message | Patients text to book a new appointment or ask about your clinic; the agent books end-to-end and texts back a real confirmation. It never lists or reads out existing visits or what someone owes: it changes, cancels or confirms only a visit it just booked in that conversation, and takes a message for your team about anything else. | Clinics whose patients prefer to text | A text number for your clinic |
+| **Voice receptionist** | Phone call | Answers the phone, books new appointments and answers questions about your clinic by voice. For changes to an existing visit, billing questions and anything clinical it takes a message and alerts your team. | Clinics that miss calls | A voice line; calls use your voice AI minutes |
+| **Cancellation slot recovery** | Event: **Appointment cancelled** | Confirms the slot really is still free, then hands the front desk a task naming the exact date, time and service. It never messages patients: it cannot see who is waiting, and the front desk can. | Busy schedules with a waitlist | Nothing extra |
+| **No-show recovery** | Event: **Appointment no-show** | Drafts a warm same-day note with two or three real alternative times, for a person to approve. It checks first whether the patient has already rebooked, and says nothing if they have. A repeat pattern is flagged to staff only, never to the patient. | Clinics with no-show losses | Nothing extra |
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **Insurance & claims assistant** | Chat | Prepares a draft CMS-1500 claim from a patient's diagnoses and services, presents it for approval, then submits it. Never submits without approval. |
-| **Unbilled insurance worklist** | Scheduled | Finds appointments for insured patients that never became claims, tells staff how many are waiting, and opens a task on each patient's record to file them. |
-| **Claim status follow-up** | Scheduled | Checks each submitted claim's status with the payer, tells staff how many came back denied or rejected, and opens a task on each of those patients' records. |
-| **Claim denial handler** | Event | The moment a claim comes back denied, alerts staff that a billing question needs a person and opens a task on the patient's record. Neither the alert nor the task carries the claim number, payer or reason — open the patient's claims for those. |
-| **Insurance eligibility verification** | Scheduled | Batch-verifies active coverages against payers, tells staff how many came back inactive, and opens a task on each of those patients' records to re-verify. |
+### CRM and leads
 
-These spend [insurance credits](/platform/plans/overview#insurance--billing-credits-by-plan) for the checks and claims they run, exactly as if a person had run them.
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **CRM lead capture** | Chat | Turns an inbound message into a qualified CRM contact. | Marketing and front desk | Nothing extra |
+| **CRM new-lead auto-response** | Event: **New CRM contact / lead** | Sends a branded welcome, creates a follow-up task and alerts the owner. | Clinics that want every lead answered fast | Nothing extra |
+| **CRM lead nurture** | Schedule: every day | Finds leads gone quiet and sends a gentle, consent-aware nurture email plus a follow-up task. | Clinics with a lead list that goes cold | Nothing extra |
+| **CRM convert to patient** | Chat | Reviews a qualified lead, gets staff approval, then converts them into a clinical patient. This is a gated crossing from marketing contact to patient record. | Front desk converting enquiries | Nothing extra |
+| **CRM win-back campaign** | Chat | Drafts a re-engagement email campaign for lapsed leads; a manager reviews and sends it. | Clinics reactivating old enquiries | Nothing extra |
+| **CRM pipeline hygiene** | Schedule: every day | Tags and notes stale leads, moves the clearly dead to lost and tasks the team on the promising ones. It sends nothing outbound. | Anyone whose pipeline has grown untidy | Nothing extra |
 
-## Front office & assistants
+### Billing and insurance
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **AI Virtual Assistant** | Chat | Day-to-day clinic ops — scheduling, CRM and comms — with tools and human approval for sends. |
-| **Front desk assistant (public)** | Chat, public | Answers visitor questions — hours, location, insurance, providers, services, prices — and helps them book or join the waitlist. De-identified with safe tools, so it can be [published as a public page](/platform/ai/publishing-agents). |
-| **Customer service** | Chat | Classifies each request, routes scheduling to the scheduling tool and answers the rest — escalating billing per its playbook, never promising refunds. |
-| **Inbound triage & routing** | Chat | Classifies an inbound patient message (scheduling / billing / clinical / other) and routes each safely — clinical messages escalate to humans and get no advice. |
-| **Inbound SMS booking** | Chat (SMS) | Patients text to book, reschedule, cancel or confirm; the agent uses the scheduling tools end-to-end and answers the person who just texted straight away, on the same channel. Any other message it drafts, such as a confirmation sent later or to someone else, waits for a person's approval. |
-| **Voice receptionist** | Voice | Answers the phone and books, reschedules or confirms by voice — taking a message and alerting staff for anything clinical. |
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **Billing assistant** | Chat | Looks up what a patient owes across invoices and appointment balances, presents it for staff approval, then collects: recording a payment, charging a saved card or logging a standalone payment. Money moves only after a person says yes. | Billing staff | Payments set up |
+| **Unpaid balances digest** | Schedule: every day | Compiles the clinic's outstanding balances (unpaid invoices and balances collectible on a saved card), flags which are auto-collectible, tells staff how many need attention and opens a follow-up task on the records of the biggest or oldest. It never charges or messages anyone. | Everyone; the safest first agent | Nothing extra |
+| **Membership payment recovery** | Event: **Membership payment failed** | The moment a membership charge fails, drafts an email to the member with the retry date, for a person to approve, and flags staff before the plan lapses. | Clinics with memberships | Memberships |
+| **Payment failure recovery (any source)** | Event: **Payment failed (any source)** | One agent for every failed payment: auto-pay, membership dues, storefront or booking checkout. Drafts the email to the patient where there is one, for a person to approve, and flags staff where there is not. | Any clinic taking card payments | Payments set up |
+| **Insurance & claims assistant** | Chat | US insurance billing: prepares a draft CMS-1500 claim from a patient's diagnoses and services, presents it for approval, then submits it. It can also email a superbill or statement. Nothing is filed until a person approves. | US billing staff | US insurance; uses [insurance credits](/platform/plans/overview#insurance--billing-credits-by-plan) |
+| **Unbilled insurance worklist** | Schedule: every week | Finds appointments for insured patients that never became claims, tells staff how many are waiting and opens a task on each patient's record to file them. It drafts nothing and messages no one. | US clinics | US insurance |
+| **Claim status follow-up** | Schedule: every week | Checks each submitted claim's status with the payer, tells staff how many came back denied or rejected and opens a task on each of those patients' records. | US clinics | US insurance; uses insurance credits |
+| **Claim denial handler** | Event: **Claim denied / rejected** | The moment a claim comes back denied, alerts staff that a billing question needs a person and opens a task on the patient's record. Neither the alert nor the task carries the claim number, payer or reason: open the patient's claims for those. | US clinics | US insurance |
+| **Insurance eligibility verification** | Schedule: every week | Batch-verifies active coverages against payers, tells staff how many came back inactive or errored and opens a task on each of those patients' records to re-verify. | US clinics | US insurance; uses insurance credits |
 
-## CRM & growth
+### Documents and forms
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **CRM lead capture** | Chat | Turns an inbound message into a qualified CRM contact. |
-| **CRM new-lead auto-response** | Event | Sends a branded welcome, creates a follow-up task, alerts the owner. |
-| **CRM lead nurture** | Scheduled | Finds leads gone quiet and sends a gentle, consent-aware nurture email plus a follow-up task. |
-| **CRM convert to patient** | Chat | Reviews a qualified lead, gets staff approval, then converts them into a clinical patient — a gated crossing of the PHI boundary. |
-| **CRM win-back campaign** | Chat | Drafts a re-engagement campaign for lapsed leads; a manager reviews and sends. |
-| **CRM pipeline hygiene** | Scheduled | Tags and notes stale leads, moves the clearly dead to lost, tasks the team on the promising — no outbound at all. |
-| **Web form → CRM lead (webhook)** | Webhook | Point any website form or Zapier at your signed webhook endpoint; every submission becomes a contact. |
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **Service-based intake documents** | Event: **Appointment booked** | Every booking sends the intake documents that match the booked service (HIPAA and new-patient intake for an initial visit, a follow-up form for a review), skipping anything already signed. | Clinics with different forms per service | Default documents or forms set up |
+| **Outstanding-document chaser** | Schedule: every day | Nudges patients with unsigned intake or consent documents: re-sends what never arrived and tasks staff where a nudge is not enough. | Front desk chasing paperwork | Documents |
+| **Intake completed handler** | Event: **Document signed** | When a patient signs, checks what is still outstanding and, only when they are fully done, tells the front desk the chart is ready. | Clinics that prepare charts ahead | Documents |
+| **Prescreen to book or notify** | Event: **Screening form result** | When someone completes a screening form, acts on the verdict: eligible people are offered an appointment, and anyone who needs review is put in front of a person. It never tells a patient they do not qualify, because the form already did that in your own words. | Programmes with a screening form | A screening form |
+| **Post-visit survey** | Event: **Appointment completed** | After a visit is completed, sends that patient your feedback form once, to the address already on their chart. It skips anyone who has opted out. | Clinics collecting feedback | A feedback form |
+| **Post-visit survey: follow up a low score** | Event: **Form response submitted** | When a survey comes back in the bottom half of its score, opens a follow-up task on that patient so somebody calls. It does nothing for a good score, a form with no score or anyone with no chart. | Clinics that act on feedback | A scored feedback form |
+| **Research consent, then the intake pack** | Event: **Fully signed** | Sends the intake pack only once the study's consent document has been fully signed: two steps, in order, because the second is only lawful after the first. | Research and study programmes | A consent document and an intake pack |
 
-## Documents, intake & scheduling
+### Clinical follow-up
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **Appointment reminder** | Scheduled | Finds upcoming appointments and drafts friendly, consent-aware reminders. |
-| **Service-based intake documents** | Event | Every booking sends the intake documents matching the booked service — HIPAA + new-patient intake for an initial visit, a follow-up form for a review. |
-| **Outstanding-document chaser** | Scheduled | Nudges patients with unsigned documents — re-sending what never arrived, tasking staff where a nudge is not enough. |
-| **Intake completed handler** | Event | When a patient signs, checks what is still outstanding — and only when they are fully done tells the front desk the chart is ready. |
-| **External intake → triage (webhook)** | Webhook | Receives messages from any external system and routes them like the triage agent — clinical content escalates, no advice. |
-| **API appointment request (webhook)** | Webhook | Lets a partner site or automation POST an appointment request; the agent matches the service and books or tasks. |
-| **Post-visit follow-up & review request** | Scheduled | Reaches patients seen yesterday with a thank-you, general aftercare, and a feedback invitation. |
-| **Cancellation slot recovery** | Event | A cancellation becomes a fillable opening: it confirms the slot really is still free, then hands the front desk a task naming the exact date, time and service. It never messages patients — it cannot see who is waiting, and the front desk can. |
-| **No-show recovery** | Event | Drafts a warm same-day note with two or three real alternative times, for a person on your team to approve before it is sent. It checks first whether the patient has already rebooked, and says nothing if they have. A repeat pattern is flagged to staff only, never to the patient. |
-| **Recare — invite patients who are due back** | Scheduled | Finds patients due for a routine return, skips anyone already booked, and invites the rest with real appointment times. Describes the visit in general terms only. |
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **Patient / client summary** | Chat | Summarises patient context into a draft for a clinician to review. Nothing is filed automatically. | Clinicians preparing for a visit | Nothing extra |
+| **Critical radiology escalation** | Event: **Radiology report ready** | A report with critical findings alerts the clinical team immediately and opens a high-priority task on the patient's record; routine reports pass through silently. The alert never restates a finding: the clinician opens the report. | Clinics with imaging | Radiology |
+| **Post-visit follow-up & review request** | Schedule: every day | Reaches patients seen yesterday with a thank-you, general aftercare and an invitation to leave feedback. | Clinics building reviews | Nothing extra |
+| **Recare: invite patients who are due back** | Schedule: every day | Finds patients due for a routine return, skips anyone already booked and invites the rest with real appointment times. It describes the visit in general terms only. | Dental, primary care and any recurring care | Nothing extra |
 
-## Clinical & operations safety nets
+### Operations and inbox
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **Patient / client summary** | Chat | Summarises patient context into a clinician-reviewed draft — BAA-covered model, human approval, never auto-filed. |
-| **Critical radiology escalation** | Event | A report with critical findings alerts the clinical team immediately and opens a high-priority task on the patient's record; routine reports pass through silently. The alert never restates a finding — the clinician opens the report. |
-| **Inventory alert responder** | Event | Critical and expiry stock alerts get an owner and a task; routine low-stock batches into a note instead of pinging anyone. |
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **AI Virtual Assistant** | Chat | Day-to-day clinic work (scheduling, CRM and messages) with human approval for anything sent. | Owners who want one general helper | Nothing extra |
+| **Inbox triage** | Event: **Mail received** | The moment mail lands in the Inbox, reads the conversation, files it with your own labels, raises **Important** on anything that needs a person today and leaves a draft reply in **Drafts** for the front desk. It never sends, never moves a message and writes no reply to anything clinical. | Clinics with a busy shared inbox | Mail set up |
+| **Inventory alert responder** | Event: **Inventory alert raised** | Critical and expiry stock alerts get an owner and a task; routine low-stock alerts are batched into a note instead of pinging anyone. | Clinics and pharmacies tracking stock | Inventory |
+| **Web form to CRM lead (webhook)** | Webhook | Point any website form or Zapier at your signed webhook endpoint; every submission becomes a contact, gets a branded welcome, alerts the team and opens a follow-up task. | Clinics with a website form | Essential and above, with the webhook switched on |
+| **External intake to triage (webhook)** | Webhook | Receives a message from any outside system (a website chat, a partner referral, a custom form) and routes it as scheduling, billing, clinical or other into the right queue, with a task and a staff alert. Clinical content escalates, with no advice. | Clinics with outside intake channels | Essential and above, with the webhook switched on |
+| **API appointment request (webhook)** | Webhook | Lets a partner site, a booking widget or an automation send an appointment request; the agent matches the service, checks real availability and books it, or opens a task if it cannot. | Clinics with partner or custom booking | Essential and above, with the webhook switched on |
 
-## Mail
+**How to use the money agents well:** deploy the **digest** first, because it changes nothing and shows you the money sitting still. Add the two **recovery** agents next, since they only react to failures. Bring in the **Billing assistant** last, once your team is used to approving drafts: it is the only one that can move money, and it always asks first. The insurance templates spend [insurance credits](/platform/plans/overview#insurance--billing-credits-by-plan) for the checks and claims they run, exactly as if a person had run them.
 
-| Template | Trigger | What it does |
-| --- | --- | --- |
-| **Inbox triage** | Event | The moment mail lands in the Inbox, it reads the conversation, files it with your own labels, raises **Important** on anything that needs a person today, and leaves a draft reply in **Drafts** for the front desk. It never sends, never moves a message, and writes no reply to anything clinical. |
+**How to use Inbox triage well:** create the labels you actually file by first, because it uses yours and will not invent one. Give it a week of reading its drafts before you trust them; a draft it wrote is marked **AI-assisted** in the conversation. See [Read your mail](/practice/work/mail).
 
-**How to use it well:** create the labels you actually file by first — it uses yours and will not invent one. Give it a week of reading its drafts before you trust them; a draft it wrote is marked **AI-assisted** in the conversation, so you can always tell. See [Read your mail](/practice/work/mail).
+### Recovery and peer support
 
-## Recovery and peer support
+Three included templates, all starting from **Chat**, for recovery and peer-support programmes. They are supportive and non-clinical, and they run in sensitive mode. Details, limits and set-up steps are on [Recovery templates](/platform/ai/recovery-templates).
 
-Three included templates for recovery and peer-support programmes: **Recovery coach (alumni)**, **Peer support check-in** and **Aftercare resources finder**. They are supportive and non-clinical, and they run in sensitive mode. See [Recovery templates](/platform/ai/recovery-templates).
+| Template | Starts with | What it does | Suits | Needs |
+| --- | --- | --- | --- | --- |
+| **Recovery coach (alumni)** | Chat | A supportive, non-clinical check-in for programme alumni: encouragement, pointers to your programme's own resources and a way to ask for a person. | Recovery programmes | A public page needs Essential and above; sensitive mode |
+| **Peer support check-in** | Chat | A gentle check-in that listens, reflects back what it heard and suggests one small next step from your programme, asking for a person when someone needs more. | Peer-support and mental-health programmes | A public page needs Essential and above; sensitive mode |
+| **Aftercare resources finder** | Chat | Answers "where can I find support?" only from the files you give it, names the source for every resource and gives a link only when your file contains one. | Recovery programmes | A public page needs Essential and above; sensitive mode |
+
+{/* Coming soon: a template that is still being built is not listed here. When it is published, add its row under the matching category above (or in the premium table below) and, if it is a new premium set, a section and a page link. Do not add it earlier. */}
 
 ## Premium vertical templates (an add-on for each)
 
-Some templates are built for one kind of practice: weight loss and GLP-1, dental, concierge and direct primary care, behavioral health, IV hydration and wellness, home visits and mobile care, and chronic care and remote monitoring. Each is its own add-on, marked **Add-on** on its card. The general builder and the templates above stay in every plan.
+Some templates are built for one kind of practice. Each set is its own add-on, marked **Add-on** on its card, and has its own page. The general builder and every template above stay in every plan.
+
+| Premium set | Templates in the set | Add-on (monthly price) | Page |
+| --- | --- | --- | --- |
+| **Weight loss and GLP-1** | **Weight loss and GLP-1: the dosing-week companion** (Chat, signed-in patients) | **Weight loss and GLP-1 agent template**, $99 a month | [Weight loss and GLP-1](/platform/ai/templates-weight-loss) |
+| **Dental** | **Dental: recall, treatment-plan follow-up and after-hours triage** (Chat) and **Dental: the phone line** (Phone call) | **Dental agent template**, $99 a month | [Dental](/platform/ai/templates-dental) |
+| **Concierge and direct primary care** | **Concierge and direct primary care: the member line** (Chat, signed-in members) and **Concierge and direct primary care: the member phone line** (Phone call) | **Concierge and direct primary care agent template**, $99 a month | [Concierge](/platform/ai/templates-concierge) |
+| **Behavioral health** | **Behavioral health: intake and availability** (Chat, sensitive mode) | **Behavioral health agent template**, $99 a month | [Behavioral health](/platform/ai/templates-behavioral-health) |
+| **IV hydration and wellness** | **IV hydration and wellness: menu, request and clinician hand-off** (Chat) and **IV hydration and wellness: the phone line** (Phone call) | **IV hydration and wellness agent template**, $99 a month | [IV hydration and wellness](/platform/ai/templates-iv-wellness) |
+| **Home visits and mobile care** | **Home visits and mobile care: zones, slots and the pre-visit checklist** (Chat) and **Home visits: the phone line** (Phone call) | **Home visits and mobile care agent template**, $99 a month | [Home visits](/platform/ai/templates-home-visits) |
+| **Chronic care and remote monitoring** | **Chronic care and remote monitoring: the monthly check-in** (Chat, signed-in patients) | **Chronic care and remote monitoring agent template**, $99 a month | [Chronic care](/platform/ai/templates-chronic-care) |
+| **Pre-visit intake** | **Pre-visit intake** (Chat, from the patient's own intake link) | **Agentic intake add-on**, $79 a month | [Agentic intake](/practice/forms/agentic-intake) |
+
+Yearly prices and prices in naira are under **Price** below. A premium template appears in the tab once ClinikEHR has published it; until then the **Premium add-ons** filter says they are on their way.
+
+{/* Coming soon: a new premium template set, or a new template inside a set, is added to this table when it is published, and gets its own page in the AI agents navigation. */}
+
+Every premium set follows the same rules:
 
 - **Price.** Each vertical is **$99 a month** or **$990 a year** (₦128,900 a month or ₦1,289,000 a year for a clinic that bills in naira), and includes **2,500 agent credits a month**. They join your clinic's AI credits and reset each month with your plan's allowance, with no carry-over. The template's panel shows the figures for your clinic and, for an owner or manager, **Buy monthly** and **Buy yearly**. See [Buy and cancel an agent add-on](#buy-and-cancel-an-agent-add-on).
 - **You can start a draft today.** **Create draft** copies the template into a draft agent you can fill in. **Publishing** needs the add-on. If the add-on later ends, the agent pauses: its public page shows the emergency and crisis resources and your own contact line as soon as it opens, before anyone types, with the message box switched off. It answers nothing until the add-on is active again.
@@ -127,10 +201,10 @@ Some templates are built for one kind of practice: weight loss and GLP-1, dental
 - **Who.** Only an **owner** or **manager** can buy or cancel. Anyone else sees the price and **Ask an owner or manager to add it.**
 - **Buy.** Open a premium template, then select **Buy monthly** or **Buy yearly** and finish the payment on the next screen. The add-on is for the whole clinic, not for one person, and there is no free trial. It needs a paid plan, so a clinic on Free or in a trial cannot buy one yet. Switching between monthly and yearly is not offered. If you cancel, the add-on keeps running to the end of the period you paid for, and you can buy the other one once it has ended; an agent published from that template pauses in between. It is sold on the Clinic & Hospital edition.
 - **Agent credits.** Each vertical adds **2,500 agent credits a month** to your clinic's AI credits, the same pool your agents, Ozni and the AI Note Taker use. A yearly add-on adds them every month while it is active. They reset monthly and do not carry over. If the add-on ends, the credits you already have stay until the end of that month. Agentic intake adds no credits.
-- **Cancel.** Open **Settings** › **Billing and plan** and find the **Agent Studio add-ons** card, then select **Cancel add-on**. It keeps working until the end of the period you paid for, then stops and is not refunded. You cannot buy it again until it has ended. An agent published from that template then pauses, as described above. Your drafts stay.
+- **Cancel.** Open **Settings** › **Billing & Plans** › **Add-ons** and find the **Agent Studio add-ons** card, then select **Cancel add-on**. It keeps working until the end of the period you paid for, then stops and is not refunded. You cannot buy it again until it has ended. An agent published from that template then pauses, as described above. Your drafts stay.
 - **The emails you get.** The clinic owner gets an email at each step, and the clinic's own address is used when there is no owner address on file:
   - **Add-on Activated** when the purchase goes through.
-  - **Add-on Cancellation Scheduled** when an owner or manager selects **Cancel add-on**. It names the add-on and the date it stays active until, and says it will not renew.
+  - **Add-on Cancellation Scheduled** when an owner or manager selects **Cancel add-on**. It names the add-on and the date it stays active until, and says it will not renew. ePrescribe and ePrescribe PDMP send the same email when they are cancelled.
   - **Add-on Cancellation Undone** if a scheduled cancellation is undone before that date, so the add-on carries on and renews. On naira billing a cancellation cannot be undone: buy the add-on again once it has ended.
   - **Add-on Ended** when the add-on ends, at the end of the period you paid for. It does not affect your plan.
   - **Add-on Purchase Refunded** if a payment could not be turned into an add-on, for example because the clinic is not on a paid plan. It names the add-on, the amount refunded in the currency you paid in, and the reason. A card refund can take a few business days to reach your bank, and a naira refund is shown as "being refunded" until it settles.
@@ -164,7 +238,8 @@ When a template like the **Front desk assistant** is [published](/platform/ai/pu
 - [Publish a public agent](/platform/ai/publishing-agents) — links, widgets and caps
 - [Agent credits](/platform/ai/credits) — what a run costs
 - [Safety](/platform/ai/safety) — the PHI boundary every template respects
+- [Recovery templates](/platform/ai/recovery-templates) — the three included recovery and peer-support templates
 
 <StillStuck />
 
-{/* source of truth: components/clinic/agents/templates.ts (36 templates, verified 2026-09-03; alerts and tasks re-verified 2026-09-14) */}
+{/* source of truth: components/clinic/agents/templates.ts (40 included templates) + agent-template-catalogue.ts categories; the three Recovery templates and the premium sets come from the platform template list (lib/agents/vertical-content). Verified 2026-12-21; alerts and tasks re-verified 2026-09-14 */}

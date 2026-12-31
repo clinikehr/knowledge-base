@@ -1,0 +1,132 @@
+---
+title: "Payments and adjustments"
+description: "Record a US insurance payment that did not arrive electronically, and tell a write-off from an amount the client owes or a denial to challenge."
+sidebarTitle: "6. Payments and adjustments"
+icon: /images/icons/calculator.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Any staff member, unless an owner has limited their permissions. Then it needs Void, appeal and post insurance payments" />
+
+<InsuranceRegion region="us" />
+
+An adjustment is any part of your charge that the payer did not pay, with a reason. This page shows how to record a payment by hand and how to decide what each adjustment means for you.
+
+<Path steps={['Sidebar', 'Insurance', 'Add insurance payment']} />
+
+<TaskHeader
+  before="The payer's remittance, from the mail or the payer's portal"
+  time="3 minutes"
+  after="The payment recorded on the right claim"
+/>
+
+## Record a payment by hand
+
+Do this only for a payment that did not arrive electronically. Look at **Payments** first, so you do not record the same money twice.
+
+<Steps>
+  <Step title="Open the sheet">
+    On the **Insurance** page, select **Add insurance payment**.
+  </Step>
+  <Step title="Choose the claim">
+    Pick the **Claim**. Match the claim number, not only the client's name.
+  </Step>
+  <Step title="Enter what the payer paid">
+    In **Amount (USD)**, enter the money paid on this claim. Leave out the write-off and the client's share.
+  </Step>
+  <Step title="Add the details">
+    Choose the **Method**, enter the check or transfer number under **Reference / check #**, and set the **Payment date**.
+  </Step>
+  <Step title="Save">
+    Select **Record payment**. "Insurance payment recorded" confirms it.
+  </Step>
+</Steps>
+
+<Note>
+  This sheet records the amount the payer paid. It has no fields for the write-off or the client's share, so keep the remittance with your billing records. Recording the payment does not take anything off the client's invoice, so check [the client's share](/practice/insurance/patient-responsibility) before you ask them for money.
+</Note>
+
+## What the group codes mean
+
+Every adjustment starts with two letters that say who carries it.
+
+| Code | Name | Can you bill the client? |
+| --- | --- | --- |
+| **CO** | Contractual obligation | No. You write it off under your contract |
+| **PR** | Patient responsibility | Yes, with one exception: [clients who have Medicare and Medicaid](/practice/insurance/patient-responsibility#faq) |
+| **PI** | Payer initiated reduction | No |
+| **OA** | Other adjustment | Not on this code alone. Find out what it is for |
+| **CR** | Correction or reversal | No. It corrects an earlier payment |
+
+## Common reasons
+
+Read the two letters first: they say who carries the amount. The number only says why.
+
+| Reason | What it means | What to do |
+| --- | --- | --- |
+| 1 | Deductible | Bill the client |
+| 2 | Coinsurance | Bill the client |
+| 3 | Copay | Collect it, if you have not already |
+| 16 | Information is missing or wrong | Read the remark beside it, correct the claim |
+| 18 | Duplicate | Find the first claim before you do anything else |
+| 27 | Coverage had ended | Ask the client for their current insurance |
+| 29 | Filed too late | Appeal only if you can prove you filed on time |
+| 45 | Above the agreed price | Marked **CO**, write it off. Nothing to fix |
+| 50 | Not considered medically necessary | Check the diagnosis, then appeal with the record |
+| 97 | Included in another service | Usually nothing. Appeal if it should be paid separately |
+| 197 | No prior authorization | Ask the payer whether it will approve it after the fact, then correct the claim or appeal |
+
+## Is it finished, or is there more to do?
+
+- **Finished:** paid, written off and the client's share add up to the charge, and every reason is one you expect.
+- **Bill the client:** the only thing left is marked **PR**. See [The client's share](/practice/insurance/patient-responsibility).
+- **Challenge it:** the reason points to a mistake. Use **Correct this claim** if the claim was wrong, or appeal if the claim was right.
+
+## Check it worked
+
+The payment is on **Payments** with the right claim number, and the claim shows **Paid** or **Partial**.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The claim shows Partial, but the payer has paid all it will">
+    **Partial** means the payer paid less than you charged. That is normal when you have a contract, because the agreed price is lower than your charge. Read the remittance to see whether anything is still owed. Do not enter extra money to make the claim show **Paid**.
+  </Accordion>
+  <Accordion title="The claim is not in the list">
+    The list shows your most recent claims that were sent and are not finished. A draft, a rejected claim, a voided claim and a claim already marked **Paid** are not in it.
+  </Accordion>
+  <Accordion title="I recorded the wrong amount, or recorded it twice">
+    Do not add another payment to balance it. Contact support with the claim number and the correct amount.
+  </Accordion>
+  <Accordion title="I am told I do not have permission">
+    Your permissions have been limited. Ask an owner or manager to give you **Void, appeal and post insurance payments** under **Settings → Staff & Teams**. It is under **Permissions** in your **Actions** menu there.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I bill the client for a CO adjustment?">
+    No. When you are contracted with the payer, a **CO** amount is yours to write off.
+  </Accordion>
+  <Accordion title="The payer paid nothing. Is that a denial?">
+    Not always. If the whole agreed price went to the client's deductible, the payer processed the claim correctly and the client owes it. Look for **PR** with reason 1.
+  </Accordion>
+  <Accordion title="Where does an appeal go?">
+    **File an Appeal** on the claim records your appeal for tracking. Send the appeal itself to the payer in the way it asks, usually through its portal or by mail.
+  </Accordion>
+  <Accordion title="One check covers several claims. How do I record it?">
+    Record each claim separately with its own amount, and use the same check number for all of them.
+  </Accordion>
+</AccordionGroup>
+
+Next: [collect the client's share](/practice/insurance/patient-responsibility).
+
+<StillStuck topic="an insurance payment" />
+
+{/* source of truth: components/clinic/insurance-management/insurance-content.tsx, db/actions/stedi-claims.ts (recordInsurancePayment), lib/insurance/carc.ts. REWRITE with the insurance payment posting release: that release adds adjustment entry by line. */}
