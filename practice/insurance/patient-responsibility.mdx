@@ -1,7 +1,7 @@
 ---
 title: "Collect the client's share"
-description: "Work out what a client owes after US insurance: deductible, coinsurance and copay, when to collect it, and what you may not bill."
-sidebarTitle: "7. The client's share"
+description: "See what a client owes after US insurance: deductible, coinsurance and copay, when to collect it, and what the client is told while insurance has not answered."
+sidebarTitle: "9. The client's share"
 icon: /images/icons/wallet.svg
 ---
 
@@ -10,17 +10,20 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
 
 <Availability editions={['clinic']} plans="All plans" roles="Any staff member who can record payments" />
 
 <InsuranceRegion region="us" />
+
+<PostingRollout />
 
 The client's share, or patient responsibility, is the part of the agreed price that the plan leaves to them. The payer decides the final amount, not the practice. This page shows what to collect at the visit and what to wait for.
 
 <Path steps={['Sidebar', 'Clients', 'Open a client', 'Billing']} />
 
 <TaskHeader
-  before="Verified coverage, and the remittance for the final amount"
+  before="Verified coverage, and the payer's answer for the final amount"
   time="3 minutes"
   after="The client has paid what the payer says they owe, and no more"
 />
@@ -52,35 +55,68 @@ You can ask for an estimate at the visit. Tell the client it is an estimate, and
 
     - **The insurer has paid on the invoice.** The amount starts at 0, because the payer applied its own price and the estimate no longer holds. Enter the client's share from the remittance. This applies when the payment was recorded as **Insurance**; a payer's cheque recorded as another method counts as the client's.
     - **The client has already paid the estimated share.** The menu reads **Copay / deductible (estimated share already paid)**. It still opens, at 0, because the estimate can be out of date, for example when the deductible was used up since. The sheet shows what is still unpaid on the invoice.
+    - **The payer has answered and the clinic uses the new payment posting.** The amount starts at what the answer leaves the client owing on that invoice, and the sheet says so. It does not start at the estimate, even when the payer paid nothing, for example when the whole amount went to the deductible or the claim was denied.
+    - **The payer has not answered yet.** While the invoice says **Waiting for insurance**, the amount is the estimate, with the copay first, as it always was. Tell the client it is an estimate.
+    - **An insurance payment needs a person.** While the invoice says **Insurance payment to check**, no amount is suggested and the sheet says the client's share may change. Enter an amount only if you are sure of it.
     - **Earlier payments are still being read.** When the invoice already has money on it, the amount appears in a moment and you can record the payment once it does. If they cannot be read, the amount starts at 0 and the sheet says so.
   </Step>
   <Step title="Wait for the payer">
-    Do not charge the rest of the invoice yet. See [Remittances](/practice/insurance/remittances).
+    Do not charge the rest of the invoice yet. The invoice says **Waiting for insurance** until the payer has fully answered. See [Remittances](/practice/insurance/remittances).
   </Step>
-  <Step title="Find the final amount">
-    Add up the **PR** amounts on the payer's remittance. If the client has both Medicare and Medicaid, read the FAQ below before you bill them.
-  </Step>
-  <Step title="Take off what they already paid">
-    Subtract any copay or estimate you collected for that visit. **Collect copay / deductible** does this for the estimate; for the remittance amount you do it yourself.
+  <Step title="Read the final amount">
+    When the payer's answer is posted, open the claim. In the **Invoice** box, **Due** is what the client owes. It is the payer's client share less anything the client already paid, and your write-off is already taken off. If the client has both Medicare and Medicaid, read the FAQ below before you bill them.
   </Step>
   <Step title="Collect what is left">
-    Tell the client the amount and why. When they pay, open the invoice's **Manage** menu, select **Record payment**, and change the amount beside the invoice to what they are paying.
+    Tell the client the amount and why. When they pay, open the invoice's **Manage** menu, select **Record payment**, and change the amount beside the invoice to what they are paying. The invoice shows **Paid** when the client has paid **Due**, not before.
   </Step>
 </Steps>
 
 ## A worked example
 
-You charged $200. The agreed price is $120. The client has $50 of deductible left, then pays 20% coinsurance.
+The visit used in this guide: you charged $200. The agreed price is $150. The client has met the deductible and pays 20% coinsurance.
 
-| Step | Sum | Client pays |
+| Step | Sum | Amount |
 | --- | --- | --- |
-| Deductible | The first $50 of $120 | $50 |
-| Coinsurance | 20% of the remaining $70 | $14 |
-| **Client's share** | | **$64** |
-| Payer pays | $120 − $64 | $56 |
-| You write off | $200 − $120 | $80 |
+| Client's share | 20% of $150 | $30 |
+| Payer pays | $150 − $30 | $120 |
+| You write off | $200 − $150 | $50 |
 
-If the client paid $30 at the visit, bill them $34.
+On the invoice: **Charges** $200.00, **Insurance write-off** $50.00, **Total** $150.00, **Insurance paid** $120.00, **Client paid** $0.00, **Due** $30.00.
+
+If the client paid $10 at the visit, **Client paid** is $10.00 and **Due** is $20.00. Bill them $20.
+
+## A client who paid more than their share
+
+Say the client paid $50 at the desk as an estimate, and the payer's answer then leaves them $30. The invoice shows the right total and **Due** $0.00. ClinikEHR does not give the extra $20 back as credit by itself. The client's extra money waits until a person gives the credit from **Needs review**. The invoice shows **Credit waiting for approval** $20.00, and an item named **The client paid more than their share** waits in [Needs review](/practice/insurance/needs-review).
+
+The item says "The client paid more than their share after the insurance result." A person chooses:
+
+- **Give the difference as credit**: gives the difference to the client as credit on their account.
+- **Leave the invoice as it is**: closes the item. The invoice stays as it is and no credit is given. The extra money the client paid stays recorded as received.
+
+If the invoice has no client to hold credit for, the item is **Credit with no client**, and **Choose the client** fixes it. If credit that was given is spent and then has to be withdrawn, the spent part shows as due again with the item **Spent credit is due again**.
+
+## What the client is asked while insurance is open
+
+An invoice is in one of three states.
+
+| State | Where you see it | What it means |
+| --- | --- | --- |
+| Clear | No label | The payer has fully answered and nothing waits for a person |
+| **Waiting for insurance** | A label beside the invoice's status in the invoice list, in the client's **Billing** tab, and on the invoice | A claim for the visit has not been fully answered. A claim you have not sent counts for 30 days |
+| **Insurance payment to check** | The same place | An item in [Needs review](/practice/insurance/needs-review) may change what the client owes |
+
+While an invoice is in either state:
+
+- **Automatic messages that ask for money wait.** Automatic payment reminders and any other automatic follow-up that asks for money skip the invoice. Auto Pay has its own rule, described below. A skipped reminder is not counted as sent, and it goes out on a later run once the invoice is clear.
+- **Your own sending still works.** A payment link, a statement or a reminder that you send yourself goes out. Before you send, the sheet warns you: "Waiting for insurance. The client's share may change once the insurer answers. The client will be told so in this message." or "An insurance payment on this invoice needs review. The client's share may change. The client will be told so in this message."
+- **The client is told.** The message, the pay page and the statement carry one sentence. For **Waiting for insurance**: "Your insurance is still processing this visit. The amount you owe may change." For **Insurance payment to check**: "Your clinic is checking an insurance payment for this visit. The amount you owe may change." The sentence never names the insurer, a claim or an amount.
+
+When you press **Send reminders** on the **Billing Dashboard**, the sheet shows the warning once, and adds "This applies to 3 of the 8 invoices." when more than one invoice is affected. The reminders still go, and each email carries the client sentence.
+
+### What the client sees in the portal
+
+In the client portal, an appointment with money to pay shows **Pay** and the amount. Under it, the client reads the sentence above. The same sentence is at the top of the payment window. The client can still pay.
 
 ## Auto Pay and insured visits
 
@@ -88,13 +124,19 @@ Auto Pay does not charge a client who has active insurance on file, or a visit t
 
 ## Check it worked
 
-The client's payments for the visit equal the **PR** total on the remittance, and they were not billed for any **CO** amount.
+The client's payments for the visit equal the **PR** total on the remittance, **Due** reads $0.00, and they were not billed for any **CO** amount.
 
 ## Common issues
 
 <AccordionGroup>
   <Accordion title="The invoice still shows the full charge">
-    An invoice starts at your full charge, and an insurance payment you record by hand does not lower it. An electronic payment lowers it only when the claim was started from that invoice, and what is left still includes your write-off. Do not send it to the client as it is, and do not send a payment link for the full balance. Work out their share from the remittance and collect only that amount.
+    An invoice starts at your full charge and says **Waiting for insurance**. It goes down to the client's share when the payer's answer is posted, and only for a claim that was raised from that invoice. Until then, do not send a payment link for the full balance. Collect the copay, and wait for **Due** to change.
+  </Accordion>
+  <Accordion title="The invoice says Insurance payment to check">
+    An item in [Needs review](/practice/insurance/needs-review) may change what the client owes. Open the claim, settle the item, and the label goes.
+  </Accordion>
+  <Accordion title="Reminders are not going out for an invoice">
+    Automatic reminders wait while the invoice says **Waiting for insurance** or **Insurance payment to check**. They go out once the invoice is clear. You can still send one yourself.
   </Accordion>
   <Accordion title="The estimate was different from the final amount">
     That is common. Another practice's claim may have used up the deductible first, or the saved benefits may be out of date. The remittance is the figure to use.
@@ -131,4 +173,4 @@ Back to [US insurance, start to finish](/practice/insurance/index).
 
 <StillStuck topic="what a client owes" />
 
-{/* source of truth: components/clinic/clients-management/client-billing-tab.tsx (Collect copay / deductible), lib/insurance/carc.ts, practice/settings/auto-pay. Re-check with the insurance payment posting release. */}
+{/* source of truth: components/clinic/clients-management/client-billing-tab.tsx (Collect copay / deductible), components/clinic/insurance-management/us-invoice-money-panel.tsx, components/clinic/dashboard/billing/insurance-state-badge.tsx, insurance-hold-notice.tsx, lib/billing/us-insurance-collection-state.ts, Client-portal appointment-list.tsx and appointment-pay-dialog.tsx, lib/insurance/carc.ts, practice/settings/auto-pay. */}

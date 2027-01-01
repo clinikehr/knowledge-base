@@ -49,11 +49,15 @@ Three sub-tabs run along the top.
 | **Search payers you've added** | Filters the list you already have, by name, payer ID or alias | Empty |
 | **Status** filter | **All payers** / **Active only** / **Inactive only** | All payers |
 | **Sort** | **Sort: Name** or **Sort: Recent** | Name |
-| Payer row menu | **Deactivate** / **Activate**, **View Stedi Details** (coverage, transaction support, enrolment rules) and **Remove payer** | — |
+| Payer row menu | **Deactivate** / **Activate**, **View payer details** (coverage, transaction support, enrolment rules) and **Remove payer** | — |
 | Counters | **Total Payers**, **Active**, **Total Claims**, **Eligibility Checks** across all payers | 0 |
 | **Provider Enrollment** | Create an enrolment, submit the draft, sync its status, upload documents and complete outstanding tasks | Empty |
 
-Enrolments cover the transaction types a payer supports — **claim status**, **professional claims**, **eligibility** and **remittance** — and each one moves through **Draft**, **Stedi Processing**, **Action Required**, **Provisioning**, then **Live**, **Rejected** or **Canceled**.
+**An enrolment belongs to one NPI.** It is made for a provider, under that provider's NPI, and an NPI cannot be changed on an enrolment afterwards. Claims need an enrolment that is **Live** under the NPI they bill under (the one in Box 33a). If you bill as a group but enrolled under a person's NPI, the payer's enrolment does not cover your claims: enrol the group as its own provider, for claims and for payment advice. Until it is **Live**, the screens say which NPI is live and which one your claims bill under, using only the last four digits, for example: "Live under NPI ending 1234, but your claims bill under NPI ending 5678. Enroll that NPI for claims before sending." Payment advice is checked the same way, per NPI.
+
+Enrolments cover the transaction types a payer supports — **claim status**, **professional claims**, **eligibility** and **remittance** — and each one moves through **Draft**, **Stedi Processing**, **Action Required**, **In progress, not live yet**, then **Live**, **Rejected** or **Canceled**.
+
+**In progress, not live yet** means the enrolment has been sent and the payer has not finished it. It is not an approval: claims or payment advice for that payer cannot flow until the row shows **Live**. The row shows the date it was sent (a dash when none is recorded), and you can open it for the same note. Claims and payment advice are separate enrolments, so when a payer has a claims enrolment but no payment-advice (remittance) enrolment of its own, an amber note under the screen's banner says: "Payments from (the payer's name) won't arrive electronically until it has a remittance enrollment." Until then, record that payer's payments by hand.
 
 ## What you need before you start
 
@@ -121,13 +125,13 @@ For each profile you also choose:
     Go to **Payers**, select **Add Payer › Payer search**, and search by name, payer ID or alias. Select the payer and it is added to your practice — a "\{Payer\} added to your clinic" toast confirms it.
   </Step>
   <Step title="Check what that payer supports">
-    Open the row menu and select **View Stedi Details**. This tells you which transactions the payer supports and whether enrolment is required for each — a payer marked "No enrollment required" for claim filing needs no further work.
+    Open the row menu and select **View payer details**. This tells you which transactions the payer supports and whether enrolment is required for each — a payer marked "No enrollment required" for claim filing needs no further work.
   </Step>
   <Step title="Register the provider">
     Move to **Provider Enrollment** and select **Add Provider**. The form arrives **prefilled from your Insurance Profile Settings** — name, NPI, Tax ID and address — so review each value rather than retyping it, then add the **contact email** and **phone**, which the profile does not carry. Payers use that contact to reach you about the enrolment.
   </Step>
   <Step title="Enrol the provider with each payer">
-    Create an enrolment for the provider and payer, choosing the transaction types you need. **Which types need enrolment is the payer's decision, not ours** — check **View Stedi Details** on the payer: each transaction is marked either "No enrollment required" (works immediately) or "Enrollment required". Remittance (ERA) almost always requires enrolment even where claims do not — without it, you can file but the payment reports never come back. A new enrolment starts as a **Draft**.
+    Create an enrolment for the provider and payer, choosing the transaction types you need. **Which types need enrolment is the payer's decision, not ours** — check **View payer details** on the payer: each transaction is marked either "No enrollment required" (works immediately) or "Enrollment required". Remittance (ERA) almost always requires enrolment even where claims do not — without it, you can file but the payment reports never come back. A new enrolment starts as a **Draft**.
 
     - **Effective Date (optional)** — leave it empty unless you need a specific start date. Some payers do not accept a requested effective date; for those the field is switched off and says so, and the enrolment starts on the day you submit it.
     - **PTAN (Medicare)** — appears when the payer is one that needs it, such as Medicare. Medicare asks for your PTAN (Provider Transaction Access Number) to enrol for claims; it is on your Medicare approval letter, usually six digits (4 to 10 letters or numbers are accepted). You can save a draft without it, but a payer that needs it will not take the enrolment until it is added.
@@ -178,10 +182,11 @@ Open any client's chart and start recording insurance coverage. The payer you ad
     **Provider Enrollment** shows an amber banner when the NPI your claims bill under has no provider of its own, or its provider has no claim enrolment (or no payment-advice enrolment) that is **Live** or **Being set up**. It names the provider, never the number. Select **Enroll … for claims and payments**: the enrolment opens on that provider with **Submit immediately for enrollment** already ticked. Claims and payment advice are two separate enrolments for each payer, so make both.
 
     - **Group or individual:** if you bill as a group, add the group as its own provider (**Add Provider**, type **Organization**, the group's NPI and EIN) and enrol that provider. An enrolment under a person's NPI does not cover the group. A group NPI is a different number from a person's.
+    - **A Live enrolment under another NPI does not clear the banner.** Claims need a **Live** enrolment under the NPI they bill under. Until the group has one, the banner and the claim warning stay, and sending asks you to confirm first.
     - **A draft is not sent.** An enrolment saved as a draft is only saved. The sheet says so under the **Submit immediately for enrollment** box.
     - **An existing provider that already has enrolments** keeps its type, NPI and Tax ID: the **Edit** sheet locks them and tells you to add a separate provider instead, so an enrolment in progress is not disturbed.
     - The claim form shows a smaller warning with a link to this screen, and sending a claim whose billing NPI differs from the NPI your enrolment is under asks you to confirm first (**Send anyway**), naming both NPIs.
-    - Eligibility checks go out under the **Organization NPI** in your Insurance Profile; claims sent from the Insurance Profile use it too when it is filled in. If it differs from the **Billing provider NPI**, the banner says so.
+    - Eligibility checks go out under the **Organization NPI** in your Insurance Profile; claims sent from the Insurance Profile use it too when it is filled in. If the Organization NPI is empty, eligibility checks use the **Billing provider NPI** instead, and a check says the provider NPI is not set only when both are empty. If the two differ, the banner says so. Do not clear the Organization NPI to fix that: keep it as the practice's NPI, set the **Provider type** to **Organization**, and make the **Billing provider NPI** the same number.
   </Accordion>
   <Accordion title="I cannot save a provider, and it names a field">
     The message says what to fix instead of a general failure:

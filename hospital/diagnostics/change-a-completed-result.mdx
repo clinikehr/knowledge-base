@@ -1,0 +1,93 @@
+---
+title: "Change a completed lab result"
+description: "Who may change a lab result after it is completed, what you see if you may not, and what to do instead."
+icon: "/images/icons/file-lines.svg"
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck, AuditNote } from '/snippets/support.mdx';
+
+<Availability editions={['clinic']} plans="Enterprise" roles="Owners and managers always. Everyone else needs “Amend a verified result” once their permissions have been set" note="Needs the Diagnostics care area" />
+
+Once a lab test is **Completed**, its result is the one a clinician may be treating from. Changing it, or deleting it, is a different act from entering it, so it has its own permission, **Amend a verified result**, wherever you change it: the result form on a consultation, a ward stay or a direct order, and the **Enter Results** page on **Lab Reports**.
+
+<Path steps={['Sidebar', 'Laboratory', 'Lab Reports']} />
+
+<TaskHeader
+  before="A lab test that is already Completed"
+  time="Under a minute"
+  after="The result corrected by someone allowed to amend it, with the change in the audit log"
+/>
+
+## Who may change a completed result
+
+| Person | Can change a completed result? |
+| --- | --- |
+| The owner and managers | Yes, always |
+| A team member whose permissions have never been set | Yes. Nothing restricts them until an owner or manager saves their permissions |
+| A team member whose permissions have been set | Only if **Amend a verified result** is switched on for them |
+
+Changing a result means its values, its notes, its abnormal or critical marking, or its text, and moving it back out of **Completed**. Deleting a completed test needs the same permission. Entering a result on a test that is **not** completed yet is unchanged: it needs only what it needed before, and a test that is not completed can still be deleted as before.
+
+## The two minutes after you complete a test
+
+The person who completes a test can still correct its values and its text for two minutes afterwards, as part of completing it. After that, or for anyone else, the permission is needed, and values and text are always treated together: a save can never leave new values beside the old text. Moving the test back out of **Completed** always needs the permission, even inside the two minutes.
+
+## What you see if you may not
+
+The completed result is read-only. The value is shown as text, with the reason beside it:
+
+> Completed. Changing a completed result needs the permission to amend verified results. Ask an owner or a manager to change it, or to give you that permission.
+
+On the **Enter Results** page the **Save Results** button is switched off for a completed test, with the same reason above it.
+
+You can still:
+
+- enter results for the other tests on the same request that are not completed yet. Saving them leaves the completed tests exactly as they were, with the name and time of whoever completed them;
+- open, print and download the completed result;
+- ask an owner or a manager to make the change, or to switch the permission on for you.
+
+On the ward, **Delete** on a lab test only removes a test that is still pending. If a colleague completed the test since your page loaded, nothing is deleted and the message tells you the test is no longer pending.
+
+If the result was completed while your page was open, your save is refused with this message instead:
+
+> This result is already completed, and changing it needs the permission to amend verified results. You can still enter results for tests that are not completed yet. To change this one, ask an owner or a manager to change it, or to give you that permission.
+
+Nothing is saved for the refused change, what you typed stays on the screen, and the attempt is recorded in the [audit log](/platform/security/audit-log) like any other refused action.
+
+## Give someone the permission
+
+<Steps>
+  <Step title="Open the person's permissions">
+    On the **Staff Members** list, open the person's row menu and choose **Permissions**.
+  </Step>
+  <Step title="Switch it on">
+    Under **Results**, switch on **Amend a verified result** and save.
+  </Step>
+</Steps>
+
+Read the whole sheet before you save: the first time you save someone's permissions, they can only do what is switched on. See [Permissions](/platform/team/permissions).
+
+## When a completed result is changed
+
+The person who changes it is recorded as the one who recorded the result, and the change is written to the audit log with the time. Treat a change to a completed result as a correction: tell the clinician who has already seen it.
+
+<AuditNote action="Changing a completed lab result, and a refused attempt" />
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="I saved a request with several tests and a completed one did not change. Is that a fault?">
+    No. A completed result you did not edit is left alone, so it keeps the name and time of the person who completed it.
+  </Accordion>
+  <Accordion title="Why can a colleague change a completed result and I cannot?">
+    Their permissions have never been set, or **Amend a verified result** is switched on for them. Ask an owner or a manager.
+  </Accordion>
+  <Accordion title="Does this apply to a pharmacy?">
+    No. The permission belongs to the laboratory work of the clinic and diagnostics editions.
+  </Accordion>
+</AccordionGroup>
+
+<StillStuck />

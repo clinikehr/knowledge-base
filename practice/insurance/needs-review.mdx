@@ -1,0 +1,210 @@
+---
+title: "Settle payment items that need review"
+description: "Find the US insurance payments ClinikEHR could not post by itself, understand what each item means, and settle it."
+sidebarTitle: "7. Needs review"
+icon: /images/icons/clipboard-check.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Anyone can read the items. Settling one takes Void, appeal and post insurance payments. Owners and managers always have it" />
+
+<InsuranceRegion region="us" />
+
+<PostingRollout />
+
+Most payments from a US payer post by themselves. When one does not fit, ClinikEHR does not guess. It holds the money, tells you why, and waits for a person. Each of these is an item in **Needs review**. This page tells you where to find them, what each one means and what each choice does.
+
+A claim that already had insurer activity before your clinic moved to this way of posting payments keeps working as it did before. Its claim says so in one sentence, and it has no items here.
+
+## Move one older claim to the new way
+
+<InsuranceRegion region="us" />
+
+If you would rather have one older claim work the new way, you can move it yourself. Open the claim and select **Move this claim to the new payment posting**. The button shows only to owners and managers who may post insurance payments, and only when the claim can be moved. When it cannot, the claim says what is in the way and has no button. The usual reasons are that the claim has a replacement, shares its invoice with another claim, has an item waiting for review, or was paid by more than one insurer.
+
+1. For each payment already recorded, you see its amount, date and check number. You cannot change them.
+2. Type, from the insurer's statement, the **Contractual write-off**, **Client share**, **Other** and **Payer reductions** for each payment. Type 0 where there is none. A blank is not a zero.
+3. The line under the figures says whether everything adds up to the claim's charge. **Preview** is available only when it does.
+4. **Preview** shows the invoice before and after: total, insurer paid, reductions, client share, what the client has paid and what the client owes. Nothing is saved yet.
+5. Select **Confirm and move**. If the figures or the invoice changed since the preview, you are told and shown the preview again.
+
+Nothing is entered twice, no message is sent to the client, and the move cannot be undone. Afterwards the claim works like any other claim: you can correct or reverse its payments. If your statement shows a different paid amount from the one recorded, stop and contact support.
+
+<Path steps={['Sidebar', 'Insurance', 'Payments', 'Needs review']} />
+
+<TaskHeader
+  before="A payment or an answer from a payer that needs a decision"
+  time="2 minutes per item"
+  after="The item is settled and the claim and the invoice show the right figures"
+/>
+
+## Where the items are
+
+- **The banner on Insurance.** It says, for example, "2 payment items need review." Select it to open the list on **Payments**.
+- **Payments.** Select **Needs review** above the list. With nothing waiting it says "Nothing needs review. Every payment the insurer reported has been posted or settled."
+- **On the claim.** Open the claim. Under **Payments posted**, **Needs review** lists the items for that claim, with the number that are open.
+- **On the invoice.** When an item stops the client from being asked for money, the claim shows **The client is not being asked for money yet**, with an **Open the item** button to settle it.
+
+Open items come first. Switch on **Show settled items** to see the ones someone already settled, with the day they were settled.
+
+## Settle an item
+
+<Steps>
+  <Step title="Read the card">
+    The heading names the item. Under it you see the claim, the client, the payer and the invoice, then one sentence on what happened, then the figures. A payment ClinikEHR could not post shows "Reported $120.00, not posted."
+  </Step>
+  <Step title="Choose what happened">
+    Each choice is a button with a sentence beside it that says what it does. Read the sentence before you select.
+  </Step>
+  <Step title="Fill in what it asks for">
+    A choice that needs a payment, a claim, an invoice, a client, an amount or a date opens a sheet. The date is the day it happened and cannot be in the future. Enter a note only if it helps. Leave out names and diagnoses. A choice that needs nothing is one confirmation.
+  </Step>
+  <Step title="Confirm">
+    "Item settled" confirms it. When the invoice changed, the message adds, for example, "The invoice now shows a total of $150.00, with $30.00 due."
+  </Step>
+</Steps>
+
+If you cannot see the buttons as active, the card says "You can see this item, but settling it takes permission to post insurance payments. Ask an owner or manager." Settling takes **Void, appeal and post insurance payments**. Owners and managers always have it. Changing the amount of a payment that is already posted is different: that takes an owner, manager or accountant.
+
+## Undo a take-back or an adjustment
+
+When a choice you made on an item moved insurer money, the card can undo it. Switch on **Show settled items** to find an item that is already settled.
+
+- **Undo this adjustment** is on **Adjustment not tied to a claim**. It reverses everything that was applied from the item, and the whole amount waits to be placed again.
+- **Undo this take-back** is on **Insurer money held**, **The insurer paid above the invoice**, **Denied, but a payment stands**, **Payment on a voided claim** and **Taken back more than the payment held**. It reverses the money the item took back, so the payment holds it again.
+
+Both are dated today, so an earlier month's figures do not change. If another take-back was larger than that payment held, the rest of it is then taken back from that payment, unless you already said where it went. The button shows only while there is something to undo. Undoing takes **Void, appeal and post insurance payments**.
+
+## What an open item does to the client's bill
+
+While an item is open, the client is not asked for money on that invoice by automatic messages. ClinikEHR waits, because the amount the client owes may change. The invoice says **Waiting for insurance** or **Insurance payment to check** in the invoice list. See [what the client is asked while insurance is open](/practice/insurance/patient-responsibility#what-the-client-is-asked-while-insurance-is-open).
+
+These items stop the client from being asked while they are open: Credit with no client; Two claims for the same charges; Replacement only partly answered; Denied, but a payment stands; No open invoice for this claim; Claim not linked to an invoice; Payment on a voided claim; Claim figures with no payment behind them; A typed payment does not fit; Two answers with the same date; Money taken back, payment not found; The client may now owe more; Second insurer does not fit; Newer answer without an explanation; An addition with nothing to add to; A line explained above its charge; Was the reduction the insurance write-off?; The invoice total does not add up; The invoice could not be updated; and A second insurer may owe this.
+
+**Insurer money held** and **The insurer paid above the invoice** do the same, but only while the client still owes something. Every other item leaves the client's bill as it was.
+
+## What each item means
+
+The headings, sentences and choices below are the ones on the card.
+
+### Money taken back, denied or held
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **Money taken back, payment not found** | The insurer took back a payment, but it is not clear which payment. | **This is the payment taken back** (you choose a payment): Links the take-back to the payment you choose. That payment stops counting and the money is taken back on the insurer’s date.<br />**Only the money was taken back**: Keeps the take-back as money only. No answer from the insurer changes. |
+| **Denied, but a payment stands** | The insurer denied a claim that was already paid, and the payment was not taken back. | **The payment stands**: Keeps the payment as it is and closes this item.<br />**The insurer took the payment back** (you choose a payment): Posts the take-back on the date you give. The payment stops counting and the invoice is worked out again. |
+| **Insurer money held** | The insurer paid money that the invoice does not take, so it is held for you. | **The insurer took it back**: Posts the take-back on the date you give. Leave the amount empty to take back all of it.<br />**Keep it as income**: Keeps the money as income for the clinic and closes this item. |
+| **Payment on a voided claim** | The insurer paid a claim that was voided, or whose void is still waiting. | **The money was taken back**: Posts the take-back and closes this item.<br />**The void did not go through**: Clears the waiting void. The payment is then posted by itself, and this item closes once it is. |
+| **Adjustment not tied to a claim** | The insurer made an adjustment that is not tied to a claim. | **Apply it to a claim** (you choose a claim and an amount, and a payment when more than one has money left): Removes the amount from the payment you choose, up to what that payment still holds. What is left stays in this item until you place it or close it.<br />**Keep it for the clinic**: Keeps the adjustment at the clinic level. No claim changes.<br />**Undo this adjustment**: Reverses everything that was applied from this item, dated today, and the whole amount waits to be placed again. When it cannot be undone, the card says why. |
+| **Is this the money the insurer already took back?** | You applied an adjustment to a claim the insurer had already taken money back on. | **Yes, it is money already taken back**: Closes the adjustment. Nothing more is taken from any payment.<br />**No, it is other money**: Allows the adjustment to be applied as separate money. Apply it again and choose the payment. |
+| **Taken back more than the payment held** | A take-back or adjustment is more than the payment it names still holds. | **It is money already counted**: Closes this item. Nothing moves.<br />**It was taken from another payment of this client** (you choose a payment of the same client): Removes the amount from the payment you choose. That payment, and the claim it is on, then hold less. A payment of another client is not offered; if the insurer took it from another client's payment, answer that it was taken at clinic level.<br />**It was taken at clinic level**: Keeps the amount as an adjustment for the clinic. No payment changes. |
+| **A running total may be too high** | A claim moved while the client's deductible or out-of-pocket total stood at its plan limit, and the change would have lowered it. How much the claim added is not known, so the total was left as it is. | **Set the figure** (you enter the deductible met, the out-of-pocket met, or both, inside the range shown; only a total that is in question is asked for): Sets that total on the client's coverage. Answer one and the item stays open for the other.<br />**Leave it as it is**: Closes this item and keeps the figures the coverage shows now as the correct ones from now on. No payment, claim or invoice changes. |
+| **The claim holds less than its answer says** | An adjustment was applied, so the claim now holds less than the insurer's answer says was paid. The client's bill did not change. | **It is money already counted**: Closes this item. Nothing moves.<br />**It was taken at clinic level**: Keeps the amount as an adjustment for the clinic. No payment changes. |
+
+### Answers that do not fit together
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **Two answers with the same date** | Two answers from the insurer carry the same date, so their order is a guess. | **This one is the latest** (you choose a payment): The answer you choose becomes the latest, and the invoice is worked out again from it.<br />**Keep the result that stands**: Keeps the result that stands now and closes this item. |
+| **Replacement only partly answered** | The replacement claim has only some of its lines answered, so the earlier claim still counts. | **Use this answer now**: Uses the replacement’s answer now, without waiting for the lines that are still open. |
+| **Newer answer without an explanation** | The insurer sent a newer answer that does not explain every charge, so the earlier answer still counts and the new money is held. | **Understood**: Closes this item. The money stays held until the insurer sends an answer that explains every charge. |
+| **An addition with nothing to add to** | The insurer sent an addition, but there is no answer in force for it to add to, so its money is held. | **Understood**: Closes this item. The money stays held until the insurer sends an answer that explains every charge. |
+| **A line explained above its charge** | An answer from the insurer explains a line for more than its charge, so it was not used and its money is held. | **Understood**: Closes this item. The money stays held until the insurer sends an answer that explains every charge. |
+| **The client may now owe more** | The replacement claim leaves out charges the earlier answer had written off. Confirm that the client now owes them. | **The client owes it**: Confirms that the client owes the charges the replacement left out. The invoice goes up by that amount.<br />**Keep it written off**: Keeps those charges written off. The invoice does not change. |
+| **Two claims for the same charges** | Two claims on one invoice may be for the same charges. | **One replaces the other** (you choose a claim and the claim it replaces): The claim you choose replaces the other one, and only the newer claim counts.<br />**One is for a second insurer** (you choose a claim): Marks the claim you choose as for a second insurer. Its payment is recorded; claims are not sent to second insurers from here.<br />**They are for different charges** (you choose a claim): Marks the claim you choose as billing different charges, so the two no longer overlap. |
+| **Second insurer does not fit** | A second insurer's answer does not fit the first insurer's result, so only its payment was added. | **Understood**: Closes this item. Only the second insurer’s payment was added; the figures stay as they are. |
+| **A second insurer's answer does not add up** | A second insurer's answer does not add up with the first insurer's answer and the client's share, so it was not used and its money is held. | **Record insurance payment**: Opens the claim's payment sheet. Record the second insurer's figures there. This item closes by itself when they add up. |
+| **A second insurer may owe this** | The insurer left an amount as other adjustments that a second insurer may owe. | **Understood**: Closes this item. Record the second insurer’s claim when you have one. |
+| **Claim figures with no payment behind them** | The figures on this claim are not backed by any payment posted to it. | **Set the opening figures**: Records the figures the claim shows now as its opening figures. The payment that was refused is then posted by itself.<br />**Leave it**: Closes this item. Nothing else changes. |
+
+### Remittances that did not post
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **The lines do not add up** | The lines of the insurer's remittance do not add up to its payment, so nothing was posted. | **Handled outside**: Closes this item. Use it when you dealt with the payment another way.<br />**Type the payment on the claim**: Opens the payment form for this claim. The item closes when you save the payment; if you close the form without saving, the item stays. |
+| **A remittance could not be read** | A remittance from the insurer could not be read. | **Try again**: Tries to post the remittance again. |
+| **No matching claim** | A remittance came for a claim that could not be found. | **Match it to a claim** (you choose a claim): Matches the remittance to the claim you choose and tries to post it again.<br />**It is not ours**: Closes this item. The remittance is not for your clinic. |
+| **No open invoice for this claim** | The invoice for this claim was cancelled or is missing, so the insurer's money is held. | **Link another invoice** (you choose an invoice): Links the claim to the invoice you choose, and the held money moves onto it.<br />**Keep it as income**: Keeps the held money as income for the clinic and closes this item. |
+| **Claim not linked to an invoice** | The insurer answered, but the claim is not linked to an invoice, so the money is held on the claim and no invoice shows it. The item lists the client's invoices for the visit with number, date and total. | **Link this claim to an invoice** (you choose an invoice): Counts the insurer's money on that invoice only, after you read what will change and confirm.<br />**Close, with a reason** (you type a reason): Closes this item. The claim stays unlinked and its money stays held. |
+
+### The insurer has not answered
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **The insurer has not answered** | The claim was sent more than 60 days ago with no answer, or the insurer said it paid or denied it more than 14 days ago and no payment details came. The client is still not being asked for money. | **Keep waiting**: Closes this item. It asks again after 30 days, and billing stays paused until then.<br />**Bill the client now**: Ends the pause for this claim, so the client can be asked for their share until the insurer answers. This is recorded. No figure changes. |
+
+No claim waits for ever: this item makes a person decide.
+
+### Answers with no payment
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **A pricing answer** | The insurer sent a pricing answer, not a payment. | **Noted**: Closes this item. Nothing was paid, so nothing changes. |
+| **Sent on to another insurer** | The insurer sent the claim on to another insurer. | **Noted**: Closes this item. Nothing was paid, so nothing changes. |
+| **Forwarded to a second insurer** | The claim was forwarded to a second insurer. Nothing was paid. | **Noted**: Closes this item. Nothing was paid, so nothing changes. |
+
+### The invoice and the client
+
+| Item | What it means | Your choices |
+| --- | --- | --- |
+| **Was the reduction the insurance write-off?** | A reduction was made on this invoice before the insurer's figures arrived. Was it the insurance write-off? | **It was the insurance write-off**: Takes the reduction off the invoice. The insurance write-off takes its place.<br />**It was our own discount**: Keeps the reduction as your own discount, on top of the insurance write-off. |
+| **The invoice total does not add up** | The total on this invoice does not match its lines, discount and tax, so nothing on it was changed and the insurer's money is held. Correct the invoice, then check again. | **Check again**: Reads the invoice again. The item closes by itself when the total now adds up, and stays open when it does not. Nothing is posted.<br />**It is an extra charge on this invoice**: Shown only when the total is higher than its lines, discount and tax explain. Records that extra amount as an extra charge on this invoice, such as your service charge. The invoice then adds up and the insurance figures are applied. |
+| **The same check, a different amount** | The insurer sent another payment with a check number that is already recorded, but with a different amount. | **The new amount is right**: Takes the earlier payment of this check back, so the new amount takes its place and the claim counts the check once. If the earlier payment cannot be found, nothing is taken back and you are asked to take it back on the claim yourself.<br />**Handled outside**: Closes this item. Nothing else changes. |
+| **The insurer paid above the invoice** | The insurer paid more than the invoice is for. | **Keep it as income**: Keeps the extra as income for the clinic and closes this item.<br />**Return it to the insurer**: Records that the extra was returned to the insurer, on the date you give. Leave the amount empty to return all of it.<br />**Give it to the client as credit**: Gives the amount left to the client as credit on their account. Credit already given is not given twice. The card shows what was held, what was already given and what is left, and the choice is not shown when nothing is left. |
+| **The client paid more than their share** | The client paid more than their share after the insurance result. | **Give the difference as credit**: Gives the amount left to the client as credit on their account. Credit already given is not given twice.<br />**Leave the invoice as it is**: Closes this item. The invoice stays as it is and no credit is given. The extra money the client paid stays recorded as received. |
+| **Credit with no client** | The client paid more than their share, but the invoice has no client to hold credit for. | **Choose the client** (you choose a client): Puts the client you choose on the invoice so the credit can be given. |
+| **The invoice could not be updated** | A payment from the client was recorded, but the invoice could not be updated to match. The client's payment is kept. ClinikEHR tries again by itself, and the client is not asked for money on this invoice until it is done. | **Try again**: Tries to update the invoice again. The client's payment stays recorded either way.<br />**Understood**: Closes this item. The invoice shows what it showed before. |
+| **Spent credit is due again** | Credit given for this invoice has been spent and is now owed again. | **Understood**: Closes this item. The amount shows as due on the invoice. |
+
+## Check it worked
+
+The item moves out of the open list and shows under **Show settled items**. The claim and the invoice show the figures you expect, and the invoice no longer says **Insurance payment to check**.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="The buttons on the card are greyed out">
+    You do not hold **Void, appeal and post insurance payments**. Ask an owner or manager to settle the item or to give you the permission.
+  </Accordion>
+  <Accordion title="It says the item was already settled">
+    Someone else settled it first. Reload the list to see how.
+  </Accordion>
+  <Accordion title="I chose the wrong answer">
+    If your answer took insurer money back, returned it, or took it from another payment, you can undo it. See [Undo a take-back or an adjustment](#undo-a-take-back-or-an-adjustment). Any other settled item cannot be opened again from the screen. Check the figures on the claim and the invoice. If they are wrong, contact support with the claim number before you change anything else.
+  </Accordion>
+  <Accordion title="The client is still not being asked for money after I settled it">
+    Another item on the same invoice may still be open. Open the claim and check **Needs review** there.
+  </Accordion>
+  <Accordion title="The claim says Needs manual reconciliation">
+    That notice is about a void the payer answered after you had cleared it. It is not a payment item. See [Read a remittance](/practice/insurance/remittances#common-issues).
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did ClinikEHR not just fix it?">
+    Because a wrong guess would put the wrong amount on a client's bill or in your income. It keeps the payer's money held, changes nothing it is not sure of, and asks you.
+  </Accordion>
+  <Accordion title="Is held money counted as income?">
+    The money the payer sent is in your bank, so a report of cash includes it on the payer's date. It is not applied to the invoice until the item is settled.
+  </Accordion>
+  <Accordion title="Do second insurers get claims from here?">
+    No. ClinikEHR records a second insurer's payment. It does not send claims to a second insurer.
+  </Accordion>
+  <Accordion title="Who sees these items?">
+    Anyone who can open **Insurance**. Only a person with **Void, appeal and post insurance payments** can settle one.
+  </Accordion>
+</AccordionGroup>
+
+Next: [reductions on an insured invoice](/practice/insurance/invoice-reductions).
+
+<StillStuck topic="a payment that needs review" />
+
+{/* source of truth: components/clinic/insurance-management/us-review-card.tsx, us-review-list.tsx, us-invoice-money-panel.tsx, payments-tab.tsx, insurance-content.tsx, lib/insurance/payment-review-model.ts, invoice-money.ts; the card sentences and choices are generated from the review catalogue (migration 20261761600000). Re-check when a reason is added. */}

@@ -6,11 +6,14 @@ icon: /images/icons/shield-halved.svg
 
 import { Availability } from '/snippets/availability.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 
 <Availability editions={['full']} plans="All plans" roles="Staff who can open Insurance or Claims" note="Voiding, appealing and posting a payment need their own permission." />
 
 <InsuranceRegion region="us" />
+
+<PostingRollout />
 
 Ozni works with the same US insurance screens you do. Your clinic's **Insurance** setting decides which kind of insurance Ozni helps with, so you are never asked whether you are in the US. A clinic set to outside-the-US insurance gets the [HMO tools](/platform/ozni/what-ozni-can-do) instead.
 
@@ -73,9 +76,24 @@ These change a claim for good, so each one shows a red confirmation card that sa
 
 - **Void** closes a claim. It cannot be reopened or sent again from there; a new claim has to be made.
 - **Appeal** records an appeal on a denied, rejected, partly paid or adjudicated claim, with your reason.
-- **Post a payment** records what an insurer paid and what the patient owes, using the amounts you read from the remittance, exactly as the **Insurance** screen does. The payment cannot be more than what is still outstanding on the claim. If it is less, the card says so and the claim shows as partly paid on the **Insurance** screen; contractual adjustments and write-offs cannot be recorded there or through Ozni. If the payment is too large, Ozni shows you the figures and does not post anything. Ozni records the payment; it never moves money.
+- **Post a payment** records what an insurer paid, what was written off and what the client owes, using the amounts you read from the explanation of payment, exactly as the **Record insurance payment** sheet does: for each service line what was paid and any adjustments, or for the whole claim when there is no line detail. The card shows what the claim looks like afterwards. If the figures explain more than the claim charged, Ozni shows you the numbers and does not post anything. A card that is confirmed twice records the payment once. Ozni records the payment; it never moves money.
+
+When you post a payment, Ozni may need to ask you something first:
+
+- **The insurer already answered this claim.** Ozni asks whether the new payment replaces the earlier answer or adds to it.
+- **The invoice was reduced before the insurer paid.** Ozni asks whether that reduction was the insurance write-off or your clinic's own discount, and shows what the client would owe under each answer. Nothing is saved until you choose. Ozni does not choose for you.
+- **The claim changed after the card was made.** Ozni refuses the old card and offers to prepare a new one.
+
+You can also tell Ozni that the insurer denied the claim, or give the date on the insurer's statement.
 
 All three need the **Void, appeal and post insurance payments** permission. It is on for owners and managers, and for billers and accountants when you save them in the permissions sheet. See [Staff](/practice/settings/staff). The same permission now applies on the Insurance screens, not only through Ozni.
+
+## Payments that need review
+
+- "What is waiting in Needs review?" Ozni lists each item, what it means and the choices the screen offers.
+- "Why is this client not being asked for money?" Ozni shows the invoice's insurance figures and whether it is waiting for the insurer or for a person to settle an item.
+
+Ozni does not settle these items, because each choice changes money. It gives you a **Show me** that opens the place where you do. See [Needs review](/practice/insurance/needs-review).
 
 ## Medi-Cal claims
 

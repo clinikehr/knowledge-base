@@ -1,6 +1,6 @@
 ---
 title: "Payments and adjustments"
-description: "Record a US insurance payment that did not arrive electronically, and tell a write-off from an amount the client owes or a denial to challenge."
+description: "Record a US insurance payment that did not arrive electronically, line by line, and tell a write-off from an amount the client owes or a denial to challenge."
 sidebarTitle: "6. Payments and adjustments"
 icon: /images/icons/calculator.svg
 ---
@@ -10,46 +10,120 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
 
 <Availability editions={['clinic']} plans="All plans" roles="Any staff member, unless an owner has limited their permissions. Then it needs Void, appeal and post insurance payments" />
 
 <InsuranceRegion region="us" />
 
-An adjustment is any part of your charge that the payer did not pay, with a reason. This page shows how to record a payment by hand and how to decide what each adjustment means for you.
+<PostingRollout />
+
+An adjustment is any part of your charge that the payer did not pay, with a reason. This page shows how to record a payment by hand, line by line, and how to decide what each adjustment means for you.
 
 <Path steps={['Sidebar', 'Insurance', 'Add insurance payment']} />
 
 <TaskHeader
   before="The payer's remittance, from the mail or the payer's portal"
-  time="3 minutes"
-  after="The payment recorded on the right claim"
+  time="5 minutes"
+  after="The payment recorded on the right claim, with what was written off and what the client owes"
 />
 
 ## Record a payment by hand
 
-Do this only for a payment that did not arrive electronically. Look at **Payments** first, so you do not record the same money twice.
+An insurance payment is always recorded here, on the claim, never on the invoice. On an invoice made from a claim, **Record Payment** has no **Insurance** method: it says "This invoice has an insurance claim. Record the insurance payment on the claim, and the invoice follows." and **Open the claim** takes you to the claim. The invoice then follows from what you record.
+
+Do this only for a payment that did not arrive electronically. Payments that arrive electronically post on their own. Look at **Payments** first, so you do not record the same money twice.
+
+This page uses the visit from [Read a remittance](/practice/insurance/remittances#a-worked-example): charged $200, agreed price $150, the payer paid $120, wrote off $50 and left $30 to the client.
 
 <Steps>
   <Step title="Open the sheet">
-    On the **Insurance** page, select **Add insurance payment**.
+    On the **Insurance** page, select **Add insurance payment**. The sheet is called **Record insurance payment**.
   </Step>
   <Step title="Choose the claim">
-    Pick the **Claim**. Match the claim number, not only the client's name.
+    Pick the **Claim**. Match the claim number, not only the client's name. Each choice also shows how much of the claim is still open.
   </Step>
-  <Step title="Enter what the payer paid">
-    In **Amount (USD)**, enter the money paid on this claim. Leave out the write-off and the client's share.
+  <Step title="Enter what the payer sent">
+    In **Payment amount**, enter the money the payer paid on this claim: $120.00. Choose the **Method** (**Check**, **EFT / ACH**, **Virtual card** or **Other**), enter the check or transfer number under **Reference / check #**, and set the **Payment date**. The date cannot be in the future.
   </Step>
-  <Step title="Add the details">
-    Choose the **Method**, enter the check or transfer number under **Reference / check #**, and set the **Payment date**.
+  <Step title="Add the date on the statement">
+    Set **Date on the explanation of payment** to the date the payer put on its explanation. This is not the day the money arrived. If you do not have one, leave it as the payment date.
+  </Step>
+  <Step title="Choose how to enter it">
+    **By service line** gives each line of the claim its own card. **Whole claim** is for an explanation of payment with no line detail.
+  </Step>
+  <Step title="Fill in each line">
+    On the line, enter **Allowed** $150.00, **Paid** $120.00, **Coinsurance (PR-2)** $30.00 and **Contractual (CO)** $50.00 with its reason code, 45. **Deductible (PR-1)** and **Copay (PR-3)** stay empty. **Add adjustment** adds any other row: choose the group, type the reason code and the amount.
+  </Step>
+  <Step title="Watch the bottom of the sheet">
+    It shows **Explained** $200.00 of $200.00, **Unexplained** $0.00, **Client owes** $30.00 and **Lines paid** $120.00 of $120.00. A line says "This balances the claim and closes it." The lines must add up to the **Payment amount**.
   </Step>
   <Step title="Save">
-    Select **Record payment**. "Insurance payment recorded" confirms it.
+    Select **Record payment**. "Insurance payment recorded" confirms it. When something is still unexplained, the button reads **Record payment (claim stays partly paid)**.
   </Step>
 </Steps>
 
+Saving twice by mistake, or selecting the button again after the connection drops, never records the payment twice.
+
 <Note>
-  This sheet records the amount the payer paid. It has no fields for the write-off or the client's share, so keep the remittance with your billing records. Recording the payment does not take anything off the client's invoice, so check [the client's share](/practice/insurance/patient-responsibility) before you ask them for money.
+  The payment is posted on the claim and on the invoice behind it. The invoice goes down by the insurance write-off and by what the payer paid, and what is left is the client's share. See [the client's share](/practice/insurance/patient-responsibility).
 </Note>
+
+## When the payer has already answered on this claim
+
+If the payer has already answered on the claim, the sheet asks **Does this replace the earlier answer or add to it?** You must choose one.
+
+| Choice | Use it when | What it does |
+| --- | --- | --- |
+| **It replaces the earlier answer** | The payer sent a new answer for the whole claim | The new answer is read in place of the earlier one, and the claim and invoice are worked out again |
+| **It adds to the earlier answer** | The payer sent more money or details for the same claim | The new payment is added to the earlier answer. Nothing is replaced |
+
+If you are not sure, read the payer's statement. A new, complete answer replaces. An extra payment on top of an answer that stands adds.
+
+## When the payer denied the claim
+
+Turn on **Denied by the insurer** when the payer paid nothing and denied the claim. A payment of zero that only applies the deductible is not a denial: leave the switch off.
+
+If the claim was already paid and the payer now denies it without taking the money back, nothing is taken back for you. An item named **Denied, but a payment stands** asks whether the payment stands or the payer took it back. See [Needs review](/practice/insurance/needs-review).
+
+## The date on the payer's statement
+
+**Date on the explanation of payment** is the date the payer put on its statement, not the day the money arrived. It tells ClinikEHR which answer is newer when the payer answers more than once on a claim. Money the payer takes back is counted on this date in your income reports.
+
+If two answers carry the same date, ClinikEHR cannot know which came last. An item named **Two answers with the same date** asks you. Until you answer it, the invoice keeps its last settled figures.
+
+## If the invoice was reduced before the payer answered
+
+Sometimes staff lowered the invoice with **Reduced amount** to match what they expected the payer to write off, before the payer's figures arrived. When the payer's figures would now write off an amount, ClinikEHR asks before it saves.
+
+The sheet **Was the reduction the insurance write-off?** says "The invoice was reduced by $50.00 before the insurer's figures arrived. Was that reduction the insurance write-off?" and "Nothing has been saved yet. Your payment is saved when you choose an answer."
+
+| Choice | What it does | The client would owe, on the visit above with a $50.00 reduction |
+| --- | --- | --- |
+| **It was the insurance write-off** | The reduction is taken off the invoice and the insurance write-off of $50.00 takes its place | $30.00 |
+| **It was our own discount** | The reduction stays on the invoice as your own discount, on top of the insurance write-off | $0.00 |
+
+Choose **Save the payment** after you pick one. **Go back** saves nothing. You are asked once for each invoice, and only about reductions made before the payer's first answer was applied. A reduction made later is never asked about. A reduction can only take off what the client still owes, so on the second choice only $30.00 of the $50.00 is used. See [Reductions on an insured invoice](/practice/insurance/invoice-reductions).
+
+If the payer's answer arrives electronically, the same question appears as an item in [Needs review](/practice/insurance/needs-review), and the client is not asked for money on that invoice until it is answered.
+
+## Add details to a payment you already recorded
+
+A payment that was recorded as an amount only says so under **Payments posted**: "Recorded as an amount only. No adjustments or client share were entered."
+
+<Steps>
+  <Step title="Open the claim">
+    Under **Payments posted**, find the payment.
+  </Step>
+  <Step title="Add the details">
+    Select **Add details to this payment**. The amount, method, reference and date are filled in and locked. Enter what the explanation of payment says for each service line.
+  </Step>
+  <Step title="Save">
+    Select **Save payment details**. The new entry takes the place of the old one, and the old one stays listed as **Replaced on** a date.
+  </Step>
+</Steps>
+
+To change the amount itself, switch on **Change the payment amount**. Only an owner, manager or accountant who may post insurance payments can. You are asked to confirm: "This changes the payment from $120.00 to the new amount. The earlier amount is voided and stays in the record, and the claim and the patient's invoice are recalculated." A payment that arrived electronically cannot be changed here.
 
 ## What the group codes mean
 
@@ -89,19 +163,26 @@ Read the two letters first: they say who carries the amount. The number only say
 
 ## Check it worked
 
-The payment is on **Payments** with the right claim number, and the claim shows **Paid** or **Partial**.
+The payment is under **Payments posted** on the right claim, marked **Posted**, and the claim shows **Paid** or **Partial**. The invoice shows the client's share as **Due**.
 
 ## Common issues
 
 <AccordionGroup>
   <Accordion title="The claim shows Partial, but the payer has paid all it will">
-    **Partial** means the payer paid less than you charged. That is normal when you have a contract, because the agreed price is lower than your charge. Read the remittance to see whether anything is still owed. Do not enter extra money to make the claim show **Paid**.
+    Part of the charge has no explanation yet. The claim shows **Paid** once what the payer paid, the write-off and the client's share add up to the charge, even when the payer paid less than you charged. Open the claim, choose **Add details to this payment** and enter the write-off and the client's share from the remittance. Do not enter extra money to make the claim show **Paid**.
+
+    On a claim that still works the earlier way, **Partial** only means the payer paid less than you charged. That is normal when you have a contract.
   </Accordion>
   <Accordion title="The claim is not in the list">
     The list shows your most recent claims that were sent and are not finished. A draft, a rejected claim, a voided claim and a claim already marked **Paid** are not in it.
   </Accordion>
   <Accordion title="I recorded the wrong amount, or recorded it twice">
-    Do not add another payment to balance it. Contact support with the claim number and the correct amount.
+    Do not add another payment to balance it. Open the claim, choose **Add details to this payment** and, for the amount, switch on **Change the payment amount**. Only an owner, manager or accountant who may post insurance payments can change an amount. Saving the same payment twice never records it twice.
+
+    If you mistyped an adjustment or another figure, correct the payment that is already there. Do not record the payment again. Choose **Add details to this payment**, change the figures and select **Save payment details**. If you try to record a payment with the same amount and the same check or reference number, the sheet says it is already recorded and offers **Add details to this payment** for it. If you record the same amount on the same date with a different reference, or the same amount and reference on another date, the sheet asks **Is this a second payment?** Choose **Yes, record a second payment** only when the insurer really paid twice. Changing the amount, the date or the reference clears that confirmation.
+  </Accordion>
+  <Accordion title="The sheet will not save and says why">
+    The red lines at the bottom say what to fix. The usual ones are "This explains more than the claim charged. Check the amounts.", "The lines add up to a different amount than the payment. Make them match." and "The insurer has already answered on this claim. Say whether this payment replaces that answer or adds to it." A claim that is voided, or has a void waiting for the payer, takes no payment.
   </Accordion>
   <Accordion title="I am told I do not have permission">
     Your permissions have been limited. Ask an owner or manager to give you **Void, appeal and post insurance payments** under **Settings → Staff & Teams**. It is under **Permissions** in your **Actions** menu there.
@@ -125,8 +206,8 @@ The payment is on **Payments** with the right claim number, and the claim shows 
   </Accordion>
 </AccordionGroup>
 
-Next: [collect the client's share](/practice/insurance/patient-responsibility).
+Next: [settle payment items that need review](/practice/insurance/needs-review).
 
 <StillStuck topic="an insurance payment" />
 
-{/* source of truth: components/clinic/insurance-management/insurance-content.tsx, db/actions/stedi-claims.ts (recordInsurancePayment), lib/insurance/carc.ts. REWRITE with the insurance payment posting release: that release adds adjustment entry by line. */}
+{/* source of truth: components/clinic/insurance-management/record-insurance-payment-sheet.tsx, reduction-question-sheet.tsx, claim-payments-posted.tsx, lib/insurance/reduction-question.ts, posting-refusals.ts, carc.ts. */}

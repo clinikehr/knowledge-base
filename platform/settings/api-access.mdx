@@ -17,6 +17,8 @@ import { StillStuck } from '/snippets/support.mdx';
 
 <Path steps={['Sidebar', 'Settings', 'API access']} />
 
+A staff member who was granted the API access permission but is not an owner or manager sees this page and nothing else in **Settings**. Click **Settings** in the sidebar and it opens straight on this page. A link an owner shares, or **Ozni**, takes you there too.
+
 <TaskHeader
   before="A workspace on the Team or Enterprise plan"
   time="A few minutes"
@@ -30,6 +32,7 @@ The page is split into four sub tabs: **Keys** (the **Allow API access** switch,
 | Control | What it does | Default |
 | --- | --- | --- |
 | **Allow API access** | Master switch for the whole workspace. With it off, no key on this workspace can answer a request, even one you already created | Off |
+| **Show staff names to connected organizations** | Whether organizations connected to your practice can see **which staff member** wrote or reviewed a record. Off by default: they then see only the kind of writer (a clinician, an API key or an assistant). Your own keys always see it. Owner or manager only. See [Staff names and connected organizations](#staff-names-and-connected-organizations) | Off |
 | **Create key** | Opens the panel for a new key. Creating a key needs a session that has just passed your second factor; if yours has not, you are asked to verify first (**Verify now**), and if you have not set up two-factor you are taken to set it up. See [Two-factor authentication](/platform/security/mfa#actions-that-always-ask-for-your-second-factor) | — |
 | **Key name**, in the panel | A label so you can tell keys apart later — name it for the system that will use it, not for yourself | — |
 | **Permissions**, in the panel | What this specific key is allowed to read. Every permission in this release is read-only — a key can look, never change anything. Inventory permissions are always offered; patient-record permissions (below) only once your clinic's **API add-on** is active, or your clinic is on Enterprise, and you've accepted the **API data agreement** | None selected — choose what this key may read |
@@ -66,6 +69,20 @@ The page is split into four sub tabs: **Keys** (the **Allow API access** switch,
 A key only ever sees what you selected for it. A key you create has no permission for your CRM, or for a sale's price or total, or who served it. A connected **organization** can be granted more; see [What a connection can be granted](#what-a-connection-can-be-granted).
 
 Your API settings and keys — never the secret itself — are included when you export this clinic's data. See [Data export](/platform/security/data-export).
+
+## What a connected app may and may not do
+
+A connected app never writes straight to a client's chart. Whatever it sends, whether an allergy, a medicine, a consent, a care plan, vital signs, an immunization or a referral, waits in **Review outside data** marked **From an outside system**, and a person on your team accepts or declines each item. Only a clinician, a manager or the owner can accept most of them, and every accepted item is recorded under the name of the person who accepted it, with a note that an app sent it. A connected app can never record something as given or done at your clinic. See [Items sent by connected apps](/practice/work/clients#consents-care-plans-and-vital-signs-a-connected-app-sent).
+
+Automatic acceptance (see [Accept outside data automatically](/platform/integrations/auto-accept-outside-data)) is the one exception you can choose, and only for the kinds listed there.
+
+## Staff names and connected organizations
+
+When a connected organization reads a record such as a problem-list entry, an allergy, a reported medicine, a referral or a visit, it can also ask **who wrote it**: whether a clinician at your practice, an API key or an assistant wrote it, when, and whether a clinician has confirmed it. That is always available to an organization that has your approval to read that kind of record.
+
+**Which staff member** wrote or reviewed the record is your choice. On the **Keys** sub tab, the **Show staff names to connected organizations** switch is **off** by default, and an organization sees only the kind of writer. Turn it on and you are asked to confirm: from then on connected organizations also see which staff member wrote or reviewed each record they can read. Turn it off again at any time and they stop seeing it straight away. Your own keys always see it, whatever the switch says.
+
+With the switch off, connected organizations also do not see which clinician a visit or appointment is assigned to, or who owns a CRM contact. The list of clinicians you offer for booking is still shared so a connected app can book. Each change to the switch is recorded in your audit log, without any staff name. Only an owner or manager can change it.
 
 ## Set it up
 
@@ -164,12 +181,12 @@ What you can tick for an organization depends on your plan:
 
 | Your plan | An organization can be granted |
 | --- | --- |
-| **Team** (and the Business plans) | Your inventory, appointment availability (open times, no patients), and your CRM pipelines and their stages. Not CRM contacts or activities, not booking, rescheduling or cancelling appointments, and no patient information |
+| **Team** (and the Business plans) | Your inventory, appointment availability (open times, no patients), and your CRM pipelines and their stages. CRM contacts and activities, booking, rescheduling and cancelling appointments, and patient information only when your clinic has the **API add-on** or the organization's developer has paid for patient-data access to your clinic |
 | **Enterprise** | Everything Team allows, plus CRM contacts and activities, booking, rescheduling and cancelling appointments, and patient information |
 
-**Patient information needs more than Enterprise.** An organization can ask for a patient-information item only after ClinikEHR has reviewed it and approved it for that kind of information. It must also have accepted the current data-protection addendum, and you record a basis for sharing when you approve. Even then, it reaches only the patients you have linked to the connection (below).
+**Patient information needs more than a plan.** An organization reaches your patient information only if your clinic has the **API add-on**, or your clinic is on **Enterprise**, or the organization's developer has paid for patient-data access to your clinic. Any one of the three is enough, and you are never charged for the third. An organization can ask for a patient-information item only after ClinikEHR has reviewed it and approved it for that kind of information. It must also have accepted the current data-protection addendum, and you record a basis for sharing when you approve. Even then, it reaches only the patients you have linked to the connection (below).
 
-The **API add-on** below does not change any of this: it is about keys **you** create for your own systems, not about what you share with someone else's.
+With the **API add-on** active, an organization you connect can also be granted patient information (the rest of the conditions still apply). The add-on is also what opens patient records to keys **you** create for your own systems.
 
 ### Which patients an organization can reach
 
@@ -182,7 +199,7 @@ Patients can see this too. In the patient portal, **Privacy & Security** has a *
 To keep your own copy, go to **Settings** → **Data Export** and choose the **API access** group: **Linked Patients** and **Disclosures**.
 
 <Info>
-  Nothing about a patient reaches an organization unless every condition in [What a connection can be granted](#what-a-connection-can-be-granted) holds: your clinic on Enterprise, the organization reviewed and approved by ClinikEHR for that kind of information, its data-protection addendum accepted, a basis recorded, and the patient linked.
+  Nothing about a patient reaches an organization unless every condition in [What a connection can be granted](#what-a-connection-can-be-granted) holds: your clinic having the API add-on or being on Enterprise (or the organization's developer having paid for access to your clinic), the organization reviewed and approved by ClinikEHR for that kind of information, its data-protection addendum accepted, a basis recorded, and the patient linked.
 </Info>
 
 ## Insurer links — tell us which connected organization is an insurer
@@ -204,7 +221,7 @@ Linking does not grant anything by itself. The organization still needs the insu
 
 ## The API add-on — reach your own patient records
 
-By default, a key you create can read your workspace's own non-patient data. The **API add-on** opens your own patient records to keys you create yourself, for your own systems: patients, appointments, clinical notes, drug requests, dispensing history and agent conversations, once the owner accepts the API data agreement. On **Enterprise** these are included. Your CRM is not offered to your own keys on any plan. It does not change what a connected **organization** can see (that stays as described above, and above Team is available on the Pharmacy and Diagnostics Business plans too).
+By default, a key you create can read your workspace's own non-patient data. The **API add-on** opens your own patient records to keys you create yourself, for your own systems: patients, appointments, clinical notes, drug requests, dispensing history and agent conversations, once the owner accepts the API data agreement. On **Enterprise** these are included. Your CRM is not offered to your own keys on any plan. It also covers a connected **organization**'s access to the patient information you choose to grant it, as described above; what you tick on the connection still decides what it reads.
 
 <Note>
   **EvidenceMD needs the same two things.** Using EvidenceMD, either as your note assistant or as a connected tool in Agent Studio, requires the add-on (or an Enterprise agreement) to be active **and** the current API data agreement to be accepted. If either is missing, EvidenceMD is refused with a message naming which one, and a connection you made earlier is kept, not deleted — it works again once both are in place.
@@ -245,7 +262,7 @@ The add-on card sits above your keys in **Settings → API access**, and shows:
   </Step>
 </Steps>
 
-**The API data agreement.** Before any key — yours or an add-on customer's — can reach patient records, the clinic **owner** must review and accept an agreement covering how the clinic's own keys may be used and that AI-drafted content is reviewed by a clinician before it is saved. The card shows the full text, the version, and an **Accept agreement** checkbox and button for the owner. A newer version can replace an older acceptance, and the card asks again.
+**The API data agreement.** Before any key — yours or an add-on customer's — can reach patient records, the clinic's **owner of record** (the person who created the clinic, shown as its owner) must review and accept an agreement covering how the clinic's own keys may be used and that AI-drafted content is reviewed by a clinician before it is saved. The card shows the full text, the version, and an **Accept agreement** checkbox and button for the owner. A newer version can replace an older acceptance, and the card asks again.
 
 **Cancel** ends the add-on at the close of the period you already paid for — your keys keep working as they do today until then, and existing keys are never deleted. **Resume** while cancelling keeps it renewing instead. Extra usage for a month is billed once, automatically, on your following bill. The add-on also appears in **Billing → Other subscriptions**, where you can cancel or resume it with the same effect.
 
@@ -338,7 +355,7 @@ Confirming which items are which medicine, and seeing which items have nothing p
     No — revoking is permanent. Create a new key with the same permissions and give the new one to the integration instead.
   </Accordion>
   <Accordion title="I need a permission that isn't listed">
-    A key you create can carry inventory permissions (Availability, Catalogue, Stock levels), agent permissions, and patient-record permissions (Appointments, Patients, Clinical notes, Drug requests, Dispensing history and flags). CRM and sales permissions are not offered to your own keys. A connected organization can be granted CRM pipelines on Team, and CRM contacts and activities on Enterprise; see [What a connection can be granted](#what-a-connection-can-be-granted).
+    A key you create can carry inventory permissions (Availability, Catalogue, Stock levels), agent permissions, and patient-record permissions (Appointments, Patients, Clinical notes, Drug requests, Dispensing history and flags). CRM and sales permissions are not offered to your own keys. A connected organization can be granted CRM pipelines on Team, and CRM contacts and activities on Enterprise, or on Team once patient information is open to that organization; see [What a connection can be granted](#what-a-connection-can-be-granted).
   </Accordion>
   <Accordion title="Patient-record permissions are greyed out in the key-creation panel">
     Two separate things can cause this, and the panel names which: either your clinic's API add-on isn't active yet (and your clinic is not on Enterprise), or the current API data agreement hasn't been accepted (the owner does this from the add-on card above) — or, if your clinic requires two-factor authentication for staff, you haven't completed it yet this session. Buying the add-on and accepting the agreement clears the first two; signing in with two-factor clears the third.
@@ -380,7 +397,7 @@ Confirming which items are which medicine, and seeing which items have nothing p
     Every payment attempt failed, so the add-on is paused. Nothing is deleted. The clinic **owner** opens **Billing**, finds the add-on under **Other subscriptions**, selects **Pay open invoice** and pays; the add-on comes back by itself. Managers see a note to ask the owner. You cannot buy a second add-on while one is paused — pay the open invoice first, or contact support@clinikehr.com to cancel it.
   </Accordion>
   <Accordion title="I don't see an agreement to accept">
-    Only the clinic **owner** sees the **Accept agreement** control — a manager or staff member can see that an agreement exists but cannot act on it. If you are the owner and still don't see it, refresh the page; the card always shows the current version once it loads.
+    Only the clinic's owner of record sees the **Accept agreement** control — a manager, another owner or a staff member can see that an agreement exists but cannot act on it. If you are the owner of record and still don't see it, refresh the page; the card always shows the current version once it loads.
   </Accordion>
   <Accordion title="My pharmacy sells through another point-of-sale — can it still be listed?">
     Not yet available. A setting to mark your pharmacy as selling through another system, and a way

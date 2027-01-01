@@ -9,10 +9,13 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck, AuditNote } from '/snippets/support.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
 
 <Availability editions={['clinic']} plans="All plans — Free is manual entry, pay-per-use; Essential and above add AI-assisted claims and eligibility" roles="Any staff member" />
 
 <InsuranceRegion region="us" />
+
+<PostingRollout />
 
 New to US insurance? Start with [US insurance, start to finish](/practice/insurance/index), which takes you through each stage in order.
 
@@ -206,13 +209,43 @@ A telehealth visit needs two things to agree, and a payer will deny the claim if
 
 ## Reconcile what the payer sends
 
-Electronic remittances land on **Payments** by themselves. For anything that arrives another way, **Add insurance payment** opens **Record insurance payment** — "Manually post a payer payment (e.g. a mailed check or a portal EOB) against a claim." Choose the claim, enter the amount, pick the **Method** — **Check**, **EFT / ACH**, **Card** or **Other** — and add a reference.
+Electronic remittances land on **Payments** and post on the claim and its invoice by themselves. Each row says **Posted** when the money counts. A remittance that could not be posted says **Needs review** and **Reported $120.00, not posted**, and an item waits for a person. See [Settle payment items that need review](/practice/insurance/needs-review).
 
-**A claim raised from an invoice settles that invoice by itself.** When the payer's electronic remittance arrives, the payment posts against the invoice the claim came from, and once the invoice is fully covered its status flips to **Paid** — the front desk never chases a patient for money insurance already sent. A partly paying remittance accumulates; the invoice stays open until covered.
+For anything that arrives another way, such as a mailed check or a payer's portal, use **Add insurance payment** and enter what the explanation of payment says. The step-by-step guides are [Read a remittance](/practice/insurance/remittances) and [Payments and adjustments](/practice/insurance/payments-and-adjustments).
 
-A claim showing **Paid** with nothing reconciled against it is money you have not received yet.
+### Record an insurance payment
 
-The **Payments** tab lists every electronic remittance as it lands; if the list cannot load it says so rather than pretending nothing arrived. **Analytics** turns the claim history into the numbers a biller watches — total charged and paid, collection rate, denial rate, average turnaround (measured from submission to the payer's actual response, not to today), aging buckets and revenue by payer.
+**Add insurance payment** opens **Record insurance payment**.
+
+1. Choose the **Claim**, then enter the **Payment amount**, the **Method** (**Check**, **EFT / ACH**, **Virtual card** or **Other**), a **Reference / check #** and the **Payment date**. The date cannot be in the future. Set **Date on the explanation of payment** to the date the payer put on its statement, which is not the day the money arrived.
+2. If the payer paid nothing and denied the claim, turn on **Denied by the insurer**. A payment of zero that only applies the deductible is not a denial.
+3. If the payer has already answered on this claim, answer **Does this replace the earlier answer or add to it?** with **It replaces the earlier answer** or **It adds to the earlier answer**.
+4. Choose how to enter it. **By service line** gives each line of the claim its own card. **Whole claim** is for an explanation of payment that has no line detail.
+5. On each line, enter what the payer **Paid** (and its **Allowed** amount if it shows one). Then enter what the payer did not pay: the patient's share in **Deductible (PR-1)**, **Coinsurance (PR-2)** and **Copay (PR-3)**, and the amount the practice agreed to write off in **Contractual (CO)**, with its reason code (45 unless the explanation says otherwise). **Add adjustment** adds any other row: choose the group, type the reason code and the amount.
+6. Watch the bottom of the sheet. It shows how much of the claim is **Explained**, what is still **Unexplained** and what the **Client owes**. A claim is explained when everything paid, written off and owed by the patient adds up to what the claim charged, to the cent.
+7. Choose **Record payment**. When something is still unexplained the button reads **Record payment (claim stays partly paid)**, and the claim shows as partly paid until you add the rest. The lines must add up to the **Payment amount**, and no amount can be negative.
+
+When the claim is fully explained and the payer paid something, it shows as **Paid**. If the payer paid nothing and the patient owes the whole amount, it shows as adjudicated, with the patient's share. If the payer paid nothing and nothing is owed, it shows as denied.
+
+Saving twice by mistake, or choosing **Record payment** again after the connection drops, never records the payment twice.
+
+**A claim raised from an invoice follows its invoice.** The payment is recorded against that invoice, and what the payer wrote off is shown as **Insurance write-off**. What is left on the invoice is the client's share, shown as **Due**. The invoice shows **Paid** when the client has paid that share, not before. An amount the payer marks as an other adjustment may be a second insurer's share, and it raises the item **A second insurer may owe this**. If the client has already paid more than that share, the invoice still shows the right total and **Due** $0.00, and the extra waits as **Credit waiting for approval** until a person decides in **Needs review**. See [Reductions on an insured invoice](/practice/insurance/invoice-reductions) and [the client's share](/practice/insurance/patient-responsibility).
+
+If your clinic gave a **Reduced amount** on the invoice before the payer answered, the sheet may ask **Was the reduction the insurance write-off?** before it saves. See [Payments and adjustments](/practice/insurance/payments-and-adjustments#if-the-invoice-was-reduced-before-the-payer-answered).
+
+### Payments posted, and correcting one
+
+Open a claim and look under **Payments posted**. Up to five boxes sum the claim up: **Billed**, **Insurance write-off**, **Client's share**, **Received from the insurer** and, only when it is not zero, **Held for the insurer**. Under **Needs review** are the items that wait for a person. Below them, each line is a payment recorded on the claim, with its state (**Posted**, **Needs review**, **Information**, **Dismissed**, **Replaced on** a date or **Taken back on** a date), its method, reference and date, what was written off and what the patient owes. A payment that was recorded as an amount only says so.
+
+To add the details to a payment you already recorded, choose **Add details to this payment**. The same sheet opens with the payment's amount, method, reference and date filled in and locked, and you enter the lines from the explanation of payment. Saving replaces the earlier entry; the claim is worked out again, so nothing is counted twice. The earlier entry stays listed as **Replaced on** a date.
+
+- If the new figures no longer explain the whole claim, a line on the sheet says so before you save: a claim that was **Paid** goes back to partly paid.
+- To change the amount itself, switch on **Change the payment amount**. This is for an owner, manager or accountant who may post insurance payments. You are asked to confirm, because the earlier amount is voided and kept in the record.
+- A payment that arrived electronically cannot be changed here.
+
+A claim showing **Paid** with no payment under **Payments posted** is money you have not received yet.
+
+The **Payments** tab lists every electronic remittance as it lands, with its **State**; if the list cannot load it says so rather than pretending nothing arrived. **Needs review** above the list shows only the rows that wait for you. **Analytics** turns the claim history into the numbers a biller watches: total charged and paid, collection rate, denial rate, average turnaround (measured from submission to the payer's actual response, not to today), aging buckets and revenue by payer.
 
 <AuditNote action="Opening a claim" />
 
@@ -226,7 +259,9 @@ Plan, not role, is what decides this screen. There is no role→route layer on a
 | Create claims from unbilled appointments | Any staff member | Plan |
 | Submit or void a claim | Any staff member | Plan — and an allowance or enough credits |
 | Run an eligibility check, single or **Batch verify** | Any staff member | Plan — pay-per-use on Free and Essential, unlimited on Team and Enterprise (credits past any allowance) |
-| Record an insurance payment | Any staff member | Plan |
+| Record an insurance payment, or add details to one | Owner, manager; billers and accountants once they have **Void, appeal and post insurance payments** | Role, and the permission for everyone else |
+| Settle an item in **Needs review** | Owner, manager, or anyone with **Void, appeal and post insurance payments** | The permission |
+| Change the amount of a payment already recorded | Owner, manager, accountant who may post insurance payments | Role and permission |
 | Add, deactivate or remove a payer | Owner, manager, accountant | Role — it lives in Settings |
 
 The invite sheet carries a **File insurance claims** toggle, but on Solo and Team it is recorded rather than enforced: the working lever here is your **plan**. There is no per-role navigation editor on these plans.
@@ -245,7 +280,7 @@ See [Staff permissions](/platform/team/permissions).
 - Every appointment you meant to bill has left **Unbilled appointments**.
 - Each new claim appears on **Claims** with a status and the payer's name.
 - The stats bar totals match what you submitted.
-- When money arrives, the claim is both **Paid** and reconciled on **Payments**.
+- When money arrives, the claim is **Paid**, and its payment shows **Posted** on **Payments**.
 
 ## Common issues
 

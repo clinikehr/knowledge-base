@@ -1,6 +1,6 @@
 ---
 title: "Read a remittance (ERA)"
-description: "Understand what a US payer's electronic remittance says, where it appears in ClinikEHR, and what to do when a payment arrives without one."
+description: "Understand what a US payer's electronic remittance says, how it posts on the claim and invoice by itself, and what to do when it needs a person."
 sidebarTitle: "5. Remittances (ERA)"
 icon: /images/icons/file-text.svg
 ---
@@ -10,10 +10,13 @@ import { Path } from '/snippets/path.mdx';
 import { TaskHeader } from '/snippets/task-header.mdx';
 import { StillStuck } from '/snippets/support.mdx';
 import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
 
 <Availability editions={['clinic']} plans="All plans" roles="Any staff member can read them" />
 
 <InsuranceRegion region="us" />
+
+<PostingRollout />
 
 A remittance explains a payment. It says what the payer paid on each claim, what it reduced and why, and what it leaves to the client. The electronic version is called an **ERA**, or **835**. On paper, or on a payer's website, it is often called an EOP or EOB.
 
@@ -35,14 +38,34 @@ The payer sends the money to your bank, by transfer, check or card. It sends the
 | The money only | Find the remittance on the payer's provider portal, then [record the payment](/practice/insurance/payments-and-adjustments) |
 | The remittance only | Check your bank. Do not treat the claim as settled until the money is there |
 
+## What happens when a remittance arrives
+
+When a remittance arrives, ClinikEHR posts it on the claim and on the invoice behind it. You do not have to enter it. The claim shows what the payer paid, what it wrote off and what is left for the client. The invoice follows.
+
+If a remittance cannot be posted, nothing is counted. The row on **Payments** says **Needs review** and **Reported $120.00, not posted**, and an item waits in [Needs review](/practice/insurance/needs-review) for a person to settle.
+
+Every row on **Payments**, and every payment on a claim, has one of these states.
+
+| State | What it means |
+| --- | --- |
+| **Posted** | The payer's money counts on the claim and on the invoice |
+| **Needs review** | The payer reported money that was not posted. Settle it in [Needs review](/practice/insurance/needs-review) |
+| **Information** | The payer sent an answer with no payment, such as a pricing answer or a claim passed to a second insurer. Nothing was paid, so no money moved |
+| **Dismissed** | A person settled it without posting |
+| **Replaced on** a date | A later entry took its place |
+| **Taken back on** a date | The payer took the money back, or this row is the take-back |
+| **Not used in the figures** | The payment is still on record, but the claim does not count it, because the payer sent a newer answer or because it adds to an answer that is no longer there. The row says which |
+
+Totals count **Posted** rows only, so a replaced, taken-back or not-used payment is never added twice.
+
 ## Read it
 
 <Steps>
   <Step title="Open Payments">
-    Each row shows the **Patient**, **Payer**, **Claim**, **Paid**, **Adjusted**, **Patient resp.** and **Date**. A dash means that amount was not reported.
+    Each row shows the **Patient**, **Payer**, **Claim**, **Paid**, **Adjusted**, **Patient resp.**, **Date** and **State**. A dash means that amount was not reported. To see only the rows that wait for you, select **Needs review** above the list. **All payments** brings the full list back.
   </Step>
   <Step title="Open the claim">
-    Go to **Claims** and open the claim with that number. The top shows **Charged**, **Approved**, **Paid** and **Patient Resp.** Do not use **Approved** as the agreed price. Take that from the payer's remittance.
+    Go to **Claims** and open the claim with that number. The top shows **Charged**, **Approved**, **Paid** and **Patient Resp.** Do not use **Approved** as the agreed price. Take that from the payer's remittance. Under **Payments posted**, boxes add up the claim: **Billed**, **Insurance write-off**, **Client's share** and **Received from the insurer**. **Held for the insurer** appears only when it is not zero. Each payment below them shows what it wrote off and what the patient owes.
   </Step>
   <Step title="Read the reasons">
     Under **Response Timeline**, up to four adjustments show their code and the reason in plain words. The two letters say [who carries the amount](/practice/insurance/payments-and-adjustments#what-the-group-codes-mean). For every adjustment and its amount, use the payer's own remittance.
@@ -54,20 +77,22 @@ The payer sends the money to your bank, by transfer, check or card. It sends the
 
 ## A worked example
 
-You charged $200 for a visit. The payer's agreed price is $120.
+This one visit is used on every page of this guide. You charged $200. The payer's agreed price is $150.
 
 | Line | Amount | What it means |
 | --- | --- | --- |
 | Charged | $200 | Your price |
-| Contractual adjustment (CO-45) | $80 | Above the agreed price. You write it off |
-| Coinsurance (PR-2) | $24 | The client pays this |
-| Paid | $96 | The payer pays this |
+| Contractual adjustment (CO-45) | $50 | Above the agreed price. You write it off |
+| Coinsurance (PR-2) | $30 | The client pays this |
+| Paid | $120 | The payer pays this |
 
-$96 + $80 + $24 = $200, so the claim is fully explained. The payer owes nothing more, even though it paid less than half of what you charged.
+$120 + $50 + $30 = $200, so the claim is fully explained. The payer owes nothing more, even though it paid less than your charge.
+
+On the claim, **Payments posted** shows **Billed** $200.00, **Insurance write-off** $50.00, **Client's share** $30.00 and **Received from the insurer** $120.00. On the invoice, **Charges** is $200.00, **Insurance write-off** $50.00, **Total** $150.00, **Insurance paid** $120.00 and **Due** $30.00. See [the client's share](/practice/insurance/patient-responsibility).
 
 ## Check it worked
 
-The amount on **Payments** matches the deposit in your bank, after you add up every claim the payer covered with that one payment.
+The amount on **Payments** matches the deposit in your bank, after you add up every claim the payer covered with that one payment. The row says **Posted**, and no item waits for you in [Needs review](/practice/insurance/needs-review).
 
 ## Common issues
 
@@ -81,8 +106,17 @@ The amount on **Payments** matches the deposit in your bank, after you add up ev
   <Accordion title="The deposit is smaller than the claims add up to">
     The payer may have taken back an earlier overpayment. The remittance says so. Look for a correction or reversal.
   </Accordion>
-  <Accordion title="A claim says Needs reconciliation">
-    Something from the payer needs a person to check it, such as money taken back, a payment on a voided claim, or a payment that repeats an earlier one. Open the claim and read the notice. Compare it with the payer's remittance, make any correction, then select **Mark reconciled**. If your permissions have been limited, you need **Void, appeal and post insurance payments** to do this.
+  <Accordion title="A payment says Needs review">
+    ClinikEHR could not post what the payer reported, or it needs a person to decide. Nothing was counted yet. Open [Needs review](/practice/insurance/needs-review), read the sentence on the item and choose what happened. Settling an item takes **Void, appeal and post insurance payments**. Owners and managers always have it.
+  </Accordion>
+  <Accordion title="The claim says Needs manual reconciliation">
+    The payer answered a void you had cleared, and nothing was applied to the claim. Check with the payer whether the claim is voided, correct the claim's status with them, then select **Mark reconciled**. This is the only notice that still uses **Mark reconciled**. Every payment question is settled in [Needs review](/practice/insurance/needs-review).
+  </Accordion>
+  <Accordion title="The claim says Not linked to an invoice">
+    The insurer's money is held on the claim, and no invoice shows it, because the claim is not linked to an invoice. Open the claim and select **Link this claim to an invoice**, or open the item **Claim not linked to an invoice** in [Needs review](/practice/insurance/needs-review). Choose the invoice for the visit, read what will change and confirm. If the visit is on more than one invoice, the insurer's money stays on the claim until you link one of them. Do not type the same money as client payments on those invoices. If no invoice exists for the visit, create it first. You need **Void, appeal and post insurance payments**. Owners and managers always have it.
+  </Accordion>
+  <Accordion title="The payer took money back">
+    The row on **Payments** says **Taken back on** a date, and the claim and invoice are worked out again. If ClinikEHR cannot tell which payment was taken back, an item asks you. See [Needs review](/practice/insurance/needs-review).
   </Accordion>
 </AccordionGroup>
 
@@ -107,4 +141,4 @@ Next: [record payments and understand adjustments](/practice/insurance/payments-
 
 <StillStuck topic="a remittance" />
 
-{/* source of truth: components/clinic/insurance-management/payments-tab.tsx, claim-detail-sheet.tsx, lib/insurance/claim-reasons.ts, carc.ts. Re-check with the insurance payment posting release. */}
+{/* source of truth: components/clinic/insurance-management/payments-tab.tsx, claim-payments-posted.tsx, claim-detail-sheet.tsx, lib/insurance/payment-row-states.ts, claim-reasons.ts, carc.ts. */}

@@ -1,0 +1,116 @@
+---
+title: "Reductions on an insured invoice"
+description: "See how the insurance write-off, your own Reduced amount, the invoice discount and tax fit together on an invoice for a US insurance visit."
+sidebarTitle: "8. Reductions on an invoice"
+icon: /images/icons/scale-balanced.svg
+---
+
+import { Availability } from '/snippets/availability.mdx';
+import { Path } from '/snippets/path.mdx';
+import { TaskHeader } from '/snippets/task-header.mdx';
+import { StillStuck } from '/snippets/support.mdx';
+import { InsuranceRegion } from '/snippets/insurance-region.mdx';
+import { PostingRollout } from '/snippets/posting-rollout.mdx';
+
+<Availability editions={['clinic']} plans="All plans" roles="Reading: any staff member. Reduced amounts: owners and managers, and anyone given Apply reduced amounts" />
+
+<InsuranceRegion region="us" />
+
+<PostingRollout />
+
+An invoice for an insured visit can carry two kinds of reduction. One is the **insurance write-off**: the part of your charge the payer says you may not collect. The other is your own **Reduced amount**: a part you choose not to collect. They are kept apart, because only one of them is yours to change.
+
+<Path steps={['Sidebar', 'Insurance', 'Claims', 'Open a claim', 'Invoice']} />
+
+<TaskHeader
+  before="A claim that was raised from an invoice, and a payment posted on it"
+  time="3 minutes"
+  after="You know which reduction is the insurer's, which is yours, and how far yours can go"
+/>
+
+## Read the invoice on the claim
+
+Open the claim. Under **Payments posted**, the **Invoice** box shows the invoice behind it in the figures ClinikEHR works out. On the visit used in this guide (charged $200, the payer paid $120 and wrote off $50):
+
+| Line | Amount |
+| --- | --- |
+| **Charges** | $200.00 |
+| **Insurance write-off** | − $50.00 |
+| **Total** | $150.00 |
+| **Insurance paid** | $120.00 |
+| **Client paid** | $0.00 |
+| **Due** | $30.00 |
+
+The lines add up: **Charges**, less **Insurance write-off**, less **Reduction by staff**, less **Discount on this invoice**, plus **Tax**, is the **Total**. **Reduction by staff** is what staff reduced on the lines. **Discount on this invoice** is the invoice's own discount, shown apart from it. **Tax** is added, with a plus sign. Each of the three appears only when the invoice has one. **Credit waiting for approval** appears at the bottom when a client paid more than their share. See [the client's share](/practice/insurance/patient-responsibility#a-client-who-paid-more-than-their-share).
+
+## The insurance write-off and your Reduced amount
+
+| | Insurance write-off | Reduced amount |
+| --- | --- | --- |
+| Whose it is | The payer's | Yours |
+| Where it is changed | On the claim, by posting the payer's answer | In **Reduced amount** on the invoice |
+| Where it shows in income | **Insurance write-off** card on **Total income** | **Reductions** card on **Total income**, and **Reduced amounts** |
+| Can staff edit it | No. It is read only | Yes, with the permission |
+
+On a line the payer wrote off part of, the **Reduced amount** sheet shows an **Insurance write-off** badge and shows and edits only your own part, under **Reduced by**.
+
+### The lowest price you can enter
+
+On such a line the sheet says "The lowest price you can enter is $50.00, because the insurer has already written off $50.00. The insurance write-off is changed on the claim." The price is what the client pays for the line. If you type a price below the write-off, the sheet shows the same first sentence in red.
+
+The invoice also uses only as much of a reduction as the client still owes. Say staff reduced the visit by $50.00 and the payer then paid $120.00 and wrote off $50.00. Only $30.00 is left to forgive, so the invoice says "You reduced this by $50.00. The insurer has since paid, so $30.00 of it is used." The client owes $0.00 and your reduction never creates a credit.
+
+### A reduction made before the payer answered
+
+If staff reduced the invoice before the payer's figures arrived, ClinikEHR asks **Was the reduction the insurance write-off?** Your answer decides which reduction stays. See [Payments and adjustments](/practice/insurance/payments-and-adjustments#if-the-invoice-was-reduced-before-the-payer-answered). Reductions you make after the payer's figures are never asked about.
+
+Until it is answered, the invoice keeps its last figures, the payer's money is held, and the client is not asked for money.
+
+## Discount and tax on the invoice
+
+An invoice can also carry its own discount and tax.
+
+- **The invoice's own discount** is treated like a reduction you gave before the payer answered. It is covered by the same question. If you choose **It was the insurance write-off**, the discount ends for good and the insurance write-off takes its place. **It was our own discount** keeps it. A discount on a single line is part of that line's price and is left alone.
+- **Discount on this invoice.** If the insurer's payment leaves less room than the discount you gave, only part of it is used. The invoice says "You gave a discount of $50.00 on this invoice. The insurer has since paid, so $20.00 of it is used." The lines still add up to the **Total**.
+- **Tax** is owed by the client on top. The payer's payment, the write-off and your reductions never cover it, so it stays in **Total** and **Due**.
+- The **service charge** your clinic adds to invoices is owed by the client on top, like tax. It has its own line after **Tax**, and the payer's payment, the write-off and your reductions never cover it.
+- **If the total does not match.** When the invoice total does not match its lines, discount and tax, ClinikEHR changes nothing on the invoice and holds the payer's money. An item named **The invoice total does not add up** asks you to correct the invoice and select **Check again**. See [Needs review](/practice/insurance/needs-review).
+
+## Lines of an insured invoice cannot be edited
+
+Once the insurance write-off is on an invoice, its lines are locked. The invoice says "This invoice has the insurance write-off recorded on its lines, so its lines cannot be edited. The insurance write-off is changed on the claim, or issue a new invoice."
+
+## Check it worked
+
+**Insurance write-off** on the claim matches the write-off on the payer's remittance. **Reduction by staff** shows only what you gave. **Due** is the client's share, less anything they paid.
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="I cannot reduce the line to the price I want">
+    The line's price cannot go below the insurance write-off. The sheet tells you the lowest price you can enter.
+  </Accordion>
+  <Accordion title="My reduction shows a smaller amount than I gave">
+    The invoice uses only what the client still owes. The line under the panel says how much of your reduction is used.
+  </Accordion>
+  <Accordion title="The write-off is wrong">
+    You cannot change it on the invoice. The insurance write-off comes from the payer's answer. Add details to the payment on the claim, or ask the payer for a corrected remittance. See [Payments and adjustments](/practice/insurance/payments-and-adjustments#add-details-to-a-payment-you-already-recorded).
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Is the insurance write-off a discount I gave?">
+    No. It is money you may not collect under your contract, so it is in neither your income nor your **Reductions**. See [Payments](/practice/money/payments#see-your-total-income).
+  </Accordion>
+  <Accordion title="Can I give a reduced amount before the payer answers?">
+    Yes. If the payer's figures later write off an amount, ClinikEHR asks whether your reduction was that write-off, so the client is not forgiven twice.
+  </Accordion>
+</AccordionGroup>
+
+Next: [collect the client's share](/practice/insurance/patient-responsibility).
+
+<StillStuck topic="an insured invoice" />
+
+{/* source of truth: components/clinic/insurance-management/us-invoice-money-panel.tsx, reduction-question-sheet.tsx, components/clinic/dashboard/payments/invoice-line-reductions.tsx, lib/insurance/invoice-money.ts, lib/billing/invoice-reduction.ts, db/actions/billing.ts (lines locked). The discount and tax rules follow the owner's rulings of 2026-12-29 and 2026-12-30. */}
